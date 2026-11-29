@@ -202,3 +202,23 @@ describe("progress: nothing is locked", () => {
     expect(resolveActivityGameUi({ ui: null, content: JSON.stringify({ type: "number-tower" }) })).toBe("number-tower");
   });
 });
+
+describe("Number Tower recorded audio", () => {
+  it("every spoken line in any round has a recorded clip on the list", async () => {
+    const { allSpokenTexts, buildFloorRound, buildFinalRound } = await import("@/lib/number-tower/questions");
+    const { NUMBER_FLOORS } = await import("@/lib/number-tower/floors");
+    const recorded = new Set(allSpokenTexts());
+    const missing = new Set<string>();
+    for (let i = 0; i < 300; i++) {
+      const rounds = [...NUMBER_FLOORS.map((floor) => buildFloorRound(floor)), buildFinalRound()];
+      for (const q of rounds.flat()) if (q.speak && !recorded.has(q.speak)) missing.add(q.speak);
+    }
+    expect([...missing]).toEqual([]);
+  });
+
+  it("no two lines share a clip file", async () => {
+    const { allSpokenTexts, numberTowerAudioPath } = await import("@/lib/number-tower/questions");
+    const texts = allSpokenTexts();
+    expect(new Set(texts.map(numberTowerAudioPath)).size).toBe(texts.length);
+  });
+});
