@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PointsToast } from '@/components/ui/PointsToast';
 import { useResolvedLearnerReturnHref } from '@/hooks/useResolvedLearnerReturnHref';
+import { resolveAudioUrl } from '@/lib/audio/url';
 import { practiceAttemptKey } from '@/lib/practice-attempt-key';
 import {
   emptyProgress,
@@ -54,7 +55,7 @@ function speakWithBrowser(text: string, slow: boolean) {
 }
 
 /**
- * Recorded ElevenLabs clip for each line (public/number-tower-audio), slowed
+ * Recorded ElevenLabs clip for each line (public/audio/number-tower, on Blob), slowed
  * down for "Play slowly". Falls back to the browser voice if a clip is missing.
  */
 function useSpeak() {
@@ -71,7 +72,7 @@ function useSpeak() {
     if (typeof window === 'undefined') return;
     audioRef.current?.pause();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    const audio = new Audio(numberTowerAudioPath(text));
+    const audio = new Audio(resolveAudioUrl(numberTowerAudioPath(text)));
     audio.playbackRate = slow ? 0.7 : 1;
     audioRef.current = audio;
     let fellBack = false;
