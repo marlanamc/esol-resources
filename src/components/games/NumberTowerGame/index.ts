@@ -1,0 +1,1 @@
+export { NumberTowerGame } from './NumberTowerGame';

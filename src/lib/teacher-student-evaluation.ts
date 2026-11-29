@@ -3,11 +3,14 @@ import { quizCountsSince, readWeeklyQuizSchedule } from '@/lib/weekly-quiz-sched
 import { normalizeProgress } from '@/lib/pattern-path/engine';
 import { getSummary as getTensePathSummary } from '@/lib/tense-path/progress';
 import { getSummary as getSoundPathSummary } from '@/lib/sound-path/progress';
+import { getSummary as getNumberTowerSummary } from '@/lib/number-tower/progress';
 
 /** Level games: show how far a student is, not just "Completion recorded". */
-const PATH_GAMES: Record<string, { summarize: typeof getTensePathSummary; badge: string }> = {
+const PATH_GAMES: Record<string, { summarize: typeof getTensePathSummary; badge: string; unit?: 'floors' }> = {
     'tense-path': { summarize: getTensePathSummary, badge: 'Tense Master' },
     'sound-path': { summarize: getSoundPathSummary, badge: 'Sound Master' },
+    // One round per floor: no Round 2 to master and no checkpoints.
+    'number-tower': { summarize: getNumberTowerSummary, badge: 'Number Master', unit: 'floors' },
 };
 
 export type PracticePathProgress = {
@@ -17,6 +20,8 @@ export type PracticePathProgress = {
     checkpoints: number;
     /** Badge name once the final is passed, e.g. "Tense Master". */
     badge: string | null;
+    /** Set for games counted in floors (Number Tower): show only "x of y floors passed". */
+    unit?: 'floors';
 };
 
 function pathProgress(activityId: string, categoryData: string | null): PracticePathProgress | undefined {
@@ -29,6 +34,7 @@ function pathProgress(activityId: string, categoryData: string | null): Practice
         totalLevels: s.totalLevels,
         checkpoints: s.checkpoints,
         badge: s.finalPassed ? game.badge : null,
+        ...(game.unit ? { unit: game.unit } : {}),
     };
 }
 export type EvaluationActivity = {

@@ -82,6 +82,23 @@ describe('Tense Path rounds', () => {
   });
 });
 
+describe('Number Tower rounds', () => {
+  const tower = (extra: Record<string, unknown>) =>
+    award('number-tower', { shouldAwardGroupRoundPoints: true, groupId: 'millions', roundExercisesCompleted: 8, ...extra });
+
+  it('passes a floor at 6 of 8 and gives effort credit below that', async () => {
+    expect(await tower({ roundMode: 'round1', roundAccuracy: 75 })).toBe(5);
+    expect(await tower({ roundMode: 'round1', roundAccuracy: 63 })).toBe(3);
+  });
+
+  it('gives its own Number Master bonus, deduped forever', async () => {
+    await tower({ groupId: 'number-master', roundMode: 'final', roundAccuracy: 92, roundExercisesCompleted: 12 });
+    const bonus = mocks.award.mock.calls.find(([args]) => args.points === 50)?.[0];
+    expect(bonus.reason).toBe('Practice|Number Master bonus|final-bonus:game');
+    expect(bonus.dedupeWindowMs).toBeGreaterThan(365 * 24 * 60 * 60 * 1000);
+  });
+});
+
 describe('Sound Path rounds', () => {
   const soundPath = (extra: Record<string, unknown>) =>
     award('sound-path', { shouldAwardGroupRoundPoints: true, groupId: 'extra-clap', ...extra });

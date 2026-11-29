@@ -144,6 +144,7 @@ export default async function ActivityPage({ params, searchParams }: Props) {
             gameUi === "sentence-builder" ||
             gameUi === "tense-path" ||
             gameUi === "sound-path" ||
+            gameUi === "number-tower" ||
             gameUi === "verb-speed-round"
         )
     ) {
@@ -380,6 +381,7 @@ function renderImmersiveActivity(
         immersiveGameUi !== "sentence-builder" &&
         immersiveGameUi !== "tense-path" &&
         immersiveGameUi !== "sound-path" &&
+        immersiveGameUi !== "number-tower" &&
         immersiveGameUi !== "cafe-catch-up";
     return (
         <div className="min-h-dvh bg-bg flex flex-col">

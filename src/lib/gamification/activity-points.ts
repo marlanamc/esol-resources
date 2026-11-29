@@ -1,6 +1,6 @@
 import { POINTS } from "./constants";
 
-export type GameUi = "word-rescue" | "numbers" | "matching" | "fill-in-blank" | "flashcards" | "verb-forms" | "word-list" | "ed-pronunciation" | "minimal-pairs" | "pronunciation-listening" | "irregular-verbs" | "gerund-infinitive" | "timeline-tenses" | "parts-of-speech" | "emotion-spin-wheel" | "cafe-catch-up" | "trivia-game" | "grammar-hospital" | "comparison-battle" | "verb-speed-round" | "sentence-builder" | "tense-path" | "sound-path" | "unknown";
+export type GameUi = "word-rescue" | "numbers" | "matching" | "fill-in-blank" | "flashcards" | "verb-forms" | "word-list" | "ed-pronunciation" | "minimal-pairs" | "pronunciation-listening" | "irregular-verbs" | "gerund-infinitive" | "timeline-tenses" | "parts-of-speech" | "emotion-spin-wheel" | "cafe-catch-up" | "trivia-game" | "grammar-hospital" | "comparison-battle" | "verb-speed-round" | "sentence-builder" | "tense-path" | "sound-path" | "number-tower" | "unknown";
 
 export interface ActivityMeta {
   id?: string;
@@ -47,6 +47,8 @@ function gameUiFromJsonType(parsed: unknown): GameUi | null {
       return "tense-path";
     case "sound-path":
       return "sound-path";
+    case "number-tower":
+      return "number-tower";
     default:
       return null;
   }
@@ -84,6 +86,7 @@ export function resolveActivityGameUi(activity?: ActivityMeta): GameUi {
     if (ui === "sentence-builder") return "sentence-builder";
     if (ui === "tense-path") return "tense-path";
     if (ui === "sound-path") return "sound-path";
+    if (ui === "number-tower") return "number-tower";
   }
 
   if (typeof content === "string") {
@@ -152,6 +155,7 @@ export function getActivityPoints(activityType: string, activity?: ActivityMeta)
         return POINTS.SENTENCE_BUILDER;
       case "tense-path":
       case "sound-path":
+      case "number-tower":
         return POINTS.PATH_ROUND;
       default:
         return POINTS.ACTIVITY_COMPLETION;
