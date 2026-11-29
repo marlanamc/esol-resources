@@ -15,7 +15,7 @@ import {
 } from '@/lib/pattern-path/engine';
 import { NUMBER_TOWER_FINAL_ID, getFloor } from '@/lib/number-tower/floors';
 import { getSummary, getUpNext, isMapGoalMet, processRound, type NumberTowerMode } from '@/lib/number-tower/progress';
-import { buildFinalRound, buildFloorRound, type NumberQuestion } from '@/lib/number-tower/questions';
+import { buildFinalRound, buildFloorRound, numberTowerAudioPath, type NumberQuestion } from '@/lib/number-tower/questions';
 import { MapScreen } from './MapScreen';
 import { ResultsScreen } from './ResultsScreen';
 import { RoundScreen, type AnswerRecord } from './RoundScreen';
@@ -40,25 +40,52 @@ const tagFor = (sel: Selection) => {
   return floor?.zone === 'street' ? 'Main Street' : `Floor ${floor?.number ?? ''}`;
 };
 
-/** Browser voice, American English. Slow mode for "Play slowly". */
+function speakWithBrowser(text: string, slow: boolean) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = slow ? 0.55 : 0.85;
+  utterance.lang = 'en-US';
+  const voice = window.speechSynthesis
+    .getVoices()
+    .find((v) => v.lang.startsWith('en-US') || v.name.includes('US') || v.name.includes('American'));
+  if (voice) utterance.voice = voice;
+  window.speechSynthesis.speak(utterance);
+}
+
+/**
+ * Recorded ElevenLabs clip for each line (public/number-tower-audio), slowed
+ * down for "Play slowly". Falls back to the browser voice if a clip is missing.
+ */
 function useSpeak() {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   useEffect(
     () => () => {
+      audioRef.current?.pause();
+      audioRef.current = null;
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
     },
     []
   );
   return useCallback((text: string, slow = false) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = slow ? 0.55 : 0.85;
-    utterance.lang = 'en-US';
-    const voice = window.speechSynthesis
-      .getVoices()
-      .find((v) => v.lang.startsWith('en-US') || v.name.includes('US') || v.name.includes('American'));
-    if (voice) utterance.voice = voice;
-    window.speechSynthesis.speak(utterance);
+    if (typeof window === 'undefined') return;
+    audioRef.current?.pause();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    const audio = new Audio(numberTowerAudioPath(text));
+    audio.playbackRate = slow ? 0.7 : 1;
+    audioRef.current = audio;
+    let fellBack = false;
+    const fallBack = () => {
+      if (fellBack || audioRef.current !== audio) return;
+      fellBack = true;
+      speakWithBrowser(text, slow);
+    };
+    audio.addEventListener('error', fallBack, { once: true });
+    audio.play().catch((err: unknown) => {
+      // NotAllowedError = no user tap yet; the browser voice would be blocked too.
+      if (err instanceof DOMException && err.name === 'NotAllowedError') return;
+      fallBack();
+    });
   }, []);
 }
 

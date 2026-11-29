@@ -145,8 +145,8 @@ const NUMBER_RANGE: Record<NumberFloorId, [number, number]> = {
   trillions: [1_000_000_000_000, MAX_NUMBER],
 };
 
-/** A number for a floor, kept to two or three spoken groups so it stays readable. */
-export function numberForFloor(floorId: NumberFloorId, rng: Rng): number {
+/** A random number for a floor, kept to two or three spoken groups so it stays readable. */
+function generateNumberForFloor(floorId: NumberFloorId, rng: Rng): number {
   switch (floorId) {
     case "zero-to-99":
       return rng() < 0.75 ? randInt(rng, 21, 99) : randInt(rng, 0, 20);
@@ -178,6 +178,50 @@ export function numberForFloor(floorId: NumberFloorId, rng: Rng): number {
       return t * 1_000_000_000_000 + (rng() < 0.8 ? niceGroup(rng) * 1_000_000_000 : 0);
     }
   }
+}
+
+
+// ---------------------------------------------------------------- fixed pools (recorded audio)
+
+/**
+ * Every number, year and date the game says out loud comes from a fixed pool,
+ * so each one has a recorded ElevenLabs clip (public/number-tower-audio,
+ * made by scripts/number-tower/generate-audio.ts). The pools are drawn once
+ * from the generators above with a fixed seed, so they keep the same mix.
+ */
+function seededRng(seed: number): Rng {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function drawPool<T>(size: number, seed: number, make: (rng: Rng) => T, key: (x: T) => string = String): T[] {
+  const rng = seededRng(seed);
+  const seen = new Map<string, T>();
+  for (let tries = 0; seen.size < size && tries < size * 50; tries++) {
+    const x = make(rng);
+    if (!seen.has(key(x))) seen.set(key(x), x);
+  }
+  return [...seen.values()];
+}
+
+export const NUMBER_POOL_SIZE = 36;
+
+export const NUMBER_POOLS: Record<NumberFloorId, number[]> = Object.fromEntries(
+  (Object.keys(NUMBER_RANGE) as NumberFloorId[]).map((id, i) => [
+    id,
+    drawPool(NUMBER_POOL_SIZE, 1000 + i, (rng) => generateNumberForFloor(id, rng)).sort((a, b) => a - b),
+  ])
+) as Record<NumberFloorId, number[]>;
+
+/** A number for a floor, from its recorded pool. */
+export function numberForFloor(floorId: NumberFloorId, rng: Rng): number {
+  return pick(rng, NUMBER_POOLS[floorId]);
 }
 
 const TEEN_TY: Record<number, number> = { 13: 30, 14: 40, 15: 50, 16: 60, 17: 70, 18: 80, 19: 90, 30: 13, 40: 14, 50: 15, 60: 16, 70: 17, 80: 18, 90: 19 };
@@ -666,12 +710,25 @@ function priceDigits(floor: NumberFloor, rng: Rng): WriteQuestion {
 
 // ---------------------------------------------------------------- years
 
-function randomYear(rng: Rng): number {
+function generateYear(rng: Rng): number {
   const roll = rng();
   if (roll < 0.15) return randInt(rng, 2000, 2009);
   if (roll < 0.35) return randInt(rng, 2010, 2030);
   if (roll < 0.45) return pick(rng, [1900, 1905, 1907, 1800, 1776, 1492]);
   return randInt(rng, 1910, 1999);
+}
+
+/** 36 years, plus 6 from 1921-1999 kept for word tiles. */
+export const YEAR_POOL: number[] = [
+  ...new Set([
+    ...drawPool(36, 2000, generateYear),
+    ...drawPool(6, 2001, (rng) => randInt(rng, 1921, 1999)),
+  ]),
+].sort((a, b) => a - b);
+const TILE_YEARS = YEAR_POOL.filter((y) => y >= 1921 && y <= 1999);
+
+function randomYear(rng: Rng): number {
+  return pick(rng, YEAR_POOL);
 }
 
 function yearDistractors(y: number, rng: Rng): number[] {
@@ -724,7 +781,7 @@ function yearRead(floor: NumberFloor, rng: Rng): ChoiceQuestion {
 }
 
 function yearTiles(floor: NumberFloor, rng: Rng): TilesQuestion {
-  const y = randInt(rng, 1921, 1999);
+  const y = pick(rng, TILE_YEARS);
   const right = yearWords(y)[0]!;
   return tilesFor(
     `${floor.id}:tiles:${y}`,
@@ -776,11 +833,17 @@ function yearDigits(floor: NumberFloor, rng: Rng): WriteQuestion {
 
 // ---------------------------------------------------------------- dates
 
-function randomDate(rng: Rng): { month: string; day: number } {
+function generateDate(rng: Rng): { month: string; day: number } {
   const m = randInt(rng, 0, 11);
   // Lean on the days people mix up: 1st-3rd, teens, 20s, 30s.
   const day = rng() < 0.6 ? pick(rng, [1, 2, 3, 12, 13, 15, 20, 21, 22, 23, 30, 31]) : randInt(rng, 1, 31);
   return { month: MONTHS[m]!, day: Math.min(day, DAYS_IN_MONTH[m]!) };
+}
+
+export const DATE_POOL: Array<{ month: string; day: number }> = drawPool(36, 3000, generateDate, (d) => `${d.month} ${d.day}`);
+
+function randomDate(rng: Rng): { month: string; day: number } {
+  return pick(rng, DATE_POOL);
 }
 
 function dayDistractors(day: number, rng: Rng): number[] {
@@ -830,8 +893,10 @@ function dateRead(floor: NumberFloor, rng: Rng): ChoiceQuestion {
   };
 }
 
+const SUFFIX_DAYS = [1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 24, 30, 31];
+
 function dateSuffix(floor: NumberFloor, rng: Rng): ChoiceQuestion {
-  const day = pick(rng, [1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 24, 30, 31]);
+  const day = pick(rng, SUFFIX_DAYS);
   const right = ordinalSuffix(day);
   return {
     kind: "choice",
@@ -979,6 +1044,36 @@ export function roundMix(floor: NumberFloor): { total: number; writing: number }
   const makers = floorMakers(floor);
   const sample = buildFloorRound(floor, { rng: () => 0.5 });
   return { total: makers.length, writing: sample.filter(isWriting).length };
+}
+
+// ---------------------------------------------------------------- audio
+
+/** Every line the game can say out loud: the list of clips to record. */
+export function allSpokenTexts(): string[] {
+  const out = new Set<string>();
+  for (const floor of NUMBER_FLOORS) out.add(floor.rule.say);
+  for (const pool of Object.values(NUMBER_POOLS)) for (const n of pool) out.add(numberToWords(n));
+  for (const t of TEENS) {
+    for (const n of [t, TEEN_TY[t]!]) {
+      out.add(numberToWords(n));
+      out.add(`It costs ${numberToWords(n)} dollars.`);
+    }
+  }
+  for (const c of PRICES) out.add(priceWords(c)[0]!);
+  for (const y of YEAR_POOL) out.add(yearWords(y)[0]!);
+  for (const { month, day } of DATE_POOL) out.add(`${month} ${ordinalWords(day)}`);
+  for (const day of SUFFIX_DAYS) out.add(ordinalWords(day));
+  for (const bill of CHECK_BILLS) out.add(`${numberToWords(bill.dollars)} dollars`);
+  return [...out];
+}
+
+/** The recorded clip for a spoken line (falls back to the browser voice if missing). */
+export function numberTowerAudioPath(text: string): string {
+  const slug = text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `/number-tower-audio/${slug}.mp3`;
 }
 
 // ---------------------------------------------------------------- answers
