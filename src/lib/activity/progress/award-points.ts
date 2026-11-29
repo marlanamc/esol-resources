@@ -37,6 +37,7 @@ export interface AwardProgressPointsInput {
 const PATH_GAMES: Record<string, { label: string; bonusLabel: string; bonus: number }> = {
     "tense-path": { label: "Tense Path", bonusLabel: "Tense Master bonus", bonus: POINTS.TENSE_PATH_FINAL_BONUS },
     "sound-path": { label: "Sound Path", bonusLabel: "Sound Master bonus", bonus: POINTS.SOUND_PATH_FINAL_BONUS },
+    "number-tower": { label: "Number Tower", bonusLabel: "Number Master bonus", bonus: POINTS.NUMBER_TOWER_FINAL_BONUS },
 };
 
 /**

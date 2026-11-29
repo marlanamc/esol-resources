@@ -246,8 +246,14 @@ export function StudentEvaluationContent({ data }: { data: StudentEvaluation }) 
                                     </p>
                                     {p.path ? (
                                         <p className="mt-1 text-sm text-text-muted">
-                                            {p.path.passed} of {p.path.totalLevels} levels passed &middot; {p.path.mastered} mastered &middot;{' '}
-                                            {p.path.checkpoints} {p.path.checkpoints === 1 ? 'checkpoint' : 'checkpoints'}
+                                            {p.path.unit === 'floors' ? (
+                                                <>{p.path.passed} of {p.path.totalLevels} floors passed</>
+                                            ) : (
+                                                <>
+                                                    {p.path.passed} of {p.path.totalLevels} levels passed &middot; {p.path.mastered} mastered &middot;{' '}
+                                                    {p.path.checkpoints} {p.path.checkpoints === 1 ? 'checkpoint' : 'checkpoints'}
+                                                </>
+                                            )}
                                         </p>
                                     ) : null}
                                     {p.modes.length ? (

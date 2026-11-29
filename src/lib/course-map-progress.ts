@@ -4,6 +4,7 @@ import { parseCategoryData } from "@/lib/categoryData";
 import { normalizeProgress } from "@/lib/pattern-path/engine";
 import { getSummary as getTensePathSummary } from "@/lib/tense-path/progress";
 import { getSummary as getSoundPathSummary } from "@/lib/sound-path/progress";
+import { getSummary as getNumberTowerSummary } from "@/lib/number-tower/progress";
 import {
     isVocabCategoryData,
     mergeVocabProgressRecords,
@@ -186,6 +187,7 @@ export function isMapActivityCompleted(
 const PATH_GAME_SUMMARY: Record<string, typeof getTensePathSummary> = {
     "tense-path": getTensePathSummary,
     "sound-path": getSoundPathSummary,
+    "number-tower": getNumberTowerSummary,
 };
 
 /**
@@ -198,7 +200,9 @@ export function getMapActivityKeepGoing(
     progress: CourseMapProgressState | Record<string, string | null>
 ): string | null {
     const levels = getMapActivityKeepGoingLevels(activity, progress);
-    return levels ? `${levels.passed} of ${levels.total} levels` : null;
+    // Number Tower counts floors, not levels.
+    const unit = getMapActivityProgressId(activity) === "number-tower" ? "floors" : "levels";
+    return levels ? `${levels.passed} of ${levels.total} ${unit}` : null;
 }
 
 /** The same "done, keep going" state as numbers, for drawing a progress ring. */

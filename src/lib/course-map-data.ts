@@ -1065,12 +1065,12 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "numbers-through-trillions",
-            "activityId": "numbers-through-trillions-guided",
+            "activityId": "number-tower",
             "slot": "required",
             "order": 1,
             "wrappedGame": true,
             "activityType": "game",
-            "title": "Numbers Through Trillions"
+            "title": "Number Tower: Numbers Through Trillions"
           },
           {
             "id": "vocab-dec-w1-matching",
