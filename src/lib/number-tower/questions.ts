@@ -185,7 +185,7 @@ function generateNumberForFloor(floorId: NumberFloorId, rng: Rng): number {
 
 /**
  * Every number, year and date the game says out loud comes from a fixed pool,
- * so each one has a recorded ElevenLabs clip (public/number-tower-audio,
+ * so each one has a recorded ElevenLabs clip (public/audio/number-tower, on Blob,
  * made by scripts/number-tower/generate-audio.ts). The pools are drawn once
  * from the generators above with a fixed seed, so they keep the same mix.
  */
@@ -1073,7 +1073,7 @@ export function numberTowerAudioPath(text: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
-  return `/number-tower-audio/${slug}.mp3`;
+  return `/audio/number-tower/${slug}.mp3`;
 }
 
 // ---------------------------------------------------------------- answers

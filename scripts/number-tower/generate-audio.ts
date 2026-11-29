@@ -1,6 +1,6 @@
 /**
  * Records every line Number Tower says (allSpokenTexts) with ElevenLabs into
- * public/number-tower-audio. Dry run by default: prints the clip count and
+ * public/audio/number-tower (git-ignored; upload with npm run audio:upload:blob). Dry run by default: prints the clip count and
  * characters so you can check the cost first.
  *
  *   npm run audio:number-tower            # dry run, free
@@ -17,7 +17,7 @@ import { allSpokenTexts, numberTowerAudioPath } from '../../src/lib/number-tower
 
 loadEnvConfig(process.cwd());
 const apply = process.argv.includes('--apply');
-const output = path.resolve('public/number-tower-audio');
+const output = path.resolve('public/audio/number-tower');
 const voice = process.env.ELEVENLABS_VOICE_ID || '21m00Tcm4TlvDq8ikWAM';
 const model = 'eleven_turbo_v2_5';
 const settings = { stability: 0.75, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 0.9 };
