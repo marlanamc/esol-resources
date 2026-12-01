@@ -2,16 +2,19 @@
 """Week 12 Tuesday stations, Tue 12/1/26 (first class after Thanksgiving): practice just, already, yet
 (started Thu 11/19; Thanksgiving week had no Thursday). Week 12 Quiz (Thu 12/3) tests it.
 
+Page 1 is a 10-minute WRITING WARM-UP for everyone at 6:00 (like the Week 10 modified night),
+so the volunteer can arrive and settle in; the four stations start at 6:10.
+
 Quiz verbs: cost, spend. Vocab: spending and budgeting (purchase price, comparison shop,
-budget, set aside, keep track of, total cost). Stations: 1 WARM-UP, 2 SPEAK (short i / long ee,
-matching the app's Minimal Pair Lab this week), 3 GAME (where does it go? + a money question board),
+budget, set aside, keep track of, total cost). Stations: 1 GRAMMAR, 2 SPEAK (short i / long ee,
+matching the app's Minimal Pair Lab this week), 3 CARD GAME (the teacher brings the cards; no packet pages),
 4 REAL WORLD (Maribel's December bill checklist + spending tracker, with a phone call).
 
 Built after the Thanksgiving shift (Nov 21, 2026). The 11/24 set keeps the Thanksgiving theme, so this
 one has none and uses different tasks.
 
     python3 build-week12-stations.py
-writes the HTML and PDFs next to this file. The people, companies, and numbers are made up.
+writes the HTML and PDFs next to this file. Maribel and the amounts are made up; the companies are the real Boston ones (Eversource, MBTA, Xfinity).
 """
 import sys
 from pathlib import Path
@@ -25,10 +28,10 @@ STEM = "week12-day1-2026-12-01"
 COST = ("cost", "costs", "costing", "cost", "cost")
 SPEND = ("spend", "spends", "spending", "spent", "spent")
 STATIONS = [
-    ("WARM-UP", "On your own. Check with a partner. A teacher will visit.", "Pages 1&ndash;2"),
-    ("SPEAK", "Sounds: <i>ship</i> or <i>sheep</i>? With a teacher.", "Pages 3&ndash;4"),
-    ("GAME", "Money questions. With your group. A teacher will visit.", "Pages 5&ndash;6"),
-    ("REAL WORLD", "With your group. A teacher will visit.", "Pages 7&ndash;8 + 2 color pages on the table"),
+    ("GRAMMAR", "On your own. Check with your group. A teacher will visit.", "Pages 2&ndash;3"),
+    ("SPEAK", "Sounds: <i>ship</i> or <i>sheep</i>? With a teacher.", "Pages 4&ndash;5"),
+    ("CARD GAME", "With your group. The teacher has the cards.", "No packet pages"),
+    ("REAL WORLD", "With your group. A teacher will visit.", "Pages 6&ndash;7 + 2 color pages on the table"),
 ]
 
 EXTRA_CSS = """
@@ -37,7 +40,65 @@ EXTRA_CSS = """
   .match li { margin-bottom: 7px; font-size: 17px; }
   .bank { border: 1.5px solid #000; padding: 6px 10px; margin: 6px 0 8px; font-size: 17px; text-align: center; }
   .caret { font-size: 17px; }
+  .wkey { margin-bottom: 8px; }
+  .wkey div { font-size: 15px; line-height: 1.3; }
+  .wq { margin-bottom: 9px; }
+  .wq .q { font-size: 19px; font-weight: bold; }
+  .wq .q b.n { display: inline-block; width: 1.4em; }
+  .wq .model, .wq .alt { font-size: 15px; font-style: italic; padding-left: 1.6em; }
+  .wq .alt { font-size: 14px; color: #333; }
+  .wq .line { height: 32px; margin-left: 1.6em; }
+  .sortbox { display: flex; gap: 14px; }
+  .sortbox > div { flex: 1; border: 2.5px solid #000; padding: 6px 12px 10px; }
+  .sortbox .hd { font-size: 19px; font-weight: bold; }
+  .sortbox .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+  .sortbox .slots span { display: block; border-bottom: 1.5px solid #000; height: 30px; font-size: 16px; padding-top: 6px; }
+  .call p { margin-bottom: 5px; font-size: 16px; }
+  .star { font-size: 15px; border: 1.5px dashed #000; padding: 5px 10px; margin-top: 8px; }
 """
+
+# Page 1, everyone, 10 min: question -> model answer -> learner writes their own answer.
+WARM_QS = [  # (question, model answer, other answers or None)
+    ("What have you already done today?",
+     "I have <b>already</b> taken my son to school.",
+     "I have <b>already</b> worked 8 hours. &middot; I have <b>already</b> cooked dinner."),
+    ("What haven&rsquo;t you done yet this week?",
+     "I haven&rsquo;t done my laundry <b>yet</b>.",
+     "I haven&rsquo;t called my mother <b>yet</b>. &middot; I haven&rsquo;t paid the electric bill <b>yet</b>."),
+    ("What have you just done, before class?",
+     "I have <b>just</b> eaten dinner.",
+     "I have <b>just</b> finished work. &middot; I have <b>just</b> parked my car."),
+    ("Have you bought any gifts yet this year?",
+     "Yes, I have. I <b>bought</b> a toy for my daughter last week.",
+     "No, I haven&rsquo;t bought any gifts <b>yet</b>."),
+    ("What costs a lot in Boston?",
+     "Rent <b>costs</b> a lot in Boston.",
+     "Winter clothes <b>cost</b> a lot. &middot; Food <b>costs</b> a lot here."),
+    ("What do you spend the most money on every month?",
+     "I <b>spend</b> the most money on rent.", "I <b>spend</b> a lot on food and gas."),
+]
+
+
+def writing_warmup(p, key):
+    items = ""
+    for i, (q, model, other) in enumerate(WARM_QS, 1):
+        alt = f'<div class="alt">Other answers: {other}</div>' if other else ""
+        items += f"""  <div class="wq">
+    <div class="q"><b class="n">{i}.</b> {q}</div>
+    <div class="model">Example: {model}</div>{alt}
+    {p.ln("<i>answers vary</i>")}
+  </div>
+"""
+    body = L.NAME_STRIP + f"""  <div class="station-bar"><div class="label">WRITING WARM-UP<span>everyone &middot; 10 minutes</span></div><div class="pg">Page 1</div></div>
+  <p class="how">Read the question and the example. Then write <b>your</b> answer. <b>You make up the answer.</b> It is about <b>your</b> life. Many answers are OK.</p>
+  <div class="key wkey">
+    <div><b>just</b> and <b>already</b> go <b>before V3</b>.<br>I have <b>just</b> eaten. I have <b>already</b> paid.</div>
+    <div><b>yet</b> goes at the <b>end</b>.<br>I haven&rsquo;t paid <b>yet</b>.<br>A time word (<i>last week</i>)? &rarr; <b>V2</b></div>
+  </div>
+{items}  <p class="star bottom"><b>&#9733; Star your best answer.</b> Read it to a teacher.</p>"""
+    tag = '<div class="keytag">ANSWER KEY</div>' if key else ""
+    return f'<section class="page">{tag}\n{body}\n</section>\n'
+
 
 # Task 1: match each question to its answer (letters are deranged: no answer sits on its own line).
 MATCH_Q = ["Have you paid the rent yet?", "Has your son eaten?", "Did you buy the coat?",
@@ -60,7 +121,7 @@ def warmup(p, key):
              ("The", "purchase price", "of the sofa is $300. Delivery is extra."),
              ("We", "budget", "our money so we can pay every bill.")]
     vl = "".join(f'<li><b class="n">{i}.</b> {a} {p.b(w)} {c}</li>' for i, (a, w, c) in enumerate(vocab, 1))
-    page1 = L.NAME_STRIP + f"""  <div class="task">
+    page1 = f"""  <div class="task">
     <h2>1. Match the question and the answer</h2>
     <p class="how">Write the letter. <b>Just</b> = a moment ago. <b>Already</b> = before now. <b>Yet</b> = up to now (questions and negatives).</p>
     <div class="match"><ol>{qs}</ol><ol>{alist}</ol></div>
@@ -103,7 +164,7 @@ def warmup(p, key):
   </div>
   <div class="task">
     <h2>6. Write about you</h2>
-    <p class="how">Write true sentences about <b>you</b>. <b>+ not</b> = negative. <b>?</b> = ask a partner. Then <b>&#9733; star your best sentence</b> and read it to a teacher.</p>
+    <p class="how">Write true sentences about <b>you</b>. <b>+ not</b> = negative. <b>?</b> = ask someone in your group. Then <b>&#9733; star your best sentence</b> and read it to a teacher.</p>
     <p class="prompt"><b>already</b> + pay</p>
     <p class="ideas">Ideas: my rent &middot; my phone bill &middot; for my bus pass</p>
     {p.ln("<i>answers vary: I have already paid my phone bill.</i>")}
@@ -114,14 +175,17 @@ def warmup(p, key):
     <p class="ideas">Ideas: on food &middot; on gas &middot; on your phone</p>
     {p.ln("<i>answers vary: How much did you spend on food last month?</i>")}
   </div>"""
-    return (L.page("wu3", "STATION 1: WARM-UP", "on your own", 1, page1, key)
-            + L.page("wu3", "STATION 1: WARM-UP", "on your own", 2, page2, key))
+    return (L.page("wu3", "STATION 1: GRAMMAR", "on your own", 2, page1, key)
+            + L.page("wu3", "STATION 1: GRAMMAR", "on your own", 3, page2, key))
 
 
 # SPEAK: short i (ship) / long ee (sheep). (word 1, word 2, the one the teacher says)
 PAIRS = [("ship", "sheep", "sheep"), ("live", "leave", "live"), ("fill", "feel", "fill"), ("sit", "seat", "seat"),
          ("chip", "cheap", "cheap"), ("bin", "bean", "bin"), ("rich", "reach", "reach"), ("it", "eat", "it")]
 # Part C: both words are real, so students must listen. (sentence start, word a, word b, end, the one the teacher says)
+# Part F: sample words from the Part D sentences (shown in the key only).
+SORT_I = ["fit", "fill", "sit", "bill", "big", "list", "lives", "sister"]
+SORT_EE = ["cheap", "keep", "seat", "meat", "cheese", "leave", "need", "read"]
 HEAR = [("I want to", "live", "leave", "here.", "leave"), ("There is a", "ship", "sheep", "in the picture.", "ship"),
         ("Can you", "fill", "feel", "it?", "feel"), ("Did you", "hit", "heat", "it?", "heat")]
 
@@ -132,6 +196,12 @@ def speak(p, key):
             f'<td class="n">{j + 1}</td><td>{p.circ(PAIRS[j][0], PAIRS[j][2] == PAIRS[j][0])}</td>'
             f'<td>{p.circ(PAIRS[j][1], PAIRS[j][2] == PAIRS[j][1])}</td>' for j in (i, i + 4)) + "</tr>"
         for i in range(4))
+    blank_rows = "".join(  # Part B: a fresh copy with nothing circled, even in the key
+        "<tr>" + "".join(f'<td class="n">{j + 1}</td><td>{PAIRS[j][0]}</td><td>{PAIRS[j][1]}</td>' for j in (i, i + 4)) + "</tr>"
+        for i in range(4))
+    def slots(words):
+        return "".join(f'<span class="ans">{w}</span>' if key else "<span></span>" for w in words[:4])
+
     hear = "".join(f'<li><b class="n">{i}.</b> {a} ({p.circ(w1, said == w1)} / {p.circ(w2, said == w2)}) {end}</li>'
                    for i, (a, w1, w2, end, said) in enumerate(HEAR, 1))
     page3 = f"""  <h2>Short <i>i</i> or long <i>ee</i>? Your mouth knows.</h2>
@@ -148,8 +218,9 @@ def speak(p, key):
     <table class="pairs">{rows}</table>
   </div>
   <div class="task">
-    <h2>B. Your turn: partner game</h2>
-    <p class="how"><b>Partner A</b> says a word from Part A. <b>Partner B</b> points to it. Right? Switch. Wrong? Smile or relax, and try again.</p>
+    <h2>B. Your turn: group game</h2>
+    <p class="how"><b>One person</b> says a word. <b>Everyone</b> circles it here. Check together. Then the next person says a word.</p>
+    <table class="pairs">{blank_rows}</table>
   </div>
   <div class="task">
     <h2>C. Listen to the sentence</h2>
@@ -181,82 +252,22 @@ def speak(p, key):
     </ol>
   </div>
   <div class="task">
-    <h2>F. My hard words</h2>
-    <p class="how">Write 3 words with short <b>i</b> or long <b>ee</b> that are hard for you. Say them to your teacher.</p>
-    {p.ln("<i>answers vary</i>")}
+    <h2>F. Sort the sounds</h2>
+    <p class="how">Find <b>8 words</b> in Part D: 4 with short <i>i</i> and 4 with long <i>ee</i>. Say each word. Write it in the right box.</p>
+    <div class="sortbox">
+      <div><div class="hd">ship &middot; short <i>i</i></div><div class="slots">{slots(SORT_I)}</div></div>
+      <div><div class="hd">sheep &middot; long <i>ee</i></div><div class="slots">{slots(SORT_EE)}</div></div>
+    </div>
   </div>
-  <p class="pass bottom"><b>You can say &ldquo;Pass.&rdquo;</b> You never have to answer a question.</p>"""
+"""
     sub = "short i / long ee &middot; with a teacher"
-    return L.page("", "STATION 2: SPEAK", sub, 3, page3, key) + L.page("", "STATION 2: SPEAK", sub, 4, page4, key)
-
-
-# GAME page 5: where does the word go? (sentence with a caret spot, word, correct sentence)
-PLACE = [("I have paid the rent.", "already", "I have <b>already</b> paid the rent."),
-         ("She has bought the tickets.", "just", "She has <b>just</b> bought the tickets."),
-         ("We haven&rsquo;t made a budget.", "yet", "We haven&rsquo;t made a budget <b>yet</b>."),
-         ("Have you saved any money?", "yet", "Have you saved any money <b>yet</b>?"),
-         ("They have spent $100 this week.", "already", "They have <b>already</b> spent $100 this week."),
-         ("He has gotten his paycheck.", "just", "He has <b>just</b> gotten his paycheck.")]
-# GAME page 6 board: (emoji, question, pattern tag, sample answer for the key)
-QUESTIONS = [
-    ("&#127968;", "Have you paid your rent yet this month?", "already / not yet", "Yes, I&rsquo;ve already paid it. / No, not yet."),
-    ("&#129509;", "Have you bought winter boots yet?", "Yes, I have. / No, not yet.", "No, I haven&rsquo;t bought them yet."),
-    ("&#128176;", "What does a bus pass cost here?", "It costs&hellip;", "It costs $90 a month."),
-    ("&#127873;", "What have you already bought for the holidays?", "I&rsquo;ve already bought&hellip;", "I&rsquo;ve already bought a toy for my son."),
-    ("&#128241;", "How do you keep track of your money?", "I keep track of&hellip;", "I keep track of my money in an app."),
-    ("&#128722;", "Where do you comparison shop?", "I comparison shop at&hellip;", "I comparison shop at Target and Walmart."),
-    ("&#127828;", "Have you eaten yet today?", "Yes, I have just&hellip; / No, not yet.", "Yes, I have just eaten a sandwich."),
-    ("&#128184;", "What did you spend money on last weekend?", "I spent&hellip; on&hellip;", "I spent $30 on gas."),
-    ("&#128092;", "Have you ever spent too much at a store?", "Have you ever + V3?", "Yes, I have. I spent too much on shoes."),
-    ("&#127974;", "Do you set aside money every month? For what?", "I set aside&hellip; for&hellip;", "I set aside $50 for my family."),
-    ("&#9749;", "How much does a coffee cost near here?", "It costs about&hellip;", "It costs about $3."),
-    ("&#128221;", "Have you made a shopping list yet this week?", "already / yet + V3", "No, I haven&rsquo;t made it yet."),
-    ("&#128717;&#65039;", "What is something that costs more in the U.S.?", "&hellip; costs more here.", "Rent costs more here."),
-    ("&#127775;", "What is the best thing you have bought this year?", "The best thing I&rsquo;ve bought&hellip;", "The best thing I&rsquo;ve bought is a warm coat."),
-    ("&#128198;", "Have you already planned your budget for December?", "already / not yet", "Yes, I&rsquo;ve already planned it."),
-]
-
-
-def game(p, key):
-    place = "".join(f'<li><b class="n">{i}.</b> <span class="caret">{s}</span> ({w}){p.ln(c)}</li>'
-                    for i, (s, w, c) in enumerate(PLACE, 1))
-    page5 = f"""  <div class="gram3" style="font-size:16px;">
-    <div><b>just</b> and <b>already</b> go<br><b>before V3</b>.<br>I have <b>just</b> paid.</div>
-    <div><b>yet</b> goes at<br>the <b>end</b>.<br>I haven&rsquo;t paid <b>yet</b>.</div>
-    <div><b>Questions:</b><br>Have you paid <b>yet</b>?<br>Has she <b>already</b> paid?</div>
-  </div>
-  <div class="task">
-    <h2>Warm up together: where does the word go?</h2>
-    <p class="how">Read the sentence. Add the word in ( ). Write the new sentence. Check with your group before the game.</p>
-    <p class="example">Example: I have eaten. (just) &rarr; I have <b>just</b> eaten.</p>
-    <ol class="items">{place}</ol>
-  </div>
-  <p class="tip bottom"><b>Remember:</b> <i>yet</i> is for questions and negatives. In a <b>yes</b> sentence, use <i>already</i>: I have <b>already</b> paid.</p>"""
-    items = [(e, q, tag, None) for e, q, tag, _ in QUESTIONS]  # samples are in the leader guide
-    page6 = f"""  <div class="task">
-    <h2>How to play</h2>
-    <ol class="items play" style="list-style:none;">
-      <li><b class="n">1.</b> Pick a question. Ask the person on your <b>left</b>. Everyone puts an <b>&#10007;</b> on it.</li>
-      <li><b class="n">2.</b> They answer with a <b>full sentence</b>. The small words in the box help. Page 5 helps with <i>just / already / yet</i>.</li>
-      <li><b class="n">3.</b> The group checks: is the grammar right? <b>Yes</b> = 1 point ( <b>|</b> ). <b>Not sure?</b> Ask a teacher.</li>
-      <li><b class="n">4.</b> Then that person picks the next question. Most points when the timer rings wins!</li>
-    </ol>
-  </div>
-  {L.board(items, key)}
-  {L.SCORE}
-  <div class="task">
-    <h2>Write your best answer</h2>
-    {p.ln("<i>answers vary: check the pattern in the box</i>")}
-  </div>
-  <p class="pass bottom"><b>You can say &ldquo;Pass.&rdquo;</b> You never have to answer a question.</p>"""
-    return (L.page("", "STATION 3: GAME", "where does it go? &middot; with your group", 5, page5, key)
-            + L.page("", "STATION 3: GAME", "money questions &middot; with your group", 6, page6, key))
+    return L.page("", "STATION 2: SPEAK", sub, 4, page3, key) + L.page("", "STATION 2: SPEAK", sub, 5, page4, key)
 
 
 # REAL WORLD: Maribel's December checklist. (bill, amount, due, paid on or "")
-BILLS = [("Rent", "$1,350", "Dec. 1", "Nov. 30"), ("Electric (Northway Electric)", "$85", "Dec. 10", ""),
-         ("Phone", "$45", "Dec. 3", "Nov. 28"), ("Internet", "$60", "Dec. 15", ""),
-         ("Bus pass (monthly)", "$90", "Dec. 1", "Dec. 1"), ("Savings (set aside)", "$100", "Dec. 1", "Dec. 1")]
+BILLS = [("Rent", "$2,350", "Dec. 1", "Nov. 30"), ("Electric (Eversource)", "$85", "Dec. 10", ""),
+         ("Phone", "$45", "Dec. 3", "Nov. 28"), ("Internet (Xfinity)", "$60", "Dec. 15", ""),
+         ("Bus pass (MBTA monthly pass)", "$90", "Dec. 1", "Dec. 1"), ("Savings (set aside)", "$100", "Dec. 1", "Dec. 1")]
 TF = [("Maribel has already paid the rent.", "T"),
       ("She has paid the internet bill.", "F"),
       ("Her phone bill costs $54.", "F"),
@@ -277,9 +288,9 @@ def real_world(p, key):
   <div class="task">
     <h2>A. Find it</h2>
     <ol class="items">
-      <li><b class="n">1.</b> How much is the rent? {p.b("$1,350", "short")}</li>
+      <li><b class="n">1.</b> How much is the rent? {p.b("$2,350", "short")}</li>
       <li><b class="n">2.</b> When is the electric bill due? {p.b("December 10", "long")}</li>
-      <li><b class="n">3.</b> How much does Maribel earn in December? {p.b("$2,400", "short")}</li>
+      <li><b class="n">3.</b> How much does Maribel earn in December? {p.b("$3,400", "short")}</li>
       <li><b class="n">4.</b> How much has she spent on groceries so far? {p.b("$95", "short")}</li>
     </ol>
   </div>
@@ -305,50 +316,36 @@ def real_world(p, key):
     <ol class="items">{asks}</ol>
     <ol class="items">
       <li><b class="n">5.</b> How much money does she need for the bills she hasn&rsquo;t paid yet? {p.b("$145", "short")}</li>
-      <li><b class="n">6.</b> <b>&#9733;</b> Add <b>every</b> line on page 1 (bills + savings + groceries $400). How much is left from $2,400?{p.ln("$1,350 + $85 + $45 + $60 + $90 + $100 + $400 = $2,130. $2,400 &minus; $2,130 = $270.")}</li>
+      <li><b class="n">6.</b> <b>&#9733;</b> Add <b>every</b> line on page 1 (bills + savings + groceries $400). How much is left from $3,400?{p.ln("$2,350 + $85 + $45 + $60 + $90 + $100 + $400 = $3,130. $3,400 &minus; $3,130 = $270.")}</li>
     </ol>
   </div>
   <div class="task">
-    <h2>E. Phone call: Northway Electric</h2>
-    <p class="how">Maribel calls about her electric bill. <b>Write your own lines</b> for B. Then read it with a partner. Switch.</p>
-    <p><b>A:</b> Northway Electric. How can I help you?</p>
-    <p><b>B:</b> Hi. I want to ask about my December bill.</p>
-    {p.ln("<i>answers vary: It looks high. / When is it due?</i>")}
-    <p><b>A:</b> OK. The total is $85. Have you paid it yet?</p>
-    <p><b>B:</b></p>
-    {p.ln("<i>No, not yet. / No, I haven&rsquo;t paid it yet.</i>")}
-    <p><b>A:</b> It&rsquo;s due on December 10. Do you want to pay now?</p>
-    <p><b>B:</b></p>
-    {p.ln("<i>answers vary: Yes, please. / No, I will pay on Friday.</i>")}
+    <h2>E. Phone call: a payment plan</h2>
+    <p class="how">Maribel can&rsquo;t pay all $85 by December 10. She calls <b>Eversource</b>. <b>&#10003; Check</b> one choice or <b>write</b> on the line. Then read it with one person in your group. Switch.</p>
+    <div class="call">
+    <p><b>A:</b> Thank you for calling Eversource. How can I help you?</p>
+    <p><b>B:</b> Hi. I can&rsquo;t pay my December bill all at once. Can I set up a <b>payment plan</b>?</p>
+    <p><b>A:</b> Sure. What&rsquo;s your name?</p>
+    <p><b>B:</b> My name is {p.b("Maribel Ortiz", "long")}.</p>
+    <p><b>A:</b> Thank you. Your bill is $85. Have you paid any of it yet?</p>
+    <p><b>B:</b> {p.cb(False)} No, I haven&rsquo;t paid it yet. &nbsp; {p.cb(False)} Yes, I have already paid $20.</p>
+    <p><b>A:</b> OK. How much can you pay today?</p>
+    <p><b>B:</b> I can pay {p.b("$40", "short")} today.</p>
+    <p><b>A:</b> No problem. You can pay the rest in January. Is January 10 OK?</p>
+    <p><b>B:</b> {p.cb(False)} Yes, that&rsquo;s great. &nbsp; {p.cb(False)} Can I pay on January {p.b("15", "short")}?</p>
+    <p><b>A:</b> OK. Your payment plan is set up. Anything else?</p>
+    <p><b>B:</b> No, thank you. Have a good day!</p>
+    </div>
+    <p class="prompt"><b>&#9733;</b> Maribel hasn&rsquo;t paid any of it yet. She pays $40 today. How much does she pay in January? {p.b("$45", "short")}</p>
   </div>"""
     sub = "with your group"
-    return L.page("rw", "STATION 4: REAL WORLD", sub, 7, page7, key) + L.page("rw", "STATION 4: REAL WORLD", sub, 8, page8, key)
-
-
-def write_about_you(p, key):
-    body = f"""<div class="task">
-    <h2>My money this week</h2>
-    <p class="how">Write about yourself or an imaginary person. Use <b>have/has + V3</b>, and <b>cost</b> or <b>spend</b>.</p>
-    <p class="example">Example: I have already paid my phone bill this month.</p>
-    <p class="prompt"><b>1. Already:</b> a bill or payment you finished before today.</p>
-    {p.ln("<i>Example: I have already paid the rent.</i>", 2)}
-    <p class="prompt"><b>2. Not yet:</b> something you want to buy, but haven&rsquo;t bought.</p>
-    {p.ln("<i>Example: I haven&rsquo;t bought a new phone yet.</i>", 2)}
-    <p class="prompt"><b>3. Just:</b> something you did a moment ago.</p>
-    {p.ln("<i>Example: I have just finished page 9.</i>", 2)}
-    <p class="prompt"><b>4. Cost:</b> something that costs a lot here.</p>
-    {p.ln("<i>Example: Rent costs a lot in Boston.</i>", 2)}
-    <p class="prompt"><b>5. Ask a partner:</b> Have you &hellip; yet? Write their answer.</p>
-    {p.ln("<i>Example: Have you made a budget yet? No, not yet.</i>", 2)}
-    </div>
-    <div class="tip bottom"><b>Check together:</b> underline <i>have</i> or <i>has</i>. Circle the V3. Is <i>yet</i> at the end?</div>"""
-    return L.page("", "FINISHED EARLY?", "write about you", 10, body, key)
+    return L.page("rw", "STATION 4: REAL WORLD", sub, 6, page7, key) + L.page("rw", "STATION 4: REAL WORLD", sub, 7, page8, key)
 
 
 def packet(key):
     p = L.P(key)
-    body = (warmup(p, key) + speak(p, key) + game(p, key) + real_world(p, key)
-            + L.verb_charts(9, COST, "they", SPEND, "she", key) + write_about_you(p, key))
+    body = (writing_warmup(p, key) + warmup(p, key) + speak(p, key) + real_world(p, key)
+            + L.verb_charts(8, COST, "they", SPEND, "she", key))
     return L.doc("Week 12 Tuesday Stations Packet" + (" (Answer Key)" if key else ""),
                  L.packet_css(key) + L.NO_COVER_CSS + EXTRA_CSS, body)
 
@@ -357,7 +354,7 @@ DOC_CSS = """
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif; color: #1f2a33; background: #fff;
          font-size: 17px; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  /* Table copy for the REAL WORLD station: print in color, 2 copies. Made-up people, companies, and amounts. */
+  /* Table copy for the REAL WORLD station: print in color, 2 copies. Made-up person and amounts; real Boston companies. */
   .page { width: 8.5in; height: 11in; padding: 0.5in 0.6in; display: flex; flex-direction: column; overflow: hidden;
           page-break-after: always; break-after: page; }
   @media screen { body { background: #e6e6e6; padding: 24px 0; } .page { background: #fff; margin: 0 auto 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.25); } }
@@ -390,12 +387,12 @@ def documents():
                    for bill, amt, due, paid in BILLS)
     sheet1 = f"""<section class="page">
   <div class="station">Station 4: REAL WORLD &middot; Page 1 of 2 &middot; Leave this on the table</div>
-  <div class="hero"><div><div style="font-size:16px;">Maribel Ortiz</div><h1>My December Money Checklist</h1></div>
-    <div class="pay">Pay this month<br><span style="font-size:24px;">$2,400</span></div></div>
+  <div class="hero"><div><div style="font-size:16px;">Maribel Ortiz &middot; Dorchester, Boston</div><h1>My December Money Checklist</h1></div>
+    <div class="pay">Pay this month<br><span style="font-size:24px;">$3,400</span></div></div>
   <table class="bills"><tr><th>Bill</th><th>Amount</th><th>Due</th><th>Paid on</th></tr>{rows}</table>
   <table class="bills"><tr><th>Groceries budget</th><th>Budget</th><th>Spent so far</th><th>Left</th></tr>
     <tr><td>Food for the month</td><td>$400</td><td>$95</td><td>$305</td></tr></table>
-  <div class="note"><b>Maribel&rsquo;s notes</b><br>&bull; Today is Tuesday, December 1. I just bought my bus pass.<br>&bull; I keep track of every bill on this page.<br>&bull; Pay the electric bill before Dec. 10!<br>&bull; I need a winter coat. Comparison shop first (page 2).</div>
+  <div class="note"><b>Maribel&rsquo;s notes</b><br>&bull; Today is Tuesday, December 1. I just bought my bus pass.<br>&bull; I keep track of every bill on this page.<br>&bull; Pay Eversource (electric) before Dec. 10!<br>&bull; I need a winter coat. Comparison shop first (page 2).</div>
 </section>"""
     sheet2 = """<section class="page">
   <div class="station">Station 4: REAL WORLD &middot; Page 2 of 2 &middot; Leave this on the table</div>
@@ -404,9 +401,9 @@ def documents():
     <div class="sub">Maribel&rsquo;s app &middot; Nov. 28 &ndash; Dec. 1</div>
     <div class="row"><span>Nov. 28 &middot; Phone bill</span><b>&minus;$45.00</b></div>
     <div class="row"><span>Nov. 29 &middot; Groceries</span><b>&minus;$62.40</b></div>
-    <div class="row"><span>Nov. 30 &middot; Rent</span><b>&minus;$1,350.00</b></div>
+    <div class="row"><span>Nov. 30 &middot; Rent</span><b>&minus;$2,350.00</b></div>
     <div class="row"><span>Nov. 30 &middot; Groceries</span><b>&minus;$32.60</b></div>
-    <div class="row"><span>Dec. 1 &middot; Bus pass</span><b>&minus;$90.00</b></div>
+    <div class="row"><span>Dec. 1 &middot; MBTA monthly pass</span><b>&minus;$90.00</b></div>
     <div class="row"><span>Dec. 1 &middot; Savings (set aside)</span><b>&minus;$100.00</b></div>
   </div>
   <h2 style="font-size:24px; color:#1f5f7a; margin-bottom:8px;">The same winter coat, two stores</h2>
@@ -427,9 +424,9 @@ def self_check():
                  for i, (_, a) in enumerate(TF, 1))
     body = f"""<h2>A. Find it</h2>
     <table>
-      <tr><td class="n">1</td><td class="a">$1,350</td><td class="why"></td></tr>
+      <tr><td class="n">1</td><td class="a">$2,350</td><td class="why"></td></tr>
       <tr><td class="n">2</td><td class="a">December 10</td><td class="why"></td></tr>
-      <tr><td class="n">3</td><td class="a">$2,400</td><td class="why">Pay this month</td></tr>
+      <tr><td class="n">3</td><td class="a">$3,400</td><td class="why">Pay this month</td></tr>
       <tr><td class="n">4</td><td class="a">$95</td><td class="why">Spent so far</td></tr>
     </table>
     <h2>B. True, false, or not on the page?</h2>
@@ -441,29 +438,29 @@ def self_check():
       <tr><td class="n">3</td><td class="a">Store B, $7.49</td><td class="why">$79.99 &minus; $72.50</td></tr>
     </table>
     <div class="tip"><b>Different answer?</b> Find it on the page together. <b>Part D hint:</b> look at the <b>Paid on</b> column.</div>"""
-    return L.self_check_doc("Week 12 Station 4 Self-Check", body, page_ref="packet page 7")
+    return L.self_check_doc("Week 12 Station 4 Self-Check", body, page_ref="packet page 6")
 
 
 def leader_guide():
     words = "".join(f'<tr><td class="n">{i + 1}</td><td>{PAIRS[i][2]}</td><td class="n">{i + 5}</td><td>{PAIRS[i + 4][2]}</td></tr>' for i in range(4))
     top = L.leader_top(12, "12/1/26", STATIONS, [
         "<b>This week:</b> practice <b>just, already, yet</b> (started Thu 11/19; no Thursday class Thanksgiving week). Quiz verbs: <b>cost, spend</b>. <b>Week 12 Quiz</b> (just / already / yet) opens Thu 12/3, due Tue 12/8.",
-        "<b>Before class:</b> print the packet double-sided (no cover page; tell groups their station order out loud or on the board). Station 3 needs a timer. Print the 2 color pages (2 copies) and the self-check card.",
+        "<b>Before class:</b> print the packet double-sided (no cover page; tell groups their station order out loud or on the board). <b>Station 3:</b> bring your card game (no packet pages). Print the 2 color pages (2 copies) and the self-check card.",
+        "<b>6:00&ndash;6:10, everyone:</b> Writing warm-up (packet page 1) at their seats. Volunteer arrives and settles in. Walk around and read starred answers. Then groups go to their first station.",
         "<b>Floating:</b> start each block at <b>Station 4</b> (read the <b>Paid on</b> column together and do Part B #1). Then Station 3, then Station 1.",
-        "<b>Effort credit:</b> record meaningful attempts, explanations, and revisions through the teacher points workflow. Avoid duplicate credit for the same work.",
-        "<b>Moves:</b> 3-minute warning, then move. <b>Finished early</b> anywhere &rarr; verb charts (page 9) or write about you (page 10).",
-    ])
+        "<b>Moves:</b> 3-minute warning, then move. <b>Finished early</b> anywhere &rarr; verb charts (page 8).",
+    ], times=("6:10&ndash;6:33", "6:35&ndash;6:58", "7:00&ndash;7:23", "7:25&ndash;7:48"))
     page1 = f"""<section class="page">
   {top}
-  <div class="header-row" style="margin-top:6px;"><h1>Leading Station 2: SPEAK (short i / long ee)</h1><span class="tag">Packet pages 3&ndash;4</span></div>
+  <div class="header-row" style="margin-top:6px;"><h1>Leading Station 2: SPEAK (short i / long ee)</h1><span class="tag">Packet pages 4&ndash;5</span></div>
   <p>Short <b>i</b> (<i>ship, live, fill</i>) is quick and relaxed. Long <b>ee</b> (<i>sheep, leave, feel</i>) is longer, with spread lips. Many learners use one sound for both, so <i>cheap</i> and <i>chip</i> or <i>leave</i> and <i>live</i> get confused at work and in stores. This matches the app&rsquo;s Short i vs Long e Minimal Pair Lab this week.</p>
   <table class="timeline">
     <tr><td>3 min</td><td><b>Your mouth knows.</b> Fingers on the corners of the mouth: relax for <i>ship</i>, smile for <i>sheep</i>.</td></tr>
     <tr><td>5 min</td><td><b>A. Listen and circle.</b> Say each word once, naturally. Then check.</td></tr>
-    <tr><td>4 min</td><td><b>B. Partner game.</b> Walk around. If wrong, model once: relax or smile.</td></tr>
+    <tr><td>4 min</td><td><b>B. Group game.</b> Go around the circle, one word each. If wrong, model once: relax or smile.</td></tr>
     <tr><td>3 min</td><td><b>C. Sentences.</b> Read each sentence with the word below.</td></tr>
     <tr><td>5 min</td><td><b>D. Read aloud.</b> One sentence each. Fix only the i / ee words.</td></tr>
-    <tr><td>5 min</td><td><b>E + F.</b> Talk, then each person says their 3 hard words.</td></tr>
+    <tr><td>5 min</td><td><b>E + F.</b> Talk, then sort 8 words from Part D. Have them say each word as they write it.</td></tr>
   </table>
   <div class="cols">
     <div>
@@ -489,7 +486,11 @@ def leader_guide():
     page2 = f"""<section class="page">
   <div class="header-row"><h1>Answer Keys</h1><span class="tag">Week 12 &middot; Tue 12/1/26 &middot; full key: packet-key PDF</span></div>
   <div class="box">
-    <h2>Station 1: WARM-UP (pages 1&ndash;2)</h2>
+    <h2>Page 1: Writing warm-up (everyone, 6:00)</h2>
+    <p>Answers vary. Check <i>just / already</i> before V3 and <i>yet</i> at the end. Common errors: <i>I <s>already have</s> paid</i> &rarr; <i>I have <b>already</b> paid</i>; <i>I <s>didn&rsquo;t</s> done it yet</i> &rarr; <i>I <b>haven&rsquo;t</b> done it yet</i>; #4 with a time word (<i>last week</i>) &rarr; V2; #5 <i>it cost<b>s</b></i>.</p>
+  </div>
+  <div class="box">
+    <h2>Station 1: GRAMMAR (pages 2&ndash;3)</h2>
     <div class="cols">
       <div>
         <p><b>1. Match:</b> {" &middot; ".join(f"{i} {ans[i]}" for i in range(1, 6))}</p>
@@ -504,24 +505,18 @@ def leader_guide():
     </div>
   </div>
   <div class="box">
-    <h2>Station 2: SPEAK (pages 3&ndash;4)</h2>
-    <p><b>A:</b> {" &middot; ".join(f"{i + 1} {c}" for i, (_, _, c) in enumerate(PAIRS))} &middot; <b>C:</b> {" &middot; ".join(f"{i} {said}" for i, (_, _, _, _, said) in enumerate(HEAR, 1))} &middot; <b>D&ndash;F:</b> answers vary.</p>
+    <h2>Station 2: SPEAK (pages 4&ndash;5)</h2>
+    <p><b>A:</b> {" &middot; ".join(f"{i + 1} {c}" for i, (_, _, c) in enumerate(PAIRS))} &middot; <b>C:</b> {" &middot; ".join(f"{i} {said}" for i, (_, _, _, _, said) in enumerate(HEAR, 1))} &middot; <b>D&ndash;E:</b> answers vary &middot; <b>F</b> (any 4 + 4): <i>i</i> {", ".join(SORT_I)} &middot; <i>ee</i> {", ".join(SORT_EE)}</p>
   </div>
   <div class="box">
-    <h2>Station 3: GAME (pages 5&ndash;6)</h2>
-    <p><b>Page 5:</b> {" &middot; ".join(f"{i} {c}" for i, (_, _, c) in enumerate(PLACE, 1))}</p>
-    <p><b>Board samples:</b> {" &middot; ".join(f"{i} {a}" for i, (_, _, _, a) in enumerate(QUESTIONS, 1) if i in (1, 4, 7, 9, 12))} &middot; others: answers vary; check the pattern in the box.</p>
+    <h2>Station 4: REAL WORLD, December money checklist (pages 6&ndash;7 + 2 color pages)</h2>
+    <p><b>A:</b> 1 $2,350 &middot; 2 December 10 &middot; 3 $3,400 &middot; 4 $95 &middot; <b>B:</b> 1 True &middot; 2 False &middot; 3 False ($45) &middot; 4 Not on the page &middot; 5 True &middot; 6 True &middot; <b>C:</b> 1 $79.99 &middot; 2 $72.50 &middot; 3 Store B, saves $7.49</p>
+    <p><b>D:</b> {" &middot; ".join(f"{i} {a}" for i, (_, a) in enumerate(ASK, 1))} &middot; 5 $145 ($85 + $60) &middot; &#9733;6 $3,130 total, <b>$270 left</b></p>
+    <p><b>E (payment plan):</b> any choice is OK; name and amounts vary (Maribel&rsquo;s name works). Listen for <i>I haven&rsquo;t paid it yet</i> and <i>I have already paid</i>. &#9733; $85 &minus; $40 = <b>$45</b>.</p>
+    <p style="font-size:12px;">Maribel and the amounts are made up; Eversource, MBTA, and Xfinity are real (the MBTA monthly bus pass is $90). No sales tax on clothing under $175 in Massachusetts. A self-check card for Parts A&ndash;C goes face-down on the table.</p>
   </div>
   <div class="box">
-    <h2>Station 4: REAL WORLD, December money checklist (pages 7&ndash;8 + 2 color pages)</h2>
-    <p><b>A:</b> 1 $1,350 &middot; 2 December 10 &middot; 3 $2,400 &middot; 4 $95 &middot; <b>B:</b> 1 True &middot; 2 False &middot; 3 False ($45) &middot; 4 Not on the page &middot; 5 True &middot; 6 True &middot; <b>C:</b> 1 $79.99 &middot; 2 $72.50 &middot; 3 Store B, saves $7.49</p>
-    <p><b>D:</b> {" &middot; ".join(f"{i} {a}" for i, (_, a) in enumerate(ASK, 1))} &middot; 5 $145 ($85 + $60) &middot; &#9733;6 $2,130 total, <b>$270 left</b></p>
-    <p><b>E:</b> answers vary. Check <i>No, not yet. / No, I haven&rsquo;t paid it yet.</i></p>
-    <p style="font-size:12px;">People, companies, and amounts are made up. No sales tax on clothing under $175 in Massachusetts. A self-check card for Parts A&ndash;C goes face-down on the table.</p>
-  </div>
-  <div class="box">
-    <h2>FINISHED EARLY: verb charts (page 9) and write about you (page 10)</h2>
-    <p><b>Page 10:</b> answers vary. Check have/has + V3; just/already before V3; yet at the end.</p>
+    <h2>FINISHED EARLY: verb charts (page 8)</h2>
     <p><b>Chart 1 (they + cost, helpers only):</b> Present: &mdash; / don&rsquo;t / Do &middot; Past: &mdash; / didn&rsquo;t / Did &middot; Future: will / won&rsquo;t / Will &middot; Pres. cont.: are / aren&rsquo;t / Are &middot; Past cont.: were / weren&rsquo;t / Were &middot; Fut. cont.: will be / won&rsquo;t be / Will &hellip; be &middot; Pres. perfect: have / haven&rsquo;t / Have</p>
     <p><b>Chart 2 (she + spend):</b> spend, spends, spending, spent, spent &middot; {" &middot; ".join(" / ".join(r) for r in L.conjugate("she", SPEND))}</p>
   </div>
@@ -531,8 +526,8 @@ def leader_guide():
 
 if __name__ == "__main__":
     outputs = {
-        f"{STEM}-packet.html": (packet(False), 10),
-        f"{STEM}-packet-key.html": (packet(True), 10),
+        f"{STEM}-packet.html": (packet(False), 8),
+        f"{STEM}-packet-key.html": (packet(True), 8),
         f"{STEM}-leader-guide.html": (leader_guide(), 2),
         f"{STEM}-real-world-document.html": (documents(), 2),
         f"{STEM}-real-world-self-check.html": (self_check(), 1),
