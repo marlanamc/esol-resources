@@ -69,8 +69,12 @@ Before building a new day's warmup:
 - **Two-up landscape, cut in half.** One printed sheet = two identical
   student copies, divided by a dashed vertical cut line. This halves paper
   cost — never break this layout.
-- **Font: Atkinson Hyperlegible** (via Google Fonts), falling back to
-  Arial/Helvetica. It's designed for readability at small sizes, which
+- **Font: Atkinson Hyperlegible**, loaded from the local font files in
+  `FY27/worksheets/warmups/fonts/` via `@font-face` (never Google Fonts:
+  headless Chrome sometimes prints before the web font arrives and the
+  whole PDF silently comes out in Arial). Check with
+  `pdffonts file.pdf` that AtkinsonHyperlegible is embedded; a little
+  Arial is fine, since it only covers symbols like arrows and check marks. It's designed for readability at small sizes, which
   matters since two copies share one landscape sheet.
 - **Let CSS flow decide spacing — never hand-place content with fixed
   pixel/point coordinates.** A hardcoded coordinate layout (the old
@@ -368,8 +372,12 @@ or just leave last year's `FY26/` folder in place and start a fresh
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>[TOPIC] Arrival Warm-Up</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Italic.ttf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
+</style>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
