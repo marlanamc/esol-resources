@@ -532,8 +532,10 @@ def pdf(html_path, pages=None):
     return n
 
 
-def leader_top(week, date_short, stations, bullets):
+def leader_top(week, date_short, stations, bullets,
+               times=("6:00&ndash;6:25", "6:27&ndash;6:52", "6:54&ndash;7:19", "7:21&ndash;7:46")):
     """Leader guide page 1 header, rotation table, and the 'how tonight works' bullets."""
+    heads = "".join(f'<th>Block {i}<span class="time">{t}</span></th>' for i, t in enumerate(times, 1))
     rows = "".join(
         f'<tr><td class="g">{g}<span>{"late arrivals" if g == "D" else "on time"}</span></td>'
         + "".join(f"<td>{n} &middot; {stations[n - 1][0]}</td>" for n in order) + "</tr>"
@@ -541,7 +543,7 @@ def leader_top(week, date_short, stations, bullets):
     lis = "".join(f"<li>{b}</li>" for b in bullets)
     return f"""<div class="header-row"><h1>Tuesday Stations &middot; Leader Guide</h1><span class="tag">Week {week} &middot; Tue {date_short} &middot; not for students</span></div>
   <table class="rotation">
-    <tr><th>Group</th><th>Block 1<span class="time">6:00&ndash;6:25</span></th><th>Block 2<span class="time">6:27&ndash;6:52</span></th><th>Block 3<span class="time">6:54&ndash;7:19</span></th><th>Block 4<span class="time">7:21&ndash;7:46</span></th></tr>
+    <tr><th>Group</th>{heads}</tr>
     {rows}
     <tr class="who"><td class="g">Adults</td><td colspan="4">One adult stays at <b>Station 2 (SPEAK)</b> all night. The other <b>floats</b> between Stations 1, 3, and 4.</td></tr>
   </table>
