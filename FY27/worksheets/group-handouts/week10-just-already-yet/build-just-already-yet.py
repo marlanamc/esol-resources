@@ -2,12 +2,12 @@
 """Week 10 (Thursday Nov 19): Just, Already, Yet: the day before Thanksgiving with Mandy and Kevin.
 
 One data set drives everything, so the slides always match the worksheet and key:
-  just-already-yet-worksheet.html/.pdf   schedule card (p1) + worksheet (p2-5)
+  just-already-yet-worksheet.html/.pdf   schedule card (p1) + worksheet (p2-4)
   just-already-yet-key.html/.pdf         same pages, answers filled in
   just-already-yet-slides.html/.pdf      click-through follow-along slides
 
 Print: page 1 single-sided (the schedule card stays on the desk),
-pages 2-5 double-sided (2 sheets).
+pages 2-4 double-sided (2 sheets, last side blank).
 
     python3 build-just-already-yet.py
 Needs Google Chrome (for the PDFs) and pdfinfo.
@@ -217,7 +217,7 @@ def day_timeline(start, end, now=None, key=False, slide=False, clock=""):
     Slide: the NOW line appears on the first Next, and the dots turn already / just / yet colors."""
     ink = SLIDE_INK if slide else PRINT_INK
     halo = HALO.format(**ink)
-    track_ys, height = (72, 134), 162
+    track_ys, height = ((72, 134), 162) if slide else ((66, 120), 148)  # print: tighter, fits 3 parts a page
     x, out = tl_frame(start, end, height, track_ys, list(PEOPLE), ink)
     reveal = []
     if now is not None and (key or slide):
@@ -267,12 +267,12 @@ def blank_timeline(key=False, slide=False):
 WS_CSS = """
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif; color: #000; background: #fff; font-size: 14px; line-height: 1.35; }
-.page { width: 8.5in; height: 11in; padding: 0.4in 0.45in; display: flex; flex-direction: column; overflow: hidden; break-after: page; }
+.page { width: 8.5in; height: 11in; padding: 0.3in 0.45in; display: flex; flex-direction: column; overflow: hidden; break-after: page; }
 @media screen { body { background: #e6e6e6; padding: 24px 0; } .page { background: #fff; margin: 0 auto 24px; box-shadow: 0 1px 4px rgba(0,0,0,.25); } }
 @media print { @page { size: letter portrait; margin: 0; } }
 * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 h1 { font-size: 22px; }
-h2 { font-size: 18px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+h2 { font-size: 18px; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; }
 .small { font-size: 11px; }
 .name-row { display: flex; gap: 18px; align-items: flex-end; font-size: 18px; font-weight: bold; margin-bottom: 8px; }
 .name-row .fill { flex: 1; border-bottom: 2px solid #000; height: 26px; }
@@ -295,8 +295,9 @@ h2 { font-size: 18px; margin-bottom: 4px; display: flex; align-items: center; ga
 .how li { border: 1.5px solid #000; padding: 2px 8px; display: flex; gap: 7px; align-items: center; }
 .bigtl { flex: 1; border: 1.5px solid #000; padding: 4px 10px; display: flex; align-items: center; }
 .bigtl svg { width: 100%; height: auto; display: block; }
-svg.tl { width: 100%; height: auto; display: block; margin: 2px 0 4px; }
-.tl-hint { font-size: 13px; font-style: italic; }
+svg.tl { width: 100%; height: auto; display: block; margin: 0 0 2px; }
+.tl-hint { font-size: 13px; font-style: italic; font-weight: normal; }
+h2 .tl-hint { margin-left: auto; }
 .how li b.n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; }
 .scheds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; min-height: 0; align-items: stretch; }
 .sched > table { flex: 1; }
@@ -312,17 +313,17 @@ svg.tl { width: 100%; height: auto; display: block; margin: 2px 0 4px; }
 .v3grid { display: grid; grid-template-columns: repeat(4, max-content); gap: 1px 16px; font-size: 14px; white-space: nowrap; }
 .v3grid b { font-weight: bold; }
 .reg { font-size: 14px; border-left: 1.5px solid #000; padding-left: 12px; }
-.part { border: 2px solid #000; padding: 5px 11px 6px; margin-bottom: 7px; }
+.part { border: 2px solid #000; padding: 4px 11px 5px; margin-bottom: 6px; }
 .clock { display: inline-block; border: 2px solid #000; border-radius: 6px; padding: 0 7px; font-size: 18px; font-weight: bold; }
-.hint { font-size: 14px; margin-bottom: 2px; }
+.hint { font-size: 14px; margin-bottom: 0; line-height: 1.25; }
 .lines { list-style: none; counter-reset: l; }
-.lines li { counter-increment: l; display: flex; align-items: flex-end; gap: 6px; min-height: 34px; font-size: 16px; padding-bottom: 3px; flex-wrap: wrap; }
+.lines li { counter-increment: l; display: flex; align-items: flex-end; gap: 6px; min-height: 28px; font-size: 16px; padding-bottom: 2px; flex-wrap: wrap; }
 .lines li::before { content: counter(l) "."; font-weight: bold; width: 18px; flex: none; }
 .blank { display: inline-block; border-bottom: 1.5px solid #000; height: 24px; }
 .ans { display: inline-block; border-bottom: 1.5px solid #000; font-weight: bold; font-style: italic; text-align: center; padding: 0 4px; }
 .fill { flex: 1; border-bottom: 1.5px solid #000; min-height: 26px; font-style: italic; font-weight: bold; padding: 0 4px; }
 .word { flex: none; width: 1.5in; display: flex; gap: 4px; align-items: center; font-weight: bold; }
-.also { font-size: 11px; font-style: italic; margin-top: 2px; }
+.also { font-size: 11px; font-style: italic; margin-top: 0; line-height: 1.1; }
 .qa li { flex-direction: column; align-items: stretch; gap: 3px; }
 .qa li { position: relative; padding-left: 24px; }
 .qa li::before { position: absolute; left: 0; top: 2px; }
@@ -349,6 +350,7 @@ table.interview td.c { width: 1.15in; text-align: center; }
 .check span { margin-right: 12px; white-space: nowrap; display: inline-block; }
 .foot { font-size: 11px; text-align: right; margin-top: 4px; }
 .page.spread .part { margin-bottom: 14px; }
+.page.spread .own-lines li { min-height: 40px; }
 """
 
 
@@ -390,8 +392,8 @@ def page_card(key):
 def part_a(key):
     out = []
     for n, item in enumerate(PART_A, 1):
-        tl_hint = f'<p class="tl-hint">✎ Draw the NOW line at <b>{item["clock"]}</b>. Then write.</p>'
-        head = (f'<h2>A{n}. <span class="clock">{item["clock"]}</span> {item["title"]}</h2>{tl_hint}'
+        tl_hint = f'<span class="tl-hint">✎ Draw the NOW line at <b>{item["clock"]}</b>. Then write.</span>'
+        head = (f'<h2>A{n}. <span class="clock">{item["clock"]}</span> {item["title"]}{tl_hint}</h2>'
                 f'{day_timeline(*item["win"], now=item["now"], key=key)}<p class="hint">{item["how"]}</p>')
         if "lines" in item:
             body = "".join(f"<li>{blanks(t, key, 0.95 if n == 1 else 2.4)}</li>" for t in item["lines"])
@@ -421,8 +423,8 @@ def part_b(key):
     items.append(f'<li><div class="qrow"><span class="q">Your question: Has ______ ______ yet?</span></div>'
                  f'<span class="fill">{own_q + " " + own_a if key else ""}</span></li>')
     now = PART_B_TIME[1]
-    return (f'<div class="part"><h2>B. <span class="clock">{clock}</span> Ask and answer.</h2>'
-            f'<p class="tl-hint">✎ Draw the NOW line at <b>{clock}</b>. Then answer.</p>{day_timeline(*PART_B_WIN, now=now, key=key)}'
+    return (f'<div class="part"><h2>B. <span class="clock">{clock}</span> Ask and answer.'
+            f'<span class="tl-hint">✎ Draw the NOW line at <b>{clock}</b>. Then answer.</span></h2>{day_timeline(*PART_B_WIN, now=now, key=key)}'
             f'<p class="hint">Circle the short answer. Then write a full sentence. Last line: write your own question and ask a partner.</p>'
             f'<ol class="lines qa">{"".join(items)}</ol></div>')
 
@@ -474,24 +476,19 @@ def worksheet(key):
     flag = ' <span class="key-flag">KEY</span>' if key else ""
     a = part_a(key)
     p2 = f"""<section class="page">
-<div class="title-row"><h1>Part A: What time is it?{flag}</h1><span class="sub">Use your schedule card and the time lines.</span></div>
 {a[0]}
 {a[1]}
-<p class="foot" style="margin-top:auto">Turn over for A3 →</p>
+{a[2]}
 </section>"""
     p3 = f"""<section class="page">
-{a[2]}
 {a[3]}
-{checklist()}
-<p class="foot">Next page: Part B →</p>
-</section>"""
-    p4 = f"""<section class="page spread">
 {part_b(key)}
 {part_c(key)}
 </section>"""
-    p5 = f"""<section class="page spread">
+    p4 = f"""<section class="page spread">
 {part_d(key)}
 {part_e(key)}
+{checklist()}
 </section>"""
     title = "Just, Already, Yet: Answer Key" if key else "Just, Already, Yet: Worksheet"
     return f"""<!doctype html>
@@ -503,7 +500,6 @@ def worksheet(key):
 {p2}
 {p3}
 {p4}
-{p5}
 </body></html>"""
 
 
@@ -949,7 +945,7 @@ if __name__ == "__main__":
     for name, key in (("just-already-yet-worksheet", False), ("just-already-yet-key", True)):
         out = HERE / f"{name}.html"
         out.write_text(worksheet(key))
-        to_pdf(out, 5)
+        to_pdf(out, 4)
     out = HERE / "just-already-yet-slides.html"
     html = build_slides()
     out.write_text(html)

@@ -7,7 +7,7 @@ rule key, 4-column phrase bank); the style block is read from that file so every
 sheet matches it. Back pages use a different set of activities each week.
 
     python3 build-phrase-banks.py           # all six
-    python3 build-phrase-banks.py week12-for-since  # just one
+    python3 build-phrase-banks.py week12-spending-budgeting  # just one
 writes <slug>.html and <slug>.pdf next to this file.
 """
 import re
@@ -407,13 +407,45 @@ def fall_review():
     return sheet("Fall Review Roll a Sentence Worksheet", "Fall Review: Roll a Sentence", forms, rules, bk, "Roll, Say, Write", back)
 
 
+# Revised Thanksgiving pacing: Weeks 12-14.
+def spending_budgeting():
+    forms = box(1, "Two money verbs", "Week 12: December 1 and 3", """<table class="interview"><tr><th>V1</th><th>V1-s</th><th>V-ing</th><th>V2</th><th>V3</th></tr><tr><td>cost</td><td>costs</td><td>costing</td><td>cost</td><td>cost</td></tr><tr><td>spend</td><td>spends</td><td>spending</td><td>spent</td><td>spent</td></tr></table><p style="margin-top:6px">A thing <b>costs</b> money: The coat costs $70.<br>A person <b>spends</b> money: I spent $70 on a coat.</p>""")
+    rules = box(2, "A short update", "Use <b>have / has + V3</b>.", '<div class="rules">' + ''.join([
+        rule("Just: a moment ago", chips("I have", ("just",), "paid."), "She has just bought a coat.", "I have just buy a coat."),
+        rule("Already: done before now", chips("I have", ("already",), "saved $50."), "We have already made a budget.", "I already have save $50."),
+        rule("Not yet: up to now", chips("I haven't paid", ("yet.",)), "She hasn't bought it yet.", "She hasn't buy it yet."),
+        rule("Ask with yet", chips("Have you paid", ("yet?",)), "Yes, I have. / No, not yet.", "Have you pay yet?")
+    ]) + '</div>')
+    bk = '<h2>3. Spending phrase bank</h2>' + bank([
+        ("Plan", ["make a budget", "set aside $20", "keep track of spending", "save for a coat"]),
+        ("Shop", ["comparison shop", "check the purchase price", "find the total cost", "compare two coats"]),
+        ("Bills", ["pay the rent", "pay the phone bill", "buy a bus pass", "pay online"]),
+        ("V3 for updates", ["made a budget", "set aside $20", "paid the rent", "bought a coat", "spent $50", "saved money"])
+    ], "<b>Big numbers:</b> 1,000 = one thousand; 1,000,000 = one million; 1,000,000,000 = one billion; 1,000,000,000,000 = one trillion. Read each group of three digits.")
+    back = ''.join([
+        box(4, "My spending update", "Real or imagined. Use the bank; write full sentences.", rows(("example", "I have already paid my phone bill."), ["just", "already", "not yet", "question"])),
+        box(5, "Compare and explain", "Use a calculator if you want.", """<div class="rank" style="grid-template-columns:1fr 1fr"><div><b>Coat A</b>$79.99 + free shipping</div><div><b>Coat B</b>$64.50 + $8 shipping</div></div><p>Total A: __________ Total B: __________</p><p>Which costs less? __________ How much less? __________</p><div class="line"></div><p class="hint">Explain your choice: I will spend ... because ...</p>"""),
+        box(6, "Read and write numbers", "Say each number to a partner, then write it in words.", rows(("example", "2,400 = two thousand four hundred"), ["15,000", "2,500,000"], "wide")),
+        '<div class="hint">Your meaningful attempts and revisions count toward effort credit. Show your work to your teacher.</div>',
+        check(["have / has + V3", "just / already before V3", "yet at the end"])
+    ])
+    return sheet("Week 12 Spending and Budgeting", "Spending and Budgeting", forms, rules, bk, "Practice and Explain", back)
+
+
+def how_long_and_how_much():
+    first = for_since().replace("Thursday, December 3, 2026", "Thursday, December 10, 2026")
+    second = how_much()
+    body = second.split("<body>", 1)[1].split("</body>", 1)[0]
+    return first.replace("<title>For and Since Worksheet</title>", "<title>Week 13: How Long and How Much</title>").replace("</body>", body + "</body>")
+
+
 # File names start with the course week the grammar starts (two digits so they sort).
 SHEETS = {
     "week09-have-you-ever": have_you_ever,
     "week10-good-at": good_at,
-    "week12-for-since": for_since,
-    "week13-comparatives": comparatives,
-    "week14-how-much-how-many": how_much,
+    "week12-spending-budgeting": spending_budgeting,
+    "week13-how-long-how-much": how_long_and_how_much,
+    "week14-comparatives": comparatives,
     "week15-fall-review-roll-a-sentence": fall_review,
 }
 
@@ -429,4 +461,5 @@ if __name__ == "__main__":
                         f"--print-to-pdf={pdf}", out.resolve().as_uri()], check=True, capture_output=True)
         info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
         n = re.search(r"Pages:\s+(\d+)", info).group(1)
-        print(f"{pdf.name}: {n} pages{'' if n == '2' else '  <-- expected 2'}")
+        expected = "4" if slug == "week13-how-long-how-much" else "2"
+        print(f"{pdf.name}: {n} pages{'' if n == expected else f'  <-- expected {expected}'}")
