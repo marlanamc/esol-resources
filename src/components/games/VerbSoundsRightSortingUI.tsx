@@ -5,6 +5,7 @@ import { saveActivityProgress, fetchActivityProgress } from "@/lib/activityProgr
 import { ContextualBackButton } from "@/components/navigation/ContextualBackButton";
 import { PointsToast } from "@/components/ui/PointsToast";
 import { GameLiveRegion } from "./shared/GameLiveRegion";
+import { VerbTimelineFeedback } from "./VerbTimelineFeedback";
 import {
   VERB_TENSE_HINTS,
   buildVerbOptions,
@@ -470,11 +471,6 @@ export function VerbSoundsRightSortingUI({
                                     && normalizeVerbOption(word) === normalizeVerbOption(gameState.wrongWordText);
                                 const tenseHint = currentBlank.tense ? VERB_TENSE_HINTS[currentBlank.tense] : null;
 
-                                // Alternate colors for visual distinction
-                                const colors = idx === 0
-                                    ? { border: "border-violet-300", bg: "bg-violet-50", hoverBorder: "hover:border-violet-500", hoverBg: "hover:bg-violet-100", text: "text-violet-600", emoji: "✨" }
-                                    : { border: "border-amber-300", bg: "bg-amber-50", hoverBorder: "hover:border-amber-500", hoverBg: "hover:bg-amber-100", text: "text-amber-600", emoji: "⏪" };
-
                                 return (
                                     <button
                                         key={`${currentItem.id}-${gameState.currentBlankIndex}-${idx}-${normalizeVerbOption(word)}`}
@@ -492,9 +488,11 @@ export function VerbSoundsRightSortingUI({
                                             ${gameState.selectedCorrect || gameState.showExplanation ? "cursor-not-allowed opacity-75" : ""}
                                         `}
                                     >
-                                        <div className="text-4xl md:text-5xl mb-2" aria-hidden="true">
-                                            {isSelectedCorrect ? "✅" : showWrong ? "❌" : colors.emoji}
-                                        </div>
+                                        {(isSelectedCorrect || showWrong) && (
+                                            <span className="absolute top-3 right-3 text-2xl md:text-3xl" aria-hidden="true">
+                                                {isSelectedCorrect ? "✅" : "❌"}
+                                            </span>
+                                        )}
                                         <div className="font-bold text-[var(--color-text)] text-2xl md:text-3xl">
                                             {word}
                                         </div>
@@ -552,6 +550,9 @@ export function VerbSoundsRightSortingUI({
                                     )}
                                 </div>
                             </div>
+                            {currentItem && (
+                                <VerbTimelineFeedback item={currentItem} upToBlankIndex={gameState.currentBlankIndex} />
+                            )}
                             {gameState.explanationText && (
                                 <p className="text-sm text-[var(--color-text-muted)] mb-4 leading-relaxed">{gameState.explanationText}</p>
                             )}
