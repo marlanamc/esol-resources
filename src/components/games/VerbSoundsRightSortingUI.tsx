@@ -5,6 +5,7 @@ import { saveActivityProgress, fetchActivityProgress } from "@/lib/activityProgr
 import { ContextualBackButton } from "@/components/navigation/ContextualBackButton";
 import { PointsToast } from "@/components/ui/PointsToast";
 import { GameLiveRegion } from "./shared/GameLiveRegion";
+import { VerbTimelineFeedback } from "./VerbTimelineFeedback";
 import {
   VERB_TENSE_HINTS,
   buildVerbOptions,
@@ -552,6 +553,9 @@ export function VerbSoundsRightSortingUI({
                                     )}
                                 </div>
                             </div>
+                            {currentItem && (
+                                <VerbTimelineFeedback item={currentItem} upToBlankIndex={gameState.currentBlankIndex} />
+                            )}
                             {gameState.explanationText && (
                                 <p className="text-sm text-[var(--color-text-muted)] mb-4 leading-relaxed">{gameState.explanationText}</p>
                             )}
