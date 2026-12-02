@@ -161,29 +161,29 @@ I promise I _____ late. :: won't be :: am not being :: future-simple :: A promis
 She _____ her exam results next week. :: will get :: is getting :: future-simple :: An expected future event (not a plan she made): "She will get."
 
 [ROUND 5 - Mixed Tenses: Two Verbs]
-She _____ dinner while he _____ TV. :: was cooking :: cooked :: was watching :: watched :: past-continuous :: past-continuous :: Both actions were happening at the same time in the past: "She was cooking while he was watching."
-I _____ when the phone _____. :: was sleeping :: slept :: rang :: was ringing :: past-continuous :: past-simple :: "I was sleeping" (ongoing) when "the phone rang" (sudden interruption).
-He _____ to music while he _____. :: listens :: listened :: works :: worked :: present-simple :: present-simple :: Two things he does regularly at the same time: "He listens... while he works."
-She _____ home after she _____ shopping. :: went :: goes :: finished :: had finished :: past-simple :: past-simple :: Two completed past actions in sequence: "She went home after she finished."
-They _____ lunch when I _____. :: were having :: had :: arrived :: was arriving :: past-continuous :: past-simple :: "They were having lunch" (in progress) when "I arrived" (completed action).
-I _____ coffee while I _____ the news. :: drink :: drank :: read :: am reading :: present-simple :: present-simple :: A daily habit: "I drink coffee while I read the news."
-She _____ upset because she _____ bad news. :: was :: is :: received :: had received :: past-simple :: past-simple :: Past feeling and its past cause: "She was upset because she received bad news."
-He _____ to work after he _____ breakfast. :: goes :: went :: has :: had :: present-simple :: present-simple :: His daily routine: "He goes to work after he has breakfast."
-We _____ tired because we _____ all day. :: were :: are :: had worked :: worked :: past-simple :: past-simple :: Past feeling and its cause: "We were tired because we worked all day."
-I _____ when you _____ at the door. :: was cooking :: cooked :: knocked :: were knocking :: past-continuous :: past-simple :: "I was cooking" (ongoing) when "you knocked" (sudden action).
+Last night, she _____ dinner while he _____ TV. :: was cooking :: is cooking :: was watching :: watches :: past-continuous :: past-continuous :: "Last night" + "while" = two actions in progress at the same time in the past: "She was cooking while he was watching."
+At 3am last night, I _____ when the phone _____. :: was sleeping :: am sleeping :: rang :: rings :: past-continuous :: past-simple :: "Last night" is the past. "I was sleeping" (ongoing) when "the phone rang" (sudden interruption).
+Every day, he _____ to music while he _____. :: listens :: is listening :: works :: is working :: present-simple :: present-simple :: "Every day" is a habit, so we use present simple: "He listens... while he works."
+Yesterday, she _____ home after she _____ shopping. :: went :: goes :: finished :: finishes :: past-simple :: past-simple :: "Yesterday" is finished, so both actions use past simple: "She went home after she finished."
+At noon yesterday, they _____ lunch when I _____. :: were having :: are having :: arrived :: arrive :: past-continuous :: past-simple :: "Yesterday" is the past. "They were having lunch" (in progress) when "I arrived" (completed action).
+Right now, I _____ coffee and my kids _____ breakfast. :: am drinking :: drink :: are eating :: eat :: present-continuous :: present-continuous :: "Right now" means both actions are happening at this moment: "I am drinking... my kids are eating."
+Yesterday, she _____ upset because she _____ bad news that morning. :: was :: is :: got :: gets :: past-simple :: past-simple :: "Yesterday" and "that morning" are in the past: "She was upset because she got bad news."
+Every morning, he _____ to work after he _____ breakfast. :: goes :: went :: eats :: ate :: present-simple :: present-simple :: "Every morning" is his routine: "He goes to work after he eats breakfast."
+Last Friday, we _____ tired because we _____ all day. :: were :: are :: worked :: work :: past-simple :: past-simple :: "Last Friday" is finished, so the feeling and its cause are both past: "We were tired because we worked all day."
+Ten minutes ago, I _____ dinner when you _____ at the door. :: was cooking :: am cooking :: knocked :: knock :: past-continuous :: past-simple :: "Ten minutes ago" is the past. "I was cooking" (ongoing) when "you knocked" (sudden action).
 
 [ROUND 6 - Advanced Tenses]
 By this time tomorrow, I _____ on the beach. :: will be lying :: am lying :: future-continuous :: Future continuous for an action in progress at a future time: "I will be lying on the beach."
-She _____ Japanese for three years now. :: has been studying :: studied :: present-perfect :: "For three years" up to now, and still continuing: "She has been studying."
-They _____ the project by Friday. :: will have finished :: finish :: future-simple :: Completed before a future deadline: "They will have finished by Friday."
-I _____ to that song all morning. :: have been listening :: listened :: present-perfect :: An ongoing action from past until now: "I have been listening all morning."
+She _____ Japanese for three years, and she still loves it. :: has been studying :: studied :: present-perfect-continuous :: "For three years" + "still" = it started in the past and continues now: "She has been studying."
+By next Friday, they _____ the whole project. :: will have finished :: finished :: future-perfect :: "By next Friday" = completed before a future deadline: "They will have finished."
+I _____ to that song since 8am. I can't stop! :: have been listening :: listened :: present-perfect-continuous :: "Since 8am" + "I can't stop" = from the past until now: "I have been listening."
 He _____ very tired lately. :: has been :: was :: present-perfect :: "Lately" connects the recent past to now: "He has been tired."
-We _____ for two hours when she finally _____. :: had been waiting :: waited :: past-perfect-continuous :: We had been waiting for a duration before she arrived. :: arrived :: was arriving :: past-simple :: "Arrived" is a single completed action that ended the waiting.
-By next year, they _____ here for a decade. :: will have lived :: live :: future-simple :: A future point looking back at a duration: "They will have lived here."
-She _____ about getting a new job recently. :: has been thinking :: thought :: present-perfect :: "Recently" = from the recent past until now: "She has been thinking."
+Yesterday, we _____ for two hours when she finally _____. :: had been waiting :: have been waiting :: past-perfect-continuous :: "Yesterday" is the past, and the waiting went on before she arrived: "We had been waiting." :: arrived :: arrives :: past-simple :: "Arrived" is a single completed action in the past that ended the waiting.
+By next year, they _____ here for a decade. :: will have lived :: live :: future-perfect :: "By next year" looks back from a future point: "They will have lived here for a decade."
+She _____ about a new job for weeks, but she hasn't applied yet. :: has been thinking :: thinks :: present-perfect-continuous :: "For weeks" + "hasn't... yet" = it started in the past and is still going: "She has been thinking."
 The company _____ since 1990. :: has existed :: existed :: present-perfect :: "Since 1990" means from then until now: "The company has existed."
-I _____ all day, so I'm exhausted. :: have been working :: worked :: present-perfect :: The ongoing work explains the current exhaustion: "I have been working."
-By the time you _____, I _____ dinner. :: arrive :: will arrive :: present-simple :: After "by the time," we use present simple for the future event. :: will have finished :: am finishing :: future-perfect :: The dinner will be complete before you arrive: "I will have finished."`;
+I _____ since 7am, so I'm exhausted now. :: have been working :: worked :: present-perfect-continuous :: "Since 7am" + "now" = from the past until this moment: "I have been working."
+By the time you _____ tonight, I _____ dinner. :: arrive :: will arrive :: present-simple :: After "by the time," we use present simple for the future event. :: will have finished :: am finishing :: future-perfect :: The dinner will be complete before you arrive: "I will have finished."`;
 
 async function importGame() {
   try {
