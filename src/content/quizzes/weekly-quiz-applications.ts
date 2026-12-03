@@ -8,7 +8,7 @@ export const WEEKLY_VERB_APPLICATIONS: [string, string, string, string][] = [
   ['I have ___ many new neighbors this year. (meet)', 'met', 'Have you ever ___ at a public meeting? (speak)', 'spoken'],
   ['My neighbor usually ___ to the newspaper about bus problems. (write)', 'writes', 'Last month, our class ___ a petition to the mayor. (send)', 'sent'],
   ['If we ___ carefully, we will find a solution. (think)', 'think', 'If she ___ the answer, she will tell us. (know)', 'knows'],
-  ['The smaller package ___ less than the large one. (cost)', 'costs', 'I don’t enjoy ___ money on things I don’t need. (spend)', 'spending'],
+  ['The smaller package ___ less than the large one. (cost)', 'costs', 'She has just ___ $50 on groceries. (spend)', 'spent'],
   ['Yesterday, I ___ a new phone. (buy)', 'bought', 'This shop ___ used furniture. (sell)', 'sells'],
   ['We have ___ at that restaurant since 2020. (eat)', 'eaten', 'I have ___ three cups of coffee since breakfast. (drink)', 'drunk'],
   ['Did you ___ the apartment yesterday? (see)', 'see', 'Where did you ___ the rental listing? (find)', 'find'],

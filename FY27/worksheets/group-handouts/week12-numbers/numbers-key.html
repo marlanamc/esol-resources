@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>English Numbers — Answer Key</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif; color: #000; background: #fff;
+       font-size: 14px; line-height: 1.35; }
+.page { width: 8.5in; height: 11in; padding: 0.45in 0.55in; display: flex; flex-direction: column;
+        overflow: hidden; page-break-after: always; break-after: page; }
+@media screen { body { background: #e6e6e6; padding: 24px 0; }
+  .page { background: #fff; margin: 0 auto 24px; box-shadow: 0 1px 4px rgba(0,0,0,.25); } }
+@media print { @page { size: letter portrait; margin: 0; } }
+.header-row { display: flex; justify-content: space-between; align-items: baseline;
+              border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 8px; }
+h1 { font-size: 26px; } h1 small { font-size: 15px; font-weight: normal; }
+h2 { font-size: 17px; margin: 9px 0 4px; }
+h2 .n { display: inline-block; background: #000; color: #fff; border-radius: 4px; padding: 0 7px; margin-right: 6px; }
+.how { font-size: 13.5px; margin-bottom: 5px; }
+.name { font-size: 14px; white-space: nowrap; }
+.box { border: 1.5px solid #000; border-radius: 6px; padding: 7px 12px; margin-bottom: 6px; }
+.note { border: 1.5px dashed #000; border-radius: 6px; padding: 6px 12px; font-size: 13px; margin: 8px 0 4px; }
+table { width: 100%; border-collapse: collapse; }
+td, th { border: 1.5px solid #000; padding: 4px 8px; vertical-align: middle; text-align: left; }
+th { background: #eee; font-size: 13px; }
+.ref td { font-size: 13px; padding: 2px 6px; text-align: center; } .ref td b { font-size: 15px; }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0 2px; }
+.rules div { border: 1.5px solid #000; border-radius: 6px; padding: 5px 8px; font-size: 12.5px; }
+.rules b.t { display: block; font-size: 13.5px; }
+.pairs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.pairs div { border: 1.5px solid #000; border-radius: 6px; padding: 6px 2px; text-align: center; font-size: 15.5px; white-space: nowrap; font-weight: bold; }
+.circ { border: 2px solid #1d4ed8; border-radius: 999px; padding: 0 4px; }
+.grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.grid6 div { border: 1.5px solid #000; border-radius: 6px; height: 36px; display: flex; align-items: flex-end; padding: 3px 6px; }
+.grid6 div span.n { font-size: 11px; font-weight: bold; align-self: flex-start; margin-right: 6px; }
+.grid6.tall { grid-template-columns: repeat(3, 1fr); } .grid6.tall div { height: 58px; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+.wd { font-size: 13.5px; font-weight: bold; }
+.num { width: 26px; text-align: center; font-weight: bold; }
+.w td { height: 28px; } .w td.big { width: 17%; font-weight: bold; font-size: 15px; text-align: right; }
+.ans-fill { font-family: "Comic Sans MS", "Bradley Hand", cursive; color: #1d4ed8; font-weight: bold; }
+.blank { display: inline-block; border-bottom: 1.5px solid #000; min-width: 120px; height: 18px; }
+.line { border-bottom: 1.5px solid #000; height: 26px; }
+.chart { display: flex; justify-content: center; gap: 4px; margin: 4px 0 2px; }
+.chart .g { display: flex; flex-direction: column; align-items: center; }
+.chart .d { font-size: 24px; font-weight: bold; border: 2px solid #000; border-radius: 6px; padding: 0 8px; letter-spacing: 3px; }
+.chart .c { font-size: 26px; font-weight: bold; align-self: flex-start; padding-top: 4px; }
+.chart .l { font-size: 13px; font-weight: bold; margin-top: 4px; }
+.ord { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 18px; }
+.ord div { display: flex; align-items: flex-end; height: 24px; border-bottom: 1.5px solid #000; font-size: 13px; }
+.ord div b { width: 50px; flex: none; }
+.check { border: 2px solid #000; border-radius: 8px; padding: 10px 14px; font-size: 13px; background: #fafafa; }
+.check .r { display: flex; align-items: flex-end; gap: 8px; margin-top: 8px; }
+.check .u { border-bottom: 1.5px solid #000; flex: 1; height: 20px; }
+.check .amt { border: 1.5px solid #000; padding: 2px 8px; font-weight: bold; min-width: 110px; text-align: center; background: #fff; }
+.bingo { display: grid; grid-template-columns: repeat(3, 1fr); width: 60%; margin: 4px auto 0; border: 2px solid #000; }
+.bingo .bc { height: 70px; border: 1.5px solid #000; }
+.budget td { padding: 4px 8px; }
+.two { display: flex; gap: 14px; } .two > div { flex: 1; }
+.spacer { flex: 1; }
+.foot { font-size: 11px; color: #444; text-align: right; }
+.script { font-size: 12px; border: 1.5px solid #1d4ed8; color: #1d4ed8; border-radius: 6px; padding: 4px 10px; margin: 4px 0; }
+</style></head><body><div class="page">
+<div class="header-row"><h1>English Numbers <small>· 0 to 999</small></h1><span class="name">ANSWER KEY</span></div>
+<table class="ref"><tr><td><b>0</b><br>zero</td><td><b>1</b><br>one</td><td><b>2</b><br>two</td><td><b>3</b><br>three</td><td><b>4</b><br>four</td><td><b>5</b><br>five</td><td><b>6</b><br>six</td><td><b>7</b><br>seven</td><td><b>8</b><br>eight</td><td><b>9</b><br>nine</td></tr><tr><td><b>10</b><br>ten</td><td><b>11</b><br>eleven</td><td><b>12</b><br>twelve</td><td><b>13</b><br>thirteen</td><td><b>14</b><br>fourteen</td><td><b>15</b><br>fifteen</td><td><b>16</b><br>sixteen</td><td><b>17</b><br>seventeen</td><td><b>18</b><br>eighteen</td><td><b>19</b><br>nineteen</td></tr><tr><td><b>20</b><br>twenty</td><td><b>30</b><br>thirty</td><td><b>40</b><br>forty</td><td><b>50</b><br>fifty</td><td><b>60</b><br>sixty</td><td><b>70</b><br>seventy</td><td><b>80</b><br>eighty</td><td><b>90</b><br>ninety</td><td><b>100</b><br>one hundred</td><td><b>1,000</b><br>one thousand</td></tr></table>
+<div class="rules">
+<div><b class="t">1. Tens + ones: use a hyphen</b>47 = forty<b>-</b>seven<br>21 to 99 (not 30, 40, 50…)</div>
+<div><b class="t">2. Hundreds: no "s", no "and"</b>705 = seven <b>hundred</b> five<br>Zero in the middle? Skip it.</div>
+<div><b class="t">3. Watch the spelling</b><b>four</b>, <b>four</b>teen, but <b>forty</b><br>twelve · fifteen · eighteen</div>
+</div>
+<div class="script"><b>Teacher reads:</b> Part 1: 30, 14, 50, 16, 70, 18, 90, $15. Part 2: 47, 86, 112, 365, 908, 750.</div>
+<h2><span class="n">1</span>13 or 30? Listen and circle.</h2>
+<p class="how">-<b>TEEN</b> is long and strong at the end: thir<b>TEEN</b>. -<b>ty</b> is strong at the start: <b>THIR</b>ty.</p>
+<div class="pairs"><div>13 &nbsp;/&nbsp; <span class="circ">30</span></div><div><span class="circ">14</span> &nbsp;/&nbsp; 40</div><div>15 &nbsp;/&nbsp; <span class="circ">50</span></div><div><span class="circ">16</span> &nbsp;/&nbsp; 60</div><div>17 &nbsp;/&nbsp; <span class="circ">70</span></div><div><span class="circ">18</span> &nbsp;/&nbsp; 80</div><div>19 &nbsp;/&nbsp; <span class="circ">90</span></div><div><span class="circ">$15</span> &nbsp;/&nbsp; $50</div></div>
+
+<h2><span class="n">2</span>Listen and write the number.</h2>
+<div class="grid6"><div><span class="n">1</span><span class="ans-fill">47</span></div><div><span class="n">2</span><span class="ans-fill">86</span></div><div><span class="n">3</span><span class="ans-fill">112</span></div><div><span class="n">4</span><span class="ans-fill">365</span></div><div><span class="n">5</span><span class="ans-fill">908</span></div><div><span class="n">6</span><span class="ans-fill">750</span></div></div>
+
+<h2><span class="n">3</span>Write the number in words.</h2>
+<table class="w"><tr><td class="num">1</td><td class="big">1</td><td><span class="ans-fill">one</span></td></tr><tr><td class="num">2</td><td class="big">12</td><td><span class="ans-fill">twelve</span></td></tr><tr><td class="num">3</td><td class="big">40</td><td><span class="ans-fill">forty</span></td></tr><tr><td class="num">4</td><td class="big">234</td><td><span class="ans-fill">two hundred thirty-four</span></td></tr><tr><td class="num">5</td><td class="big">567</td><td><span class="ans-fill">five hundred sixty-seven</span></td></tr><tr><td class="num">6</td><td class="big">891</td><td><span class="ans-fill">eight hundred ninety-one</span></td></tr><tr><td class="num">7</td><td class="big">427</td><td><span class="ans-fill">four hundred twenty-seven</span></td></tr><tr><td class="num">8</td><td class="big">705</td><td><span class="ans-fill">seven hundred five</span></td></tr></table>
+
+<h2><span class="n">4</span>Read the words. Write the number.</h2>
+<div class="grid6 tall"><div><span class="n">1</span><span class="wd">sixty-three</span><span class="ans-fill">63</span></div><div><span class="n">2</span><span class="wd">two hundred eight</span><span class="ans-fill">208</span></div><div><span class="n">3</span><span class="wd">nine hundred ninety-nine</span><span class="ans-fill">999</span></div><div><span class="n">4</span><span class="wd">three hundred thirty</span><span class="ans-fill">330</span></div><div><span class="n">5</span><span class="wd">eighty-one</span><span class="ans-fill">81</span></div><div><span class="n">6</span><span class="wd">four hundred fifty</span><span class="ans-fill">450</span></div></div>
+<div class="spacer"></div><div class="foot">Week 12 · English Numbers · Side 1</div>
+</div><div class="page">
+<div class="header-row"><h1>English Numbers <small>· Big numbers</small></h1><span class="name">ANSWER KEY</span></div>
+<div class="box">
+<b>Every comma has a name.</b> Write each name: <b>thousand · million · billion · trillion</b>
+<div class="chart"><div class="g"><span class="d">1</span><span class="l"><span class="ans-fill">trillion</span></span></div><span class="c">,</span><div class="g"><span class="d">234</span><span class="l"><span class="ans-fill">billion</span></span></div><span class="c">,</span><div class="g"><span class="d">567</span><span class="l"><span class="ans-fill">million</span></span></div><span class="c">,</span><div class="g"><span class="d">890</span><span class="l"><span class="ans-fill">thousand</span></span></div><span class="c">,</span><div class="g"><span class="d">123</span><span class="l">&nbsp;</span></div></div>
+<b>How to read it:</b> read the group ➜ say the comma's name ➜ next group. <b>000</b>? Say nothing.<br>
+3,450,000 = <b>three million</b> · <b>four hundred fifty thousand</b> &nbsp;(000 = say nothing)
+</div>
+
+<h2><span class="n">5</span>Write the commas.</h2>
+<table class="w"><tr><th></th><th>Number</th><th>With commas</th><th style="text-align:center">How many commas?</th><th>The first comma's name</th></tr><tr><td class="num">1</td><td class="big" style="text-align:left">4500</td><td><span class="ans-fill">4,500</span></td><td style="text-align:center"><span class="ans-fill">1</span></td><td><span class="ans-fill">thousand</span></td></tr><tr><td class="num">2</td><td class="big" style="text-align:left">72000</td><td><span class="ans-fill">72,000</span></td><td style="text-align:center"><span class="ans-fill">1</span></td><td><span class="ans-fill">thousand</span></td></tr><tr><td class="num">3</td><td class="big" style="text-align:left">350000</td><td><span class="ans-fill">350,000</span></td><td style="text-align:center"><span class="ans-fill">1</span></td><td><span class="ans-fill">thousand</span></td></tr><tr><td class="num">4</td><td class="big" style="text-align:left">1250000</td><td><span class="ans-fill">1,250,000</span></td><td style="text-align:center"><span class="ans-fill">2</span></td><td><span class="ans-fill">million</span></td></tr><tr><td class="num">5</td><td class="big" style="text-align:left">6000000000</td><td><span class="ans-fill">6,000,000,000</span></td><td style="text-align:center"><span class="ans-fill">3</span></td><td><span class="ans-fill">billion</span></td></tr></table>
+
+<h2><span class="n">6</span>Write the number in words.</h2>
+<table class="w"><tr><td class="num">1</td><td class="big">2,500</td><td><span class="ans-fill">two thousand five hundred</span></td></tr><tr><td class="num">2</td><td class="big">26,400</td><td><span class="ans-fill">twenty-six thousand four hundred</span></td></tr><tr><td class="num">3</td><td class="big">350,000</td><td><span class="ans-fill">three hundred fifty thousand</span></td></tr><tr><td class="num">4</td><td class="big">3,450,000</td><td><span class="ans-fill">three million four hundred fifty thousand</span></td></tr><tr><td class="num">5</td><td class="big">1,234,567</td><td><span class="ans-fill">one million two hundred thirty-four thousand five hundred sixty-seven</span></td></tr></table>
+
+<h2><span class="n">7</span>Read the words. Write the number with commas.</h2>
+<div class="grid6 tall" style="grid-template-columns:repeat(2,1fr);gap:4px 6px"><div><span class="n">1</span><span class="wd">eighty-five thousand</span><span class="ans-fill">85,000</span></div><div><span class="n">2</span><span class="wd">six hundred thousand five hundred</span><span class="ans-fill">600,500</span></div><div><span class="n">3</span><span class="wd">four million two hundred thousand</span><span class="ans-fill">4,200,000</span></div><div><span class="n">4</span><span class="wd">one billion</span><span class="ans-fill">1,000,000,000</span></div></div>
+
+<h2><span class="n">8</span>Fix the mistake.</h2>
+<p class="how">Each one has <b>one</b> mistake. Write it correctly.</p>
+<table class="w"><tr><td class="num">1</td><td class="big">1,000,567</td><td style="width:36%">❌ one million five sixty-seven</td><td><span class="ans-fill">one million five hundred sixty-seven</span></td></tr><tr><td class="num">2</td><td class="big">3,000,000</td><td style="width:36%">❌ three <u>millions</u> dollars</td><td><span class="ans-fill">three million dollars</span></td></tr><tr><td class="num">3</td><td class="big">40</td><td style="width:36%">❌ <u>fourty</u></td><td><span class="ans-fill">forty</span></td></tr><tr><td class="num">4</td><td class="big">700</td><td style="width:36%">❌ seven <u>hundreds</u></td><td><span class="ans-fill">seven hundred</span></td></tr><tr><td class="num">5</td><td class="big">26,000</td><td style="width:36%">❌ <u>twenty six</u> thousand</td><td><span class="ans-fill">twenty-six thousand</span></td></tr><tr><td class="num">6</td><td class="big">2,500</td><td style="width:36%">❌ two thousand <u>and</u> five hundred</td><td><span class="ans-fill">two thousand five hundred</span></td></tr></table>
+<div class="spacer"></div><div class="foot">Week 12 · English Numbers · Side 2</div>
+</div><div class="page">
+<div class="header-row"><h1>English Numbers <small>· Years + order words</small></h1><span class="name">ANSWER KEY</span></div>
+<div class="two">
+<div class="box"><b>Years before 2000: split it in two</b><br>
+1984 = <b>nineteen eighty-four</b><br>1900 = <b>nineteen hundred</b><br>1901 = <b>nineteen oh-one</b></div>
+<div class="box"><b>2000 and after</b><br>
+2000 = <b>two thousand</b> &nbsp; 2005 = <b>two thousand five</b><br>
+2010 = <b>twenty ten</b> or two thousand ten<br>2026 = <b>twenty twenty-six</b> or two thousand twenty-six</div>
+</div>
+<p class="how">No commas in years: write <b>2026</b>, not 2,026.</p>
+
+<h2><span class="n">9</span>Write the year in words.</h2>
+<table class="w"><tr><td class="num">1</td><td class="big">1995</td><td><span class="ans-fill">nineteen ninety-five</span></td></tr><tr><td class="num">2</td><td class="big">1960</td><td><span class="ans-fill">nineteen sixty</span></td></tr><tr><td class="num">3</td><td class="big">1776</td><td><span class="ans-fill">seventeen seventy-six</span></td></tr><tr><td class="num">4</td><td class="big">2008</td><td><span class="ans-fill">two thousand eight</span></td></tr><tr><td class="num">5</td><td class="big">2020</td><td><span class="ans-fill">twenty twenty</span></td></tr><tr><td class="num">6</td><td class="big">2030</td><td><span class="ans-fill">twenty thirty</span></td></tr></table>
+
+<h2><span class="n">10</span>Which year? Listen and circle.</h2>
+<div class="pairs" style="grid-template-columns:repeat(5,1fr)"><div>1915 &nbsp;/&nbsp; <span class="circ">1950</span></div><div><span class="circ">2013</span> &nbsp;/&nbsp; 2030</div><div>1918 &nbsp;/&nbsp; <span class="circ">1980</span></div><div>2014 &nbsp;/&nbsp; <span class="circ">2040</span></div><div>1960 &nbsp;/&nbsp; <span class="circ">1916</span></div></div>
+
+<h2><span class="n">11</span>Order words</h2>
+<div class="box"><b>Order words</b> say the place: first, second, third. We use them for <b>dates</b> (May 22nd),
+<b>floors</b> (the 5th floor), <b>birthdays</b> (my 40th birthday) and <b>places</b> (She finished in 2nd place).<br>
+<b>1st</b> first · <b>2nd</b> second · <b>3rd</b> third · <b>4th</b> fourth · <b>5th</b> fifth. After that, add <b>-th</b>.<br>
+Watch out: fi<b>f</b>th · eigh<b>t</b>h · nin<b>t</b>h · twel<b>f</b>th · twent<b>ieth</b> (y ➜ ieth) · 21<b>st</b>, 22<b>nd</b>, 23<b>rd</b></div>
+<div class="ord"><div><b>6th</b><span class="ans-fill">sixth</span></div><div><b>7th</b><span class="ans-fill">seventh</span></div><div><b>8th</b><span class="ans-fill">eighth</span></div><div><b>9th</b><span class="ans-fill">ninth</span></div><div><b>10th</b><span class="ans-fill">tenth</span></div><div><b>11th</b><span class="ans-fill">eleventh</span></div><div><b>12th</b><span class="ans-fill">twelfth</span></div><div><b>13th</b><span class="ans-fill">thirteenth</span></div><div><b>14th</b><span class="ans-fill">fourteenth</span></div><div><b>15th</b><span class="ans-fill">fifteenth</span></div><div><b>16th</b><span class="ans-fill">sixteenth</span></div><div><b>17th</b><span class="ans-fill">seventeenth</span></div><div><b>18th</b><span class="ans-fill">eighteenth</span></div><div><b>19th</b><span class="ans-fill">nineteenth</span></div><div><b>20th</b><span class="ans-fill">twentieth</span></div><div><b>21st</b><span class="ans-fill">twenty-first</span></div><div><b>22nd</b><span class="ans-fill">twenty-second</span></div><div><b>23rd</b><span class="ans-fill">twenty-third</span></div><div><b>24th</b><span class="ans-fill">twenty-fourth</span></div><div><b>25th</b><span class="ans-fill">twenty-fifth</span></div><div><b>30th</b><span class="ans-fill">thirtieth</span></div><div><b>40th</b><span class="ans-fill">fortieth</span></div><div><b>50th</b><span class="ans-fill">fiftieth</span></div><div><b>60th</b><span class="ans-fill">sixtieth</span></div><div><b>70th</b><span class="ans-fill">seventieth</span></div><div><b>80th</b><span class="ans-fill">eightieth</span></div><div><b>90th</b><span class="ans-fill">ninetieth</span></div><div><b>100th</b><span class="ans-fill">one hundredth</span></div><div><b>101st</b><span class="ans-fill">one hundred first</span></div><div><b>102nd</b><span class="ans-fill">one hundred second</span></div><div><b>103rd</b><span class="ans-fill">one hundred third</span></div></div>
+<div class="spacer"></div><div class="foot">Week 12 · English Numbers · Side 3</div>
+</div><div class="page">
+<div class="header-row"><h1>English Numbers <small>· Numbers in real life</small></h1><span class="name">ANSWER KEY</span></div>
+<h2><span class="n">12</span>Dates: say the order word.</h2>
+<p class="how">We <b>write</b> May 22. We <b>say</b> May twenty-<b>second</b>.</p>
+<table class="w"><tr><td class="num">1</td><td class="big" style="text-align:left">January 1</td><td><span class="ans-fill">January first &nbsp;(1st)</span></td></tr><tr><td class="num">2</td><td class="big" style="text-align:left">July 4</td><td><span class="ans-fill">July fourth &nbsp;(4th)</span></td></tr><tr><td class="num">3</td><td class="big" style="text-align:left">November 26</td><td><span class="ans-fill">November twenty-sixth &nbsp;(26th)</span></td></tr><tr><td class="num">4</td><td class="big" style="text-align:left">December 25</td><td><span class="ans-fill">December twenty-fifth &nbsp;(25th)</span></td></tr><tr><td class="num">5</td><td class="big" style="text-align:left">My birthday</td><td></td></tr></table>
+
+<h2><span class="n">13</span>Prices: two ways to say it.</h2>
+<table class="w"><tr><th></th><th>Price</th><th>Short (in a store)</th><th>Long (full)</th></tr><tr><td class="num">1</td><td class="big">$4.99</td><td><span class="ans-fill">four ninety-nine</span></td><td><span class="ans-fill">four dollars and ninety-nine cents</span></td></tr><tr><td class="num">2</td><td class="big">$12.50</td><td><span class="ans-fill">twelve fifty</span></td><td><span class="ans-fill">twelve dollars and fifty cents</span></td></tr><tr><td class="num">3</td><td class="big">$1.25</td><td><span class="ans-fill">a dollar twenty-five</span></td><td><span class="ans-fill">one dollar and twenty-five cents</span></td></tr><tr><td class="num">4</td><td class="big">$1,200</td><td><span class="ans-fill">twelve hundred</span></td><td><span class="ans-fill">one thousand two hundred dollars</span></td></tr></table>
+
+<h2><span class="n">14</span>Pay the rent: write a check.</h2>
+<p class="how">Your rent is <b>$1,350.00</b>. Write the amount in words. Checks use words so no one can change the number.</p>
+<div class="check">
+<div class="r"><span>Pay to the order of</span><span class="u"><span class="ans-fill">Ms. Lopez</span></span><span class="amt">$ 1,350.00</span></div>
+<div class="r"><span class="u"><span class="ans-fill">One thousand three hundred fifty and 00/100</span></span><span>dollars</span></div>
+<div class="r"><span>For: <b>December rent</b></span><span style="flex:1"></span><span>Sign:</span><span class="u" style="flex:0 0 180px"></span></div>
+</div>
+<p class="how" style="margin-top:4px">Pay to: <b>Ms. Lopez</b>. The cents go at the end: <b>and 00/100</b>. No "and" in the middle of the number.</p>
+
+<h2><span class="n">15</span>Talk with a partner. Write their answers.</h2>
+<table class="w"><tr><td style="width:36%"><b>When is your birthday?</b><br><span style="font-size:12px">My birthday is ______ ______ (order word).</span></td><td><span class=ans-fill>Answers will vary.</span></td></tr><tr><td style="width:36%"><b>What floor do you live on?</b><br><span style="font-size:12px">I live on the ______ floor.</span></td><td></td></tr><tr><td style="width:36%"><b>What year did you start English class?</b><br><span style="font-size:12px">I started in ______.</span></td><td></td></tr><tr><td style="width:36%"><b>How much is a coffee near your house?</b><br><span style="font-size:12px">It's about ______.</span></td><td></td></tr></table>
+<div class="note"><b>Check your numbers:</b> ☐ hyphen for 21–99 &nbsp; ☐ no "s" on hundred / thousand / million &nbsp;
+☐ no "and" in the middle &nbsp; ☐ f<b>o</b>rty, not fourty</div>
+<div class="spacer"></div><div class="foot">Week 12 · English Numbers · Side 4</div>
+</div><div class="page">
+<div class="header-row"><h1>English Numbers <small>· Phone numbers, addresses, %</small></h1><span class="name">ANSWER KEY</span></div>
+<h2><span class="n">16</span>Phone numbers: say one number at a time.</h2>
+<div class="box">(617) 555-0142 = <b>six one seven · five five five · oh one four two</b><br>
+Say <b>0</b> as <b>"oh"</b>. Stop a little at each dash. &nbsp;<b>18</b> in a phone number = <b>one eight</b>, not eighteen.</div>
+<p class="how"><b>Listen and write.</b> Then ask a partner: <b>What's your phone number?</b> (You can make one up.)</p>
+<div class="script"><b>Teacher reads:</b> (617) 555-0142 · (857) 555-3090 · (781) 555-1818</div>
+<div class="grid6" style="grid-template-columns:repeat(3,1fr)"><div><span class="n">1</span><span class="ans-fill">(617) 555-0142</span></div><div><span class="n">2</span><span class="ans-fill">(857) 555-3090</span></div><div><span class="n">3</span><span class="ans-fill">(781) 555-1818</span></div></div>
+
+<h2><span class="n">17</span>Addresses: how do we say it?</h2>
+<div class="box">House numbers split like years: <b>1250</b> Main Street = <b>twelve fifty</b> Main Street.<br>
+A zero in the middle is <b>"oh"</b>: <b>305</b> = <b>three oh five</b>. &nbsp;<b>2200</b> = <b>twenty-two hundred</b>.</div>
+<table class="w"><tr><td class="num">1</td><td class="big" style="text-align:left;width:30%">18 Elm Street</td><td><span class="ans-fill">eighteen Elm Street</span></td></tr><tr><td class="num">2</td><td class="big" style="text-align:left;width:30%">305 Centre Street</td><td><span class="ans-fill">three oh five Centre Street</span></td></tr><tr><td class="num">3</td><td class="big" style="text-align:left;width:30%">1250 Main Street</td><td><span class="ans-fill">twelve fifty Main Street</span></td></tr><tr><td class="num">4</td><td class="big" style="text-align:left;width:30%">2200 Washington Street</td><td><span class="ans-fill">twenty-two hundred Washington Street</span></td></tr><tr><td class="num">5</td><td class="big" style="text-align:left;width:30%">Apt. 4B</td><td><span class="ans-fill">apartment four B</span></td></tr></table>
+
+<h2><span class="n">18</span>Points, percents, and parts</h2>
+<div class="box"><b>.</b> = <b>point</b>: 6.25 = six <b>point</b> two five &nbsp;·&nbsp; <b>%</b> = <b>percent</b>: 50% = fifty <b>percent</b><br>
+<b>½</b> = a half &nbsp;·&nbsp; <b>¼</b> = a quarter &nbsp;·&nbsp; 3.5 = three point five <b>or</b> three and a half</div>
+<p class="how">Write how we say it.</p>
+<table class="w"><tr><td class="num">1</td><td class="big" style="text-align:left;width:24%">50% off</td><td><span class="ans-fill">fifty percent off</span></td></tr><tr><td class="num">2</td><td class="big" style="text-align:left;width:24%">6.25% sales tax</td><td><span class="ans-fill">six point two five percent sales tax</span></td></tr><tr><td class="num">3</td><td class="big" style="text-align:left;width:24%">0.5 miles</td><td><span class="ans-fill">zero point five miles (half a mile)</span></td></tr><tr><td class="num">4</td><td class="big" style="text-align:left;width:24%">3.5 hours</td><td><span class="ans-fill">three point five hours (three and a half hours)</span></td></tr><tr><td class="num">5</td><td class="big" style="text-align:left;width:24%">½ price</td><td><span class="ans-fill">half price</span></td></tr><tr><td class="num">6</td><td class="big" style="text-align:left;width:24%">¼ of the pizza</td><td><span class="ans-fill">a quarter of the pizza</span></td></tr></table>
+<div class="spacer"></div><div class="foot">Week 12 · English Numbers · Side 5</div>
+</div><div class="page">
+<div class="header-row"><h1>English Numbers <small>· Money + Bingo</small></h1><span class="name">ANSWER KEY</span></div>
+<h2><span class="n">19</span>Mandy's monthly budget</h2>
+<p class="how">Mandy works at a hotel. She earns <b>$2,850 a month</b>. Write each answer as a number <b>and</b> in words.</p>
+<div class="two"><div style="flex:0 0 36%">
+<table class="budget"><tr><th colspan="2">Mandy's costs every month</th></tr><tr><td>Rent</td><td style='text-align:right'>$1,350</td></tr><tr><td>Food</td><td style='text-align:right'>$480</td></tr><tr><td>Phone</td><td style='text-align:right'>$65</td></tr><tr><td>Bus pass</td><td style='text-align:right'>$90</td></tr><tr><td>Electric bill</td><td style='text-align:right'>$112</td></tr><tr><td>Other</td><td style='text-align:right'>$200</td></tr></table>
+</div><div><div style="margin-bottom:8px">a. How much does Mandy spend every month?<br>Number: <span class="ans-fill">$2,297</span><br>Words: <span class="ans-fill">two thousand two hundred ninety-seven dollars</span></div><div style="margin-bottom:8px">b. How much money is left every month?<br>Number: <span class="ans-fill">$553</span><br>Words: <span class="ans-fill">five hundred fifty-three dollars</span></div><div style="margin-bottom:8px">c. She saves the money that is left. How much does she save in <b>one year</b> (12 months)?<br>Number: <span class="ans-fill">$6,636</span><br>Words: <span class="ans-fill">six thousand six hundred thirty-six dollars</span></div></div></div>
+<p class="how"><b>Talk:</b> How can Mandy save more money? <b>She should …</b></p>
+
+<h2><span class="n">20</span>Number Bingo</h2>
+<p class="how">Choose <b>9</b> numbers from the list. Write one in each box. Listen to your teacher. Cross out the numbers you hear.
+<b>3 in a row = BINGO!</b> Then read your row out loud.</p>
+<div class="box" style="text-align:center;font-weight:bold;font-size:15px">13 · 30 · 15 · 50 · 18 · 80 · 115 · 150 · 1,300 · 1,500 · 3,000 · 13,000 · 30,000 · 300,000 · 1,000,000 · 1,500,000 · 2026 · 99</div>
+<div class="script"><b>Teacher calls</b> (say the words): 30, 1,500, 18, 300,000, 115, 2026 (the year), 13,000, 50, 1,000,000, 99, 13, 150, 3,000, 80, 1,500,000, 15, 30,000, 1,300</div>
+<div class="bingo"><div class="bc"></div><div class="bc"></div><div class="bc"></div><div class="bc"></div><div class="bc"></div><div class="bc"></div><div class="bc"></div><div class="bc"></div><div class="bc"></div></div>
+<div class="spacer"></div><div class="foot">Week 12 · English Numbers · Side 6</div>
+</div></body></html>

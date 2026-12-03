@@ -1715,14 +1715,14 @@
       {
         "id": "apply-1",
         "section": "apply",
-        "prompt": "I don’t enjoy ___ money on things I don’t need. (spend)",
+        "prompt": "She has just ___ $50 on groceries. (spend)",
         "answers": [
-          "spending"
+          "spent"
         ],
-        "explanation": "I don’t enjoy spending money on things I don’t need. (spend)",
+        "explanation": "She has just spent $50 on groceries. (spend)",
         "source": "weekly-quiz-applications",
         "options": [
-          "spending",
+          "spent",
           "spend",
           "spends"
         ]
