@@ -4,7 +4,7 @@
 
 Quiz verbs: buy, sell. Vocab: returns and financial problems (exchange, refund,
 withdraw, deposit, charge, dispute). Stations: 1 WARM-UP (numbers writing + buy/sell + write about you), 2 SPEAK (B/V + i/ee review),
-3 GAME (Roll & Talk: dice conversation game, every answer has a number), 4 REAL WORLD (receipt + return policy).
+3 GAME (Roll & Talk: dice conversation game, every answer has a number; a 1-page answer-ideas sheet stays on the table), 4 REAL WORLD (receipt + return policy).
 Page 10 (finished early): number challenge. Number rules match the Week 12 numbers lesson: no "and" inside numbers.
 
     python3 build-week13-stations.py
@@ -238,6 +238,70 @@ TOPICS = [
                            "<b>Your choice!</b> Ask any question with a number."]),
 ]
 FOLLOW = ["When?", "How much?", "How many?", "What year?", "Really? Why?", "Where?"]
+
+
+# Station 3 answer ideas: one table copy (print 1-2). Same order as TOPICS. (sample answer, the number in words)
+IDEAS = [
+    [("I got my first cell phone in 2008.", "two thousand eight"),
+     ("I started English class in 2025.", "twenty twenty-five"),
+     ("2019. My son was born that year.", "twenty nineteen"),
+     ("I think my grandmother was born in 1948.", "nineteen forty-eight")],
+    [("It&rsquo;s about $4.", "four dollars"),
+     ("A haircut is about $25.", "twenty-five dollars"),
+     ("I bought a TV. It was $350.", "three hundred fifty dollars"),
+     ("A bus ride is less than $2. It&rsquo;s cheap.", "two dollars")],
+    [("My work day ends at 3:00.", "three o&rsquo;clock"),
+     ("I can speak 2 languages.", "two"),
+     ("It takes about 20 minutes.", "twenty"),
+     ("I sleep about 6 hours.", "six")],
+    [("Yes, I have. I bought a car for $4,000.", "four thousand dollars"),
+     ("Yes, I have. I sold a sofa for $80.", "eighty dollars"),
+     ("No, I haven&rsquo;t. / Yes! I won $50.", "fifty dollars"),
+     ("Yes, I have. I paid $60 for a T-shirt!", "sixty dollars")],
+    [("I&rsquo;ve already bought boots. They cost $70.", "seventy dollars"),
+     ("I&rsquo;ve just bought groceries. They were $85.", "eighty-five dollars"),
+     ("I&rsquo;ve already worked 30 hours.", "thirty"),
+     ("No, not yet. I have 4 bills.", "four")],
+    [("In many countries, 7 is a lucky number.", "seven"),
+     ("About 2,000,000 people live there.", "two million"),
+     ("My grandfather is 92.", "ninety-two"),
+     ("How many brothers and sisters do you have? I have 3.", "three")],
+]
+
+IDEAS_CSS = """
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif; color: #000; background: #fff; font-size: 16px; line-height: 1.3; }
+  .page { width: 8.5in; height: 11in; padding: 0.45in 0.5in; display: flex; flex-direction: column; overflow: hidden; }
+  @media screen { body { background: #e6e6e6; padding: 24px 0; } .page { background: #fff; margin: 0 auto; box-shadow: 0 1px 4px rgba(0,0,0,0.25); } }
+  @media print { @page { size: letter portrait; margin: 0; } }
+  .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #000; padding-bottom: 6px; margin-bottom: 8px; }
+  .top h1 { font-size: 26px; }
+  .top span { font-size: 13px; }
+  .lead { font-size: 16px; margin-bottom: 8px; }
+  table.ideas { width: 100%; border-collapse: collapse; table-layout: fixed; flex: 1; }
+  table.ideas td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: top; }
+  table.ideas td.die { width: 12%; text-align: center; vertical-align: middle; background: #f2f2f2; font-size: 40px; line-height: 1; }
+  table.ideas td.die span { display: block; font-size: 12px; font-weight: bold; margin-top: 4px; line-height: 1.2; }
+  .q { font-size: 12.5px; color: #444; margin-bottom: 4px; }
+  .a { font-size: 15px; font-weight: bold; }
+  .w { font-size: 14px; font-style: italic; margin-top: 3px; }
+  .foot { font-size: 14px; margin-top: 8px; border: 1.5px dashed #000; padding: 5px 10px; }
+"""
+
+
+def game_ideas():
+    rows = ""
+    for i, ((name, qs), ideas) in enumerate(zip(TOPICS, IDEAS)):
+        cells = "".join(f'<td><div class="q">{q}</div><div class="a">{a}</div><div class="w">({w})</div></td>'
+                        for q, (a, w) in zip(qs, ideas))
+        rows += f'<tr><td class="die">{DIE[i]}<span>{name}</span></td>{cells}</tr>'
+    body = f"""<section class="page">
+  <div class="top"><h1>Roll &amp; Talk: answer ideas</h1><span>Station 3 &middot; leave this on the table</span></div>
+  <p class="lead">Stuck? Look here for <b>one</b> idea. <b>Your answer can be different!</b> Use <b>your own</b> numbers. The words in (&nbsp;) show how to <b>say</b> the number.</p>
+  <table class="ideas">{rows}</table>
+  <div class="foot"><b>Remember:</b> no <b>and</b> inside a number &middot; no <b>-s</b>: two hundred, not <s>hundreds</s> &middot; 1998 = nineteen ninety-eight &middot; 13 = thir<b>TEEN</b>, 30 = <b>THIR</b>ty</div>
+</section>"""
+    return L.doc("Week 13 Station 3: Roll & Talk Answer Ideas", IDEAS_CSS, body)
 
 
 def game(p, key):
@@ -558,7 +622,7 @@ def leader_guide():
     shop = "".join(f"<li>{it} &mdash; <b>${pr}</b></li>" for it, pr in SHOP)
     top = L.leader_top(13, "12/8/26", STATIONS, [
         "<b>This week:</b> <b>numbers practice</b> after Thursday&rsquo;s numbers lesson (numbers in words, big numbers with commas, 13 / 30, years), with money words. The game also mixes in <i>have you ever</i> and <i>just / already / yet</i>. Quiz verbs: <b>buy, sell</b>. Week 13 Quiz (review of weeks 7&ndash;8) opens Thu 12/10, due Tue 12/15. Week 12 Quiz is due today.",
-        "<b>Before class:</b> print the packet double-sided (no cover page now; tell groups their station order out loud or on the board). Print the 2 color pages (2 copies) and the self-check card. <b>Put 1&ndash;2 dice on the Station 3 table.</b>",
+        "<b>Before class:</b> print the packet double-sided (no cover page now; tell groups their station order out loud or on the board). Print the 2 color pages (2 copies) and the self-check card. <b>Station 3 table:</b> 1&ndash;2 dice and 1&ndash;2 copies of the answer-ideas page.",
         "<b>6:00&ndash;6:10, everyone:</b> Writing warm-up (packet page 1) at their seats. Volunteer arrives and settles in. Walk around, read starred answers, and have them <b>say the numbers out loud</b>. Then groups go to their first station.",
         "<b>Floating:</b> start each block at <b>Station 4</b> (show the receipt: <b>T</b> and <b>FS</b>; do Part B #1 together). Then Station 3, then Station 1.",
         "<b>Moves:</b> 3-minute warning, then move. <b>Finished early</b> anywhere &rarr; verb charts (page 10).",
@@ -643,6 +707,7 @@ if __name__ == "__main__":
         f"{STEM}-leader-guide.html": (leader_guide(), 2),
         f"{STEM}-real-world-document.html": (documents(), 2),
         f"{STEM}-real-world-self-check.html": (self_check(), 1),
+        f"{STEM}-game-answer-ideas.html": (game_ideas(), 1),
     }
     for name, (html, pages) in outputs.items():
         (HERE / name).write_text(html)
