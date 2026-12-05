@@ -220,110 +220,142 @@
   .qscore > div { border-left: 1.5px solid #000; height: 46px; padding: 3px 7px; font-size: 13px; }
   .qscore > div:first-child { border-left: none; font-size: 15px; font-weight: bold; display: flex; align-items: center; }
   .play li { margin-bottom: 3px !important; }
-  .pbk h2 { font-size: 18px; margin-bottom: 5px; }
-  .pbk h2 .pb-small { font-weight: normal; }
-  .pbk .pb-small { font-size: 11px; }
-  .pbk .pb-box { border: 2px solid #000; padding: 6px 11px 8px; margin-bottom: 8px; }
-  .pbk .pb-box:last-child { margin-bottom: 0; }
-  .pbk .pb-scale { display: grid; grid-template-columns: repeat(6, 1fr); border: 1.5px solid #000; margin-top: 4px; }
-  .pbk .pb-scale > div { padding: 4px 6px; text-align: center; }
-  .pbk .pb-scale > div + div { border-left: 1.5px solid #000; }
-  .pbk .pb-scale .pb-word { font-size: 18px; font-weight: bold; }
-  .pbk .pb-scale .pb-pct { font-size: 14px; }
-  .pbk .pb-scale .pb-ex { font-size: 11px; }
-  .pbk .pb-bar { height: 10px; border: 1.5px solid #000; margin: 3px auto 2px; width: 100%; position: relative; }
-  .pbk .pb-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .pbk .pb-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pbk .pb-rule { border: 1.5px solid #000; padding: 6px 9px; }
-  .pbk .pb-rule-name { font-size: 14px; font-weight: bold; margin-bottom: 4px; }
-  .pbk .pb-formula { display: flex; gap: 4px; align-items: center; margin-bottom: 5px; flex-wrap: wrap; }
-  .pbk .pb-chip { border: 1.5px solid #000; padding: 1px 7px; font-size: 14px; white-space: nowrap; }
-  .pbk .pb-chip.pb-adv { background: #000; color: #fff; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .pbk .pb-rule .pb-ex { font-size: 14px; }
-  .pbk .pb-rule .pb-ex b { text-decoration: underline; }
-  .pbk .pb-rule.pb-wide { grid-column: 1 / -1; }
-  .pbk .pb-no { font-size: 14px; margin-top: 3px; }
-  .pbk .pb-no s { text-decoration-thickness: 2px; }
-  .pbk .pb-bank { column-count: 4; column-gap: 14px; }
-  .pbk .pb-cat { break-inside: avoid; margin-bottom: 6px; }
-  .pbk .pb-cat-name { font-size: 14px; font-weight: bold; border-bottom: 1.5px solid #000; margin-bottom: 2px; }
-  .pbk .pb-cat ul { list-style: none; font-size: 14px; line-height: 1.3; }
-  .pbk .pb-cat-be { font-size: 14px; margin-top: auto; border: 1.5px dashed #000; padding: 4px 9px; }
-  .pbk .pb-write-row { display: flex; align-items: flex-end; gap: 8px; height: 40px; }
-  .pbk .pb-write-row .pb-adv { width: 1.05in; font-size: 18px; font-weight: bold; flex: none; }
-  .pbk .pb-write-row .pb-fill { flex: 1; border-bottom: 1.5px solid #000; height: 30px; font-size: 14px; color: #555; display: flex; align-items: flex-end; padding-bottom: 2px; }
-  .pbk .pb-write-row .pb-fill.pb-example { font-style: italic; color: #000; }
-  .pbk .pb-hint { font-size: 11px; font-style: italic; margin-bottom: 2px; }
-  .pbk table.pb-interview { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .pbk table.pb-interview th, .pbk table.pb-interview td { border: 1.5px solid #000; padding: 4px 7px; text-align: left; vertical-align: bottom; }
-  .pbk table.pb-interview th { font-size: 14px; }
-  .pbk table.pb-interview td { height: 34px; }
-  .pbk table.pb-interview td.pb-q { width: 52%; }
-  .pbk .pb-line { border-bottom: 1.5px solid #000; height: 32px; }
-  .pbk .pb-check { border: 1.5px dashed #000; padding: 5px 9px; font-size: 14px; margin-top: auto; }
-  .pbk .pb-cb { display: inline-block; width: 15px; height: 15px; border: 1.5px solid #000; vertical-align: -2px; margin-right: 4px; }
-  .pbk .pb-check span { margin-right: 14px; white-space: nowrap; }
-  .pbk .pb-scale.pb-forms { grid-template-columns: 1fr 1fr; }
-  .pbk .pb-scale.pb-forms .pb-pct { font-weight: bold; margin-top: 2px; }
-  .pbk .pb-scale.pb-forms .pb-ex { font-size: 14px; margin-top: 2px; }
-  .pbk .pb-bank-half { font-size: 14px; font-weight: bold; margin: 2px 0 4px; }
-  .pbk .pb-bank-half .pb-small { font-weight: normal; }</style>
+
+  .wkey { margin-bottom: 8px; }
+  table.respond { width: 100%; border-collapse: collapse; }
+  table.respond th { font-size: 14px; border: 1.5px solid #000; padding: 3px 8px; text-align: left; }
+  table.respond td { border: 1.5px solid #000; padding: 4px 8px; font-size: 16px; line-height: 1.45; }
+  table.respond td.n { width: 5%; text-align: center; font-weight: bold; }
+  .bingo-wrap { display: flex; gap: 16px; align-items: flex-start; }
+  .bingo { display: grid; grid-template-columns: repeat(3, 1.05in); grid-auto-rows: 0.72in; border: 2.5px solid #000; flex: none; }
+  .bingo div { border: 1.5px solid #000; }
+  .bingo-wrap .bank { text-align: center; line-height: 1.8; font-size: 17px; }
+  table.shop { width: 100%; border-collapse: collapse; }
+  table.shop th { font-size: 14px; border: 1.5px solid #000; padding: 3px 8px; }
+  table.shop td { border: 1.5px solid #000; padding: 2px 8px; height: 32px; font-size: 16px; }
+  table.shop td.n { width: 5%; text-align: center; font-weight: bold; }
+  .rw table.pick.tall td { height: 50px; font-size: 15px; }
+  .textbox.dlg { line-height: 1.95; font-size: 16px; padding: 6px 14px; border-radius: 12px; }
+  .textbox.dlg .hint { font-size: 13px; font-style: italic; }
+  .blank.xl { min-width: 5.6in; }
+  .cashier { font-size: 14px; margin-top: 6px; border: 1.5px dashed #000; padding: 4px 10px; }
+  .wkey div { font-size: 15px; line-height: 1.3; }
+  .wq { margin-bottom: 9px; }
+  .wq .q { font-size: 19px; font-weight: bold; }
+  .wq .q b.n { display: inline-block; width: 1.4em; }
+  .wq .model, .wq .alt { font-size: 15px; font-style: italic; padding-left: 1.6em; }
+  .wq .alt { font-size: 14px; color: #333; }
+  .wq .line { height: 32px; margin-left: 1.6em; }
+  .star { font-size: 15px; border: 1.5px dashed #000; padding: 5px 10px; margin-top: 8px; }
+  .numgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 17px; }
+  .blank.wide { min-width: 3.3in; }
+  .models { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+  .models div { border: 1.5px dashed #000; padding: 6px 10px; font-size: 16px; line-height: 1.4; }
+  .usebox { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px 14px; border: 1.5px solid #000; padding: 6px 12px; font-size: 16px; margin-bottom: 6px; }
+  .usebox div { white-space: nowrap; }
+  .usebox .uh { grid-column: 1 / -1; font-weight: bold; }
+  .usebox .uw { grid-column: 1 / -1; font-size: 14px; font-style: italic; }
+  .wu3 .line { height: 34px; }
+  .wu-tight li { margin-bottom: 6px !important; font-size: 17px !important; }
+  .follow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .follow span { border: 2px solid #000; border-radius: 18px; padding: 4px 14px; font-size: 18px; font-weight: bold; }
+  .numhelp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .numhelp div { border: 1.5px solid #000; padding: 6px 10px; font-size: 16px; line-height: 1.45; }
+  .g3 .qscore { margin-top: 4px; }
+  table.roll { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 12px; }
+  table.roll td { border: 1.5px solid #000; padding: 6px 7px; font-size: 15px; line-height: 1.25; vertical-align: top; height: 1.12in; font-weight: bold; }
+  table.roll td.die { width: 14%; text-align: center; vertical-align: middle; background: #f2f2f2; font-weight: normal; }
+  table.roll td.die { font-size: 44px; line-height: 1; }
+  table.roll td.die span { display: block; font-size: 13px; font-weight: bold; margin-top: 4px; line-height: 1.2; }
+  .guess { border: 2px dashed #000; padding: 8px 12px; margin-top: auto; }
+  .guess h2 { font-size: 20px; }
+  .guess ol.items li { font-size: 16px; }
+</style>
 </head>
 <body>
-<section class="page wu3">
-  <div class="station-bar"><div class="label">STATION 1: WARM-UP<span>on your own</span></div><div class="pg">Page 1</div></div>
+<section class="page">
   <div class="strip"><div class="name-row">Name: <span class="blank"></span> My group: &nbsp;A &nbsp; B &nbsp; C &nbsp; D</div></div>
+  <div class="station-bar"><div class="label">WRITING WARM-UP<span>everyone &middot; 10 minutes</span></div><div class="pg">Page 1</div></div>
+  <p class="how">Read the question and the example. Then write <b>your</b> answer. <b>You make up the answer.</b> Use <b>your own numbers</b>. Write numbers as numbers: 5:30, $12, 2015.</p>
+  <div class="key wkey">
+    <div><b>Years:</b> 1999 = nineteen ninety-nine<br>2015 = twenty fifteen</div>
+    <div><b>Big numbers:</b> use a comma<br>50,000 = fifty thousand</div>
+    <div><b>Last week / in 1999</b> &rarr; <b>V2</b><br>bought &middot; started &middot; was</div>
+  </div>
+  <div class="wq">
+    <div class="q"><b class="n">1.</b> About how many people live in your city or town?</div>
+    <div class="model">Example: About <b>50,000</b> people live in my town.</div><div class="alt">Other answers: About 700,000 people live in my city. &middot; I don&rsquo;t know! Maybe 100,000.</div>
+    <div class="line"></div>
+  </div>
+  <div class="wq">
+    <div class="q"><b class="n">2.</b> What year did you start your first job?</div>
+    <div class="model">Example: I <b>started</b> my first job in <b>1999</b>.</div><div class="alt">Other answers: I started my first job in 2015. &middot; I started cleaning houses in 2021.</div>
+    <div class="line"></div>
+  </div>
+  <div class="wq">
+    <div class="q"><b class="n">3.</b> What time do you wake up on a work day?</div>
+    <div class="model">Example: I wake up at <b>5:30</b>.</div><div class="alt">Other answers: I wake up at 4:45. &middot; I don&rsquo;t use an alarm. I wake up at 7:00.</div>
+    <div class="line"></div>
+  </div>
+  <div class="wq">
+    <div class="q"><b class="n">4.</b> What did you buy last week? How much was it?</div>
+    <div class="model">Example: I <b>bought</b> a winter hat. It was <b>$12</b>.</div><div class="alt">Other answers: I bought diapers. They were $30. &middot; I bought a phone charger for $15.</div>
+    <div class="line"></div>
+  </div>
+  <div class="wq">
+    <div class="q"><b class="n">5.</b> How many hours do you work in a week?</div>
+    <div class="model">Example: I work <b>40</b> hours a week.</div><div class="alt">Other answers: I work 25 hours a week. &middot; I don&rsquo;t work right now. I take care of my kids.</div>
+    <div class="line"></div>
+  </div>
+  <div class="wq">
+    <div class="q"><b class="n">6.</b> What won&rsquo;t you pay more than $20 for?</div>
+    <div class="model">Example: I won&rsquo;t pay more than <b>$20</b> for a T-shirt.</div><div class="alt">Other answers: I won&rsquo;t pay more than $20 for a haircut. &middot; &hellip; for a pizza.</div>
+    <div class="line"></div>
+  </div>
+  <p class="star bottom"><b>&#9733; Star your best answer.</b> Read it out loud to a teacher. Say the numbers in English!</p>
+</section>
+<section class="page wu3">
+  <div class="station-bar"><div class="label">STATION 1: PRACTICE<span>numbers &middot; money words &middot; buy / sell</span></div><div class="pg">Page 2</div></div>
   <div class="task">
-    <h2>1. Review mix</h2>
-    <p class="how">Circle the correct form. Each one is from a different week!</p>
-    <p class="example">Example: If it (<b class="circ" style="width:auto;padding:0 6px;border-radius:12px;">rains</b> / will rain), I take the bus.</p>
-    <ol class="items"><li><b class="n">1.</b> If the ATM (isn&rsquo;t / won&rsquo;t be) working, I will go inside the bank.</li><li><b class="n">2.</b> You (must show / must to show) your ID to open an account.</li><li><b class="n">3.</b> Have you ever (send / sent) money to another country?</li><li><b class="n">4.</b> I haven&rsquo;t paid my phone bill (already / yet).</li><li><b class="n">5.</b> If I don&rsquo;t get paid tomorrow, I (didn&rsquo;t pay / won&rsquo;t pay) my rent.</li><li><b class="n">6.</b> You (shouldn&rsquo;t share / shouldn&rsquo;t shares) your PIN.</li></ol>
+    <h2>1. Numbers: write it the way we say it</h2>
+    <p class="how">Remember: no <b>and</b> inside a number &middot; no <b>-s</b> on hundred / thousand &middot; hyphen for 21&ndash;99 (forty-five).</p>
+    <div class="numgrid"><div><b>a.</b> <b>2011</b> <span class="small">(a year)</span><br><span class="blank wide"></span></div><div><b>b.</b> <b>1987</b> <span class="small">(a year)</span><br><span class="blank wide"></span></div><div><b>c.</b> <b>2,500</b> <span class="small">(a number)</span><br><span class="blank wide"></span></div><div><b>d.</b> <b>18,040</b> <span class="small">(a number)</span><br><span class="blank wide"></span></div><div><b>e.</b> <b>$1,250</b> <span class="small">(money)</span><br><span class="blank wide"></span></div><div><b>f.</b> <b>$300</b> <span class="small">(fix it: <s>three hundreds dollars</s>)</span><br><span class="blank wide"></span></div></div>
   </div>
   <div class="task">
-    <h2>2. Fill in the blank</h2>
+    <h2>2. Money words</h2>
     <p class="how">Use every word once. Change the verb form if needed.</p>
     <div class="bank"><span>refund</span> <span>withdraw</span> <span>exchange</span> <span>charge</span> <span>dispute</span> <span>deposit</span></div>
-    <ol class="items"><li><b class="n">1.</b> This shirt is too small. I want to <span class="blank"></span> it.</li><li><b class="n">2.</b> Did the store agree to <span class="blank"></span> your money?</li><li><b class="n">3.</b> Don&rsquo;t <span class="blank"></span> cash from that ATM. It has a fee.</li><li><b class="n">4.</b> <span class="blank"></span> your paycheck into your bank account.</li><li><b class="n">5.</b> The store will <span class="blank"></span> your card when it ships.</li><li><b class="n">6.</b> If your bill is wrong, call the bank to <span class="blank"></span> the charge.</li></ol>
+    <ol class="items wu-tight"><li><b class="n">1.</b> This $24.99 shirt is too small. I want to <span class="blank"></span> it for a medium.</li><li><b class="n">2.</b> The store didn&rsquo;t <span class="blank"></span> my $40. They gave me a gift card.</li><li><b class="n">3.</b> Can I <span class="blank"></span> $200 from this ATM?</li><li><b class="n">4.</b> I <span class="blank"></span> $300 into my savings account every month.</li><li><b class="n">5.</b> The gym <span class="blank"></span> me $35 two times this month!</li><li><b class="n">6.</b> Call the bank to <span class="blank"></span> the extra $35 charge.</li></ol>
   </div>
   <div class="task">
-    <h2>3. Money advice</h2>
-    <p class="how"><b>You make up the advice.</b> Use your own ideas. Many answers are OK.</p>
-    <div class="own"><b>Example:</b> If you lose your bank card, you should <span class="u">call the bank right away</span>. &middot; Other good answers: <span class="u">check your bank app</span> &middot; <span class="u">lock your card</span></div>
-    <ol class="items">
-      <li><b class="n">1.</b> You should never <span class="blank long"></span>.</li>
-      <li><b class="n">2.</b> If a store charges you two times, you should <span class="blank long"></span>.</li>
-      <li><b class="n">3.</b> If you want to save money, you can <span class="blank long"></span>.</li>
-    </ol>
+    <h2>3. Quiz verbs: buy and sell</h2>
+    <p class="how">Write the other forms. <i>Buy</i> and <i>sell</i> are on this week&rsquo;s quiz!</p>
+    <table class="forms"><tr><th>V1<small>base</small></th><th>V1-s<small>he / she / it</small></th><th>V-ing<small>-ing</small></th><th>V2<small>past</small></th><th>V3<small>past participle</small></th></tr><tr><td class="base">buy</td><td></td><td></td><td></td><td></td></tr><tr><td class="base">sell</td><td></td><td></td><td></td><td></td></tr></table>
+    <p class="how" style="margin-top:6px;">Look at the <b>bold</b> clue words. Write the correct form.</p>
+    <ol class="items wu-tight"><li><b class="n">1.</b> <b>Every Saturday</b>, my brother <span class="blank"></span> apples for $1.99 a pound. (sell)</li><li><b class="n">2.</b> <b>Yesterday</b>, she didn&rsquo;t <span class="blank"></span> her couch for $50. (sell)</li><li><b class="n">3.</b> <b>In 2019</b>, my uncle <span class="blank"></span> his car for $3,000. (sell)</li><li><b class="n">4.</b> <b>Have</b> you ever <span class="blank"></span> something for more than $500? (buy)</li></ol>
   </div>
 </section>
 <section class="page wu3">
-  <div class="station-bar"><div class="label">STATION 1: WARM-UP<span>on your own</span></div><div class="pg">Page 2</div></div>
+  <div class="station-bar"><div class="label">STATION 1: PRACTICE<span>writing &middot; on your own</span></div><div class="pg">Page 3</div></div>
   <div class="task">
-    <h2>4. Verb forms of the week</h2>
-    <p class="how">Write the other forms of <b>buy</b> and <b>sell</b>. <i>Buy</i> and <i>sell</i> are on this week&rsquo;s quiz!</p>
-    <table class="forms"><tr><th>V1<small>base</small></th><th>V1-s<small>he / she / it</small></th><th>V-ing<small>-ing</small></th><th>V2<small>past</small></th><th>V3<small>past participle</small></th></tr><tr><td class="base">buy</td><td></td><td></td><td></td><td></td></tr><tr><td class="base">sell</td><td></td><td></td><td></td><td></td></tr></table>
+    <h2>4. Write: a good buy or a bad buy?</h2>
+    <p class="how" style="font-size:18px;">Write about <b>one thing you bought</b>. Was it a good buy or a bad buy? <b>You choose what to write about.</b> Write <b>5&ndash;6 sentences</b>.</p>
+    <div class="models">
+      <div><b>Mandy: a good buy</b><br>In 2023, I bought winter boots at a discount store. They were only $45. They are warm, and I still wear them every day. It was a very good buy!</div>
+      <div><b>Kevin: a bad buy</b><br>Last year, I bought a phone online for $120. After two weeks, it stopped working. I wanted a refund, but the store said no. I will never buy a phone online again.</div>
+    </div>
+    <div class="usebox">
+      <div class="uh">Check your writing:</div>
+      <div>&#9744; What did you buy?</div><div>&#9744; When? (a <b>year</b>)</div><div>&#9744; How much was it?</div>
+      <div>&#9744; Good or bad? Why?</div><div>&#9744; I used <b>bought</b>.</div><div>&#9744; I used a <b>money word</b>.</div>
+      <div class="uw">Money words: refund &middot; exchange &middot; charge &middot; deposit &middot; withdraw &middot; dispute</div>
+    </div>
+    <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
   </div>
-  <div class="task">
-    <h2>5. Use the right form</h2>
-    <p class="how">Look at the <b>bold</b> clue words. Write the correct form of <b>buy</b> or <b>sell</b>. Use your chart.</p>
-    <ol class="items"><li><b class="n">1.</b> <b>Every Saturday</b>, my brother <span class="blank"></span> fruit at the market. (sell)</li><li><b class="n">2.</b> <b>Right now</b>, I am <span class="blank"></span> a new phone plan. (buy)</li><li><b class="n">3.</b> <b>Yesterday</b>, she didn&rsquo;t <span class="blank"></span> her old couch. (sell)</li><li><b class="n">4.</b> <b>Last week</b>, did you <span class="blank"></span> a jacket? (buy)</li><li><b class="n">5.</b> My mother <span class="blank"></span> rice in big bags <b>every month</b>. (buy)</li><li><b class="n">6.</b> <b>Right now</b>, is the store <span class="blank"></span> winter coats? (sell)</li><li><b class="n">7.</b> We <b>haven&rsquo;t</b> <span class="blank"></span> a new TV yet. (buy)</li><li><b class="n">8.</b> <b>Have</b> they <span class="blank"></span> all the tickets? (sell)</li></ol>
-  </div>
-  <div class="task">
-    <h2>6. Bonus: Your turn</h2>
-    <p class="how">Write a true sentence about <b>you</b>. <b>+ not</b> = negative. <b>?</b> = ask a partner.</p>
-    <p class="prompt"><b>Last month</b> + buy</p>
-    <p class="ideas">Ideas: a winter coat &middot; a gift &middot; a bus pass &middot; groceries</p>
-    <div class="line"></div>
-    <p class="prompt"><b>Online</b> + buy <b>+ not</b></p>
-    <p class="ideas">Ideas: shoes &middot; food &middot; clothes &middot; medicine</p>
-    <div class="line"></div>
-    <p class="prompt"><b>Have you ever</b> + sell<b>?</b></p>
-    <p class="ideas">Ideas: food &middot; old clothes &middot; a car &middot; something online</p>
-    <div class="line"></div>
-  </div>
+  <p class="how bottom" style="font-size:18px;"><b>&#9733; Star your best sentence.</b> Read it to a teacher.</p>
 </section>
 <section class="page ">
-  <div class="station-bar"><div class="label">STATION 2: SPEAK<span>B/V and i/ee review &middot; with a teacher</span></div><div class="pg">Page 3</div></div>
+  <div class="station-bar"><div class="label">STATION 2: SPEAK<span>B/V and i/ee review &middot; with a teacher</span></div><div class="pg">Page 4</div></div>
   <h2>Two sounds you know</h2>
   <div class="rhythm">
     <div><div class="big">B / V</div><p><b>B</b> = lips together, pop! &nbsp; <b>V</b> = top teeth on bottom lip, buzz.</p><p class="small">boat / vote &middot; best / vest</p></div>
@@ -336,224 +368,80 @@
     <table class="pairs"><tr><td class="n">1</td><td>boat</td><td>vote</td><td class="n">5</td><td>best</td><td>vest</td></tr><tr><td class="n">2</td><td>live</td><td>leave</td><td class="n">6</td><td>fill</td><td>feel</td></tr><tr><td class="n">3</td><td>berry</td><td>very</td><td class="n">7</td><td>ban</td><td>van</td></tr><tr><td class="n">4</td><td>sit</td><td>seat</td><td class="n">8</td><td>chip</td><td>cheap</td></tr></table>
   </div>
   <div class="task">
-    <h2>B. Your turn: partner game</h2>
-    <p class="how">Use the same words. <b>Partner A</b> says one word. <b>Partner B</b> points to it. Right? Switch. Wrong? Try again slowly.</p>
-  </div>
-  <div class="task">
-    <h2>C. Listen again: which sentence?</h2>
-    <p class="how">Your teacher says <b>a</b> or <b>b</b>. Circle the letter.</p>
-    <ol class="items"><li><b class="n">1.</b> &nbsp;a. I need to <b>leave</b> the bank. &emsp; b. I need to <b>live</b> near the bank.</li><li><b class="n">2.</b> &nbsp;a. Is this your <b>vest</b>? &emsp; b. Is this your <b>best</b>?</li><li><b class="n">3.</b> &nbsp;a. The <b>chips</b> are on sale. &emsp; b. The <b>cheap</b> ones are on sale.</li><li><b class="n">4.</b> &nbsp;a. They counted the <b>boats</b>. &emsp; b. They counted the <b>votes</b>.</li></ol>
+    <h2>B. Say it. They answer.</h2>
+    <p class="how">Go around the group. <b>One person</b> picks sentence <b>a</b> or <b>b</b> and says it. Don&rsquo;t point! <b>Everyone else</b> says the answer that matches. Wrong answer? Say it again, slowly. Then the next person picks a sentence.</p>
+    <table class="respond"><tr><th></th><th>One person says&hellip;</th><th>The group answers&hellip;</th></tr><tr><td class="n">1</td><td><b>a.</b> I want to <b>leave</b> here.<br><b>b.</b> I want to <b>live</b> here.</td><td><b>a.</b> Why? What&rsquo;s wrong?<br><b>b.</b> Me too! It&rsquo;s a nice street.</td></tr><tr><td class="n">2</td><td><b>a.</b> Can you <b>fill</b> it?<br><b>b.</b> Can you <b>feel</b> it?</td><td><b>a.</b> Sure. With water?<br><b>b.</b> Yes. It&rsquo;s very soft.</td></tr><tr><td class="n">3</td><td><b>a.</b> Don&rsquo;t <b>slip</b>!<br><b>b.</b> Don&rsquo;t <b>sleep</b>!</td><td><b>a.</b> Thanks. The floor is wet.<br><b>b.</b> Sorry, I&rsquo;m so tired.</td></tr><tr><td class="n">4</td><td><b>a.</b> I&rsquo;m going to the <b>vet</b>.<br><b>b.</b> I&rsquo;m going to <b>bet</b>.</td><td><b>a.</b> Oh no! Is your cat sick?<br><b>b.</b> Be careful with your money!</td></tr><tr><td class="n">5</td><td><b>a.</b> Did you see the <b>boat</b>?<br><b>b.</b> Did you see the <b>vote</b>?</td><td><b>a.</b> Yes, a big one on the water.<br><b>b.</b> Yes. Ana won!</td></tr></table>
   </div>
 </section>
 <section class="page ">
-  <div class="station-bar"><div class="label">STATION 2: SPEAK<span>B/V and i/ee review &middot; with a teacher</span></div><div class="pg">Page 4</div></div>
+  <div class="station-bar"><div class="label">STATION 2: SPEAK<span>B/V and i/ee review &middot; with a teacher</span></div><div class="pg">Page 5</div></div>
   <div class="task">
-    <h2>D. Read aloud</h2>
-    <p class="how">Take turns. Read one sentence each. Watch your lips and your smile!</p>
-    <ol class="read-aloud">
-      <li>Vivian bought a very big bag of beans.</li>
-      <li>Please keep the receipt. You will need it.</li>
-      <li>Victor deposited his check at the bank.</li>
-      <li>Is this vest cheap? It&rsquo;s the best one.</li>
-      <li>If you leave the store, you can&rsquo;t get a refund.</li>
-      <li>We live near a very busy street.</li>
-      <li>Have you ever bought a used van?</li>
-      <li>Steve sells cheap vegetables every week.</li>
-    </ol>
+    <h2>C. Sound bingo</h2>
+    <div class="bingo-wrap">
+      <div class="bingo"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div>
+        <p class="how">Write <b>9 words</b> from the box, in any squares. Your teacher calls words. Hear your word? <b>&#10007;</b> it. <b>3 in a row = BINGO!</b> To win, say your 3 words. The group checks your sounds.</p>
+        <div class="bank"><span>vote</span> <span>boat</span> <span>very</span> <span>berry</span> <span>vest</span> <span>best</span> <span>live</span> <span>leave</span> <span>fill</span> <span>feel</span> <span>chip</span> <span>cheap</span></div>
+      </div>
+    </div>
   </div>
   <div class="task">
-    <h2>E. Talk together</h2>
-    <p class="how">Ask your group. Answer with a <b>full sentence</b>. Then ask one more question: <i>&ldquo;Why?&rdquo;</i> or <i>&ldquo;Really?&rdquo;</i></p>
-    <ol class="read-aloud">
-      <li>What is the best thing you have bought this year?</li>
-      <li>Have you ever returned something to a store? Why?</li>
-      <li>Do you usually pay with cash or a card?</li>
-      <li>Where can you buy cheap vegetables near you?</li>
-    </ol>
+    <h2>D. Shopping list: listen and write</h2>
+    <p class="how">Your teacher reads a shopping list. Write the <b>thing</b> and the <b>price</b>.</p>
+    <table class="shop"><tr><th></th><th>Thing</th><th style="width:22%;">Price</th></tr><tr><td class="n">1</td><td></td><td></td></tr><tr><td class="n">2</td><td></td><td></td></tr><tr><td class="n">3</td><td></td><td></td></tr><tr><td class="n">4</td><td></td><td></td></tr><tr><td class="n">5</td><td></td><td></td></tr><tr><td class="n">6</td><td></td><td></td></tr></table>
+    <p class="how" style="margin-top:6px;"><b>Add it up!</b> Total: <span class="blank short"></span> &nbsp; Say the total in English. </p>
   </div>
   <div class="task">
-    <h2>F. My hard words</h2>
-    <p class="how">Write 3 words with <b>b, v, i,</b> or <b>ee</b> that are hard for you. Practice them at home.</p>
-    <div class="line"></div>
+    <h2>E. Tongue twister challenge</h2>
+    <p class="how">Say it <b>3 times</b>. Then say it <b>faster</b>. Can you say it 3 times with no mistakes?</p>
+    <ol class="read-aloud"><li>Vivian&rsquo;s very cheap vest.</li><li>Bill&rsquo;s sheep sleep in a big blue van.</li><li>Is the vet&rsquo;s van very clean?</li></ol>
   </div>
   <p class="pass bottom"><b>You can say &ldquo;Pass.&rdquo;</b> You never have to answer a question.</p>
 </section>
-<section class="page pbp">
-  <div class="station-bar"><div class="label">STATION 3: GAME<span>Review: if &middot; use it in the game</span></div><div class="pg">Page 5</div></div>
-<div class="pbk">
-<div class="pb-box">
-    <h2>1. Two kinds of "if" <span class="pb-small">After <i>if</i>: always V1 or V1-s. Never <i>will</i>.</span></h2>
-    <div class="pb-scale pb-forms">
-      <div><div class="pb-word">Zero</div><div class="pb-ex">always true</div><div class="pb-pct">If + V1, V1</div><div class="pb-ex pb-small">habits, facts, rules</div></div>
-      <div><div class="pb-word">First</div><div class="pb-ex">one real future</div><div class="pb-pct">If + V1, will + V1</div><div class="pb-ex pb-small">plans, promises, warnings</div></div>
-    </div>
-  </div>
-<div class="pb-box">
-    <h2>2. How does it work? <span class="pb-small">The important verbs are in <b>black</b>.</span></h2>
-    <div class="pb-rules">
-      <div class="pb-rule">
-        <div class="pb-rule-name">A. Zero: V1 + V1</div>
-        <div class="pb-formula"><span class="pb-chip">If</span><span class="pb-chip">it</span><span class="pb-chip pb-adv">rains,</span><span class="pb-chip">I</span><span class="pb-chip pb-adv">take</span><span class="pb-chip">the bus.</span></div>
-        <div class="pb-ex">If I <b>drink</b> coffee at night, I <b>don't sleep</b> well.</div>
-        <div class="pb-no">&#10007; <s>If I am tired, I went to bed early.</s></div>
-      </div>
-      <div class="pb-rule">
-        <div class="pb-rule-name">B. First: NO will after if</div>
-        <div class="pb-formula"><span class="pb-chip">If</span><span class="pb-chip">it</span><span class="pb-chip pb-adv">rains</span><span class="pb-chip">tomorrow,</span><span class="pb-chip">I</span><span class="pb-chip pb-adv">will take</span><span class="pb-chip">the bus.</span></div>
-        <div class="pb-ex">If you <b>need</b> help, I <b>will come</b>.</div>
-        <div class="pb-no">&#10007; <s>If it will rain, I will take the bus.</s></div>
-      </div>
-      <div class="pb-rule">
-        <div class="pb-rule-name">C. If first? Use a comma.</div>
-        <div class="pb-formula"><span class="pb-chip">If it rains</span><span class="pb-chip pb-adv">,</span><span class="pb-chip">I take the bus.</span></div>
-        <div class="pb-ex">I take the bus <b>if</b> it rains. (no comma)</div>
-        <div class="pb-no">&#10007; <s>I take the bus, if it rains.</s></div>
-      </div>
-      <div class="pb-rule">
-        <div class="pb-rule-name">D. Remember</div>
-        <div class="pb-ex" style="margin-bottom:4px">he / she / it + <b>V1-s</b></div>
-        <div class="pb-ex" style="margin-bottom:4px">If my son <b>gets</b> sick, I stay home.</div>
-        <div class="pb-ex">I will = <b>I'll</b> &nbsp;&middot;&nbsp; will not = <b>won't</b></div>
-      </div>
-    </div>
-  </div>
-<div class="pb-box" style="flex:1; display:flex; flex-direction:column;">
-    <h2>3. Phrase bank <span class="pb-small">Pick one from "If..." and one from "...then". Change them if you want.</span></h2>
-    <div class="pb-bank-half">If... <span class="pb-small">(the condition)</span></div>
-    <div class="pb-bank">
-      <div class="pb-cat">
-        <div class="pb-cat-name">Weather</div>
-        <ul>
-          <li>it rains</li>
-          <li>it snows</li>
-          <li>it's cold / hot</li>
-          <li>it's sunny</li>
-        </ul>
-      </div>
-      <div class="pb-cat" style="break-after: column;">
-        <div class="pb-cat-name">Work &amp; money</div>
-        <ul>
-          <li>I get paid</li>
-          <li>I work late</li>
-          <li>I have a day off</li>
-          <li>I have free time</li>
-        </ul>
-      </div>
-      <div class="pb-cat">
-        <div class="pb-cat-name">Body &amp; health</div>
-        <ul>
-          <li>I feel sick</li>
-          <li>I'm tired / hungry</li>
-          <li>I don't sleep well</li>
-          <li>my kid is sick</li>
-          <li>I drink coffee at night</li>
-        </ul>
-      </div>
-      <div class="pb-cat">
-        <div class="pb-cat-name">Getting around</div>
-        <ul>
-          <li>the bus is late</li>
-          <li>I miss the train</li>
-          <li>there's traffic</li>
-        </ul>
-      </div>
-      <div class="pb-cat">
-        <div class="pb-cat-name">Negatives</div>
-        <ul>
-          <li class="pb-small"><i>don't / doesn't + V1</i></li>
-          <li>I don't get paid</li>
-          <li>I don't sleep 7 hours</li>
-          <li>the bus doesn't come</li>
-          <li>my alarm doesn't go off</li>
-        </ul>
-      </div>
-      <div class="pb-cat">
-        <div class="pb-cat-name">Problems</div>
-        <ul>
-          <li>my phone dies</li>
-          <li>I forget my keys</li>
-          <li>the heat doesn't work</li>
-          <li>I have a question</li>
-          <li>you need help</li>
-        </ul>
-      </div>
-    </div>
-    <div class="pb-bank-half" style="border-top:1.5px solid #000; padding-top:4px; margin-top:2px">...then <span class="pb-small">(the result: add <b>will</b> for First)</span></div>
-    <div class="pb-bank">
-      <div class="pb-cat">
-        <div class="pb-cat-name">At home</div>
-        <ul>
-          <li>stay home</li>
-          <li>cook dinner</li>
-          <li>order takeout</li>
-          <li>go to bed early</li>
-          <li>call the landlord</li>
-          <li>watch TV</li>
-        </ul>
-      </div>
-      <div class="pb-cat">
-        <div class="pb-cat-name">Out &amp; about</div>
-        <ul>
-          <li>take the bus / the T</li>
-          <li>walk to work</li>
-          <li>take an Uber</li>
-          <li>wear boots / a jacket</li>
-          <li>bring an umbrella</li>
-          <li>go to the park</li>
-        </ul>
-      </div>
-      <div class="pb-cat">
-        <div class="pb-cat-name">People</div>
-        <ul>
-          <li>call my family</li>
-          <li>text my boss</li>
-          <li>ask my teacher</li>
-          <li>help you</li>
-          <li>pick you up</li>
-          <li>come with you</li>
-        </ul>
-      </div>
-      <div class="pb-cat">
-        <div class="pb-cat-name">Money &amp; plans</div>
-        <ul>
-          <li>save money</li>
-          <li>pay my bills</li>
-          <li>go shopping</li>
-          <li>buy a new phone</li>
-          <li>be late</li>
-        </ul>
-      </div>
-    </div>
-    <div class="pb-cat-be"><b>Time words for First:</b> &nbsp;tonight &middot; tomorrow &middot; this weekend &middot; next week &middot; next month &middot; after class</div>
-  </div>
-</div>
-</section>
-<section class="page ">
-  <div class="station-bar"><div class="label">STATION 3: GAME<span>Money review &middot; with your group</span></div><div class="pg">Page 6</div></div>
+<section class="page g3">
+  <div class="station-bar"><div class="label">STATION 3: GAME<span>Roll &amp; Talk &middot; with your group &middot; no writing!</span></div><div class="pg">Page 6</div></div>
   <div class="task">
     <h2>How to play</h2>
     <ol class="items play" style="list-style:none;">
-      <li><b class="n">1.</b> Pick a question. Ask the person on your <b>left</b>. Everyone puts an <b>&#10007;</b> on it.</li>
-      <li><b class="n">2.</b> They answer with a <b>full sentence</b>. Look at the small words in the box for help. <b>If</b> questions: look at page 5.</li>
-      <li><b class="n">3.</b> The group checks: is the grammar right? <b>Yes</b> = 1 point ( <b>|</b> ). <b>Not sure?</b> Ask a teacher.</li>
-      <li><b class="n">4.</b> Then that person picks the next question. Most points when the timer rings wins!</li>
+      <li><b class="n">1.</b> <b>Roll the die.</b> Find that row on page 7. Pick a question. Put an <b>&#10007;</b> on it.</li>
+      <li><b class="n">2.</b> Ask the person on your <b>left</b>. They answer with a <b>full sentence</b> and a <b>number</b>.</li>
+      <li><b class="n">3.</b> Someone at the table asks <b>one more question</b>. Use the follow-up words below.</li>
+      <li><b class="n">4.</b> The group checks: <b>was the number right?</b> Yes = 1 point ( <b>|</b> ). Good follow-up question = 1 point. <b>Not sure?</b> Ask a teacher.</li>
+      <li><b class="n">5.</b> Now the person who answered rolls. All 4 questions in a row have an &#10007;? Pick any question.</li>
     </ol>
   </div>
-  <div class="gram3" style="font-size:15px;">
-    <div><b>If</b> it rains, I <b>take</b> the bus.<br><b>If</b> it rains tomorrow, I <b>will take</b> the bus.</div>
-    <div>You <b>should / must / can</b> + V1.<br>No <i>to</i>, no <i>-s</i>.</div>
-    <div><b>Have you ever</b> + V3?<br>I&rsquo;ve <b>already</b> paid. / Not <b>yet</b>.</div>
-  </div>
-  <div class="qboard"><div><span class="n">1<span class="e">&#128179;</span></span><span class="t">What do you do if you lose your bank card?<span class="tag">If + V1, V1</span></span></div><div><span class="n">2<span class="e">&#128181;</span></span><span class="t">What will you do if you get paid extra this week?<span class="tag">If + V1, will + V1</span></span></div><div><span class="n">3<span class="e">&#128200;</span></span><span class="t">What should you do if a store charges you two times?<span class="tag">should + V1</span></span></div><div><span class="n">4<span class="e">&#128091;</span></span><span class="t">Have you ever lost your wallet?<span class="tag">Yes, I have. / No, never.</span></span></div><div><span class="n">5<span class="e">&#128176;</span></span><span class="t">Have you paid all your bills yet this month?<span class="tag">already / not yet</span></span></div><div><span class="n">6<span class="e">&#128273;</span></span><span class="t">What should you do if a stranger asks for your PIN?<span class="tag">shouldn&rsquo;t / must not + V1</span></span></div><div><span class="n">7<span class="e">&#128717;&#65039;</span></span><span class="t">Have you ever returned something to a store?<span class="tag">Yes, I have. + When did you&hellip;?</span></span></div><div><span class="n">8<span class="e">&#128176;</span></span><span class="t">What can you buy for $5?<span class="tag">can + V1</span></span></div><div><span class="n">9<span class="e">&#128241;</span></span><span class="t">What do you do if your phone bill is too high?<span class="tag">If + V1, V1</span></span></div><div><span class="n">10<span class="e">&#127759;</span></span><span class="t">Have you ever sent money to another country?<span class="tag">Have you ever + V3?</span></span></div><div><span class="n">11<span class="e">&#127974;</span></span><span class="t">What must you bring to open a bank account?<span class="tag">must + V1</span></span></div><div><span class="n">12<span class="e">&#9200;</span></span><span class="t">What happens if you pay a bill late?<span class="tag">If + V1, V1</span></span></div><div><span class="n">13<span class="e">&#129518;</span></span><span class="t">Have you already done your grocery shopping this week?<span class="tag">already / yet + V3</span></span></div><div><span class="n">14<span class="e">&#127873;</span></span><span class="t">What will you buy if you have $100 tomorrow?<span class="tag">If + V1, will + V1</span></span></div><div><span class="n">15<span class="e">&#127970;</span></span><span class="t">Which bank or store do you recommend? Why should we go there?<span class="tag">should + V1</span></span></div></div>
-  <div class="qscore"><div>Points</div><div>Name:</div><div>Name:</div><div>Name:</div><div>Name:</div></div>
   <div class="task">
-    <h2>Write your best answer</h2>
-    <div class="line"></div>
+    <h2>Follow-up words</h2>
+    <div class="follow"><span>When?</span><span>How much?</span><span>How many?</span><span>What year?</span><span>Really? Why?</span><span>Where?</span></div>
   </div>
-  <p class="pass bottom"><b>You can say &ldquo;Pass.&rdquo;</b> You never have to answer a question.</p>
+  <div class="task">
+    <h2>Number help</h2>
+    <div class="numhelp">
+      <div><b>Years</b><br>1998 = nineteen ninety-eight<br>2011 = twenty eleven <i>or</i> two thousand eleven</div>
+      <div><b>13 or 30?</b><br>thir<b>TEEN</b> (long, strong at the end)<br><b>THIR</b>ty (strong at the start)</div>
+      <div><b>Money</b><br>$45 = forty-five dollars<br>$1,200 = one thousand two hundred dollars</div>
+      <div><b>Big numbers</b><br>25,000 = twenty-five thousand<br>No <b>and</b>. No <b>-s</b>: two hundred, not <s>hundreds</s></div>
+    </div>
+  </div>
+  <div class="qscore"><div>Points</div><div>Name:</div><div>Name:</div><div>Name:</div><div>Name:</div></div>
+  <div class="tip"><b>Example:</b> &#9858; &rarr; &ldquo;How long does it take you to get to class?&rdquo; &rarr; &ldquo;It takes about <b>twenty-five</b> minutes.&rdquo; &rarr; <i>Follow-up:</i> &ldquo;<b>How</b> do you get here?&rdquo;</div>
+  <p class="pass bottom"><b>You can say &ldquo;Pass.&rdquo;</b> You never have to answer a question. You can make up a number, too!</p>
+</section>
+<section class="page g3">
+  <div class="station-bar"><div class="label">STATION 3: GAME<span>Roll &amp; Talk &middot; with your group &middot; no writing!</span></div><div class="pg">Page 7</div></div>
+  <p class="how"><b>Roll</b> &rarr; find your row &rarr; pick a question &rarr; <b>&#10007;</b> it. Answer with a <b>number</b>.</p>
+  <table class="roll"><tr><td class="die">&#9856;<span>Years</span></td><td>What year did you get your first cell phone?</td><td>What year did you start English class?</td><td>What is an important year in your life? Why?</td><td>What year was the oldest person in your family born? (Guess!)</td></tr><tr><td class="die">&#9857;<span>Prices</span></td><td>How much is a gallon of milk at your store?</td><td>How much is a haircut near you?</td><td>What is the most expensive thing you bought this year? How much was it?</td><td>How much is a bus or train ride here? Is it cheap?</td></tr><tr><td class="die">&#9858;<span>Time + how many</span></td><td>What time does your work day end?</td><td>How many languages can you speak?</td><td>How long does it take you to get to class?</td><td>How many hours do you sleep on a work night?</td></tr><tr><td class="die">&#9859;<span>Have you ever&hellip;?</span></td><td>Have you ever bought something for more than $500? What was it?</td><td>Have you ever sold something online? How much did you get?</td><td>Have you ever won money or a prize? How much?</td><td>Have you ever paid too much for something? How much?</td></tr><tr><td class="die">&#9860;<span>Just / already / yet</span></td><td>What have you already bought for winter? How much did it cost?</td><td>What have you just bought this week? How much was it?</td><td>How many hours have you already worked this week?</td><td>Have you paid all your bills yet this month? How many bills do you have?</td></tr><tr><td class="die">&#9861;<span>Big numbers + fun</span></td><td>Is there a lucky number in your country? What is it?</td><td>About how many people live in your hometown?</td><td>How old is the oldest person in your family?</td><td><b>Your choice!</b> Ask any question with a number.</td></tr></table>
+  <div class="task guess">
+    <h2>Finished? Play &ldquo;Guess my number&rdquo;</h2>
+    <ol class="items play" style="list-style:none;">
+      <li><b class="n">1.</b> Write a <b>true</b> number about you on a paper. Don&rsquo;t show it! <span class="small">(the year your child was born &middot; your bus fare &middot; your shoe size)</span></li>
+      <li><b class="n">2.</b> Tell the group what it is: &ldquo;It&rsquo;s <b>the year I got my first job</b>.&rdquo;</li>
+      <li><b class="n">3.</b> They guess: &ldquo;Is it <b>two thousand five</b>?&rdquo; You say only <b>&ldquo;Higher&rdquo;</b> or <b>&ldquo;Lower.&rdquo;</b></li>
+    </ol>
+  </div>
 </section>
 <section class="page rw">
-  <div class="station-bar"><div class="label">STATION 4: REAL WORLD<span>with your group</span></div><div class="pg">Page 7</div></div>
+  <div class="station-bar"><div class="label">STATION 4: REAL WORLD<span>with your group</span></div><div class="pg">Page 8</div></div>
   <p class="how"><b>On the table:</b> 2 color pages. Start with <b>page 1</b> (the receipt and the return policy). Read it <b>together</b>. Check answers with your group. <b>&#9733;</b> = challenge.</p>
   <div class="task">
     <h2>A. Find it</h2>
@@ -582,7 +470,7 @@
   <p class="how bottom"><b>Talk:</b> Have you ever returned something? Was it easy or hard?</p>
 </section>
 <section class="page rw">
-  <div class="station-bar"><div class="label">STATION 4: REAL WORLD<span>with your group</span></div><div class="pg">Page 8</div></div>
+  <div class="station-bar"><div class="label">STATION 4: REAL WORLD<span>with your group</span></div><div class="pg">Page 9</div></div>
   <p class="how">Now look at <b>page 2</b> on the table: <b>the Silva family</b>. Today is <b>Tuesday, December 8</b>.</p>
   <div class="task">
     <h2>D. Can they return it?</h2>
@@ -593,19 +481,27 @@
     </table>
   </div>
   <div class="task">
-    <h2>E. At the returns desk</h2>
-    <p class="how">Choose one person. <b>A</b> = the cashier. <b>B</b> = the customer. Fill in, then act it out. <b>Switch</b>.</p>
-    <div class="textbox">
-      <b>B:</b> Hi. I want to <span class="blank"></span> this <span class="blank short"></span>.<br>
-      <b>A:</b> OK. When did you buy it? &emsp; <b>B:</b> I bought it on <span class="blank"></span>.<br>
-      <b>A:</b> What&rsquo;s the problem? &emsp; <b>B:</b> <span class="blank long"></span><br>
-      <b>A:</b> Do you have the receipt? &emsp; <b>B:</b> <span class="blank long"></span><br>
-      <b>A:</b> <span class="blank long"></span>
+    <h2>E. At the returns desk: act it out</h2>
+    <p class="how"><b>Round 1:</b> be <b>Ana</b> or <b>Leo</b>. <b>A</b> = the cashier. <b>B</b> = a Silva. Fill in <b>your</b> lines from the receipt and the policy. Act it out. Then <b>switch</b>.<br><b>&#9733; Round 2:</b> be <b>Marco</b> or <b>Bia</b>. The answer is <b>no</b>. Cashier: say it nicely!</p>
+    <div class="textbox dlg">
+      <b>A:</b> Hi! How can I help you today?<br>
+      <b>B:</b> Hi. I want to <span class="blank short"></span> my <span class="blank short"></span>. <span class="hint">(return / exchange)</span><br>
+      <b>A:</b> Sure. When did you buy it?<br>
+      <b>B:</b> I bought it <span class="blank short"></span> days ago. <span class="hint">(count the days on page 2)</span><br>
+      <b>A:</b> OK. What&rsquo;s the problem?<br>
+      <b>B:</b> <span class="blank long"></span><br>
+      <b>A:</b> Do you have your receipt?&emsp;<b>B:</b> <span class="blank long"></span><br>
+      <b>A:</b> Let me see&hellip; it was <span class="blank short"></span>.<br>
+      <b>A:</b> <span class="blank long"></span> <span class="hint">(use the policy)</span><br>
+      <b>B:</b> <span class="blank long"></span><br>
+      <b>A:</b> <span class="blank xl"></span><br>
+      <b>B:</b> Great. Thank you for your help!&emsp;<b>A:</b> You&rsquo;re welcome. Have a nice day!
     </div>
+    <div class="cashier"><b>Cashier phrases:</b> Let me check the policy. &middot; I&rsquo;m sorry, but&hellip; &middot; You can&hellip; &middot; It goes back to your card in&hellip; &middot; Here is your receipt.</div>
   </div>
 </section>
 <section class="page vc">
-  <div class="station-bar"><div class="label">FINISHED EARLY?<span>verb charts</span></div><div class="pg">Page 9</div></div>
+  <div class="station-bar"><div class="label">FINISHED EARLY?<span>verb charts</span></div><div class="pg">Page 10</div></div>
   <div class="task">
     <h2>Chart 1: Add the helping verbs</h2>
     <p class="how">Write the <b>helping verb</b> in each blank. For negatives, use the short form (<i>doesn&rsquo;t</i>, <i>isn&rsquo;t</i>&hellip;). <b>Help:</b> Grammar Companion, <b>pages 11&ndash;12</b>.</p>
@@ -620,46 +516,6 @@
     <table class="forms5"><tr><th>V1</th><th>V1-s</th><th>V-ing</th><th>V2</th><th>V3</th></tr><tr><td class="ex">sell</td><td></td><td></td><td></td><td></td></tr></table>
     <table class="tense write"><tr><th></th><th>Affirmative</th><th>Negative</th><th>Question</th></tr><tr><td class="tn">Present Simple</td><td></td><td></td><td></td></tr><tr><td class="tn">Past Simple</td><td></td><td></td><td></td></tr><tr><td class="tn">Future Simple</td><td></td><td></td><td></td></tr><tr><td class="tn">Present Continuous</td><td></td><td></td><td></td></tr><tr><td class="tn">Past Continuous</td><td></td><td></td><td></td></tr><tr><td class="tn">Future Continuous</td><td></td><td></td><td></td></tr><tr><td class="tn">Present Perfect</td><td></td><td></td><td></td></tr></table>
   </div>
-</section>
-<section class="page pbp">
-  <div class="station-bar"><div class="label">FINISHED EARLY?<span>write about you &middot; look at page 5 for help</span></div><div class="pg">Page 10</div></div>
-<div class="pbk">
-<div class="pb-box">
-    <h2>A. My sentences <span class="pb-small"><b>Zero</b> = it always happens. <b>First</b> = one real plan: tonight, tomorrow, next week.</span></h2>
-    <div class="pb-write-row"><span class="pb-adv">example</span><span class="pb-fill pb-example">If I drink coffee at night, I don't sleep well.</span></div>
-    <div class="pb-write-row"><span class="pb-adv">example</span><span class="pb-fill pb-example">If it's cold tomorrow, I will wear a jacket.</span></div>
-    <div class="pb-write-row"><span class="pb-adv">Zero</span><span class="pb-fill"></span></div>
-    <div class="pb-write-row"><span class="pb-adv">Zero</span><span class="pb-fill"></span></div>
-    <div class="pb-write-row"><span class="pb-adv">First</span><span class="pb-fill"></span></div>
-    <div class="pb-write-row"><span class="pb-adv">First</span><span class="pb-fill"></span></div>
-    <div class="pb-write-row"><span class="pb-adv">First</span><span class="pb-fill"></span></div>
-    <div class="pb-hint" style="margin-top:6px">Start ideas: If I have free time... &middot; If my phone dies... &middot; If I get paid this week... &middot; If you need help...</div>
-  </div>
-<div class="pb-box">
-    <h2>B. Level up <span class="pb-small">These work like First. After them: V1, not <i>will</i>.</span></h2>
-    <div class="pb-rules" style="margin-bottom:2px">
-      <div class="pb-rule">
-        <div class="pb-rule-name">unless = if not</div>
-        <div class="pb-ex">I'll walk <b>unless</b> it <b>rains</b>.</div>
-        <div class="pb-ex pb-small">= If it doesn't rain, I'll walk.</div>
-      </div>
-      <div class="pb-rule">
-        <div class="pb-rule-name">when / as soon as + V1</div>
-        <div class="pb-ex">I'll call you <b>as soon as</b> I <b>get</b> home.</div>
-        <div class="pb-no pb-small">&#10007; <s>as soon as I will get home</s></div>
-      </div>
-    </div>
-    <div class="pb-write-row"><span class="pb-adv">unless</span><span class="pb-fill"></span></div>
-    <div class="pb-write-row"><span class="pb-adv">as soon as</span><span class="pb-fill"></span></div>
-  </div>
-<div class="pb-check">
-    <b>Check:</b>
-    <span><span class="pb-cb"></span>no will after if</span>
-    <span><span class="pb-cb"></span>comma when if is first</span>
-    <span><span class="pb-cb"></span>he / she + V1-s</span>
-    <span><span class="pb-cb"></span>period at the end.</span>
-  </div>
-</div>
 </section>
 
 </body>

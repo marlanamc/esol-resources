@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Week 13 Tuesday stations, Tue 12/8/26 (moved from Tue 12/1 for the Thanksgiving shift): review (zero/first conditionals, can/should/must,
-have you ever, just / already / yet) with money and banking.
+"""Week 13 Tuesday stations, Tue 12/8/26 (moved from Tue 12/1 for the Thanksgiving shift): numbers practice
+(after the Thu 12/3 English Numbers lesson) with money, plus have you ever / just / already / yet in the game.
 
 Quiz verbs: buy, sell. Vocab: returns and financial problems (exchange, refund,
-withdraw, deposit, charge, dispute). Stations: 1 WARM-UP, 2 SPEAK (B/V + i/ee review),
-3 GAME (zero/first conditional phrase bank + money review questions), 4 REAL WORLD (receipt + return policy).
+withdraw, deposit, charge, dispute). Stations: 1 WARM-UP (numbers writing + buy/sell + write about you), 2 SPEAK (B/V + i/ee review),
+3 GAME (Roll & Talk: dice conversation game, every answer has a number), 4 REAL WORLD (receipt + return policy).
+Page 10 (finished early): number challenge. Number rules match the Week 12 numbers lesson: no "and" inside numbers.
 
     python3 build-week13-stations.py
 writes the HTML and PDFs next to this file. The stores, people, and numbers are made up.
@@ -22,95 +23,136 @@ STEM = "week13-day1-2026-12-08"
 BUY = ("buy", "buys", "buying", "bought", "bought")
 SELL = ("sell", "sells", "selling", "sold", "sold")
 STATIONS = [
-    ("WARM-UP", "On your own. Check with a partner. A teacher will visit.", "Pages 1&ndash;2"),
-    ("SPEAK", "Sound review: B/V and i/ee. With a teacher.", "Pages 3&ndash;4"),
-    ("GAME", "Review. With your group. A teacher will visit.", "Pages 5&ndash;6"),
-    ("REAL WORLD", "With your group. A teacher will visit.", "Pages 7&ndash;8 + 2 color pages on the table"),
+    ("PRACTICE", "Numbers, money words, buy / sell, then writing. On your own. A teacher will visit.", "Pages 2&ndash;3"),
+    ("SPEAK", "Sound review: B/V and i/ee. With a teacher.", "Pages 4&ndash;5"),
+    ("GAME", "Roll &amp; Talk. With your group. Bring dice.", "Pages 6&ndash;7"),
+    ("REAL WORLD", "With your group. A teacher will visit.", "Pages 8&ndash;9 + 2 color pages on the table"),
 ]
 
 
+# Page 1, everyone, 6:00-6:10 (like Week 12): question -> model answer -> learner writes their own answer.
+WARM_QS = [  # (question, model answer, other answers)
+    ("About how many people live in your city or town?",
+     "About <b>50,000</b> people live in my town.",
+     "About 700,000 people live in my city. &middot; I don&rsquo;t know! Maybe 100,000."),
+    ("What year did you start your first job?",
+     "I <b>started</b> my first job in <b>1999</b>.",
+     "I started my first job in 2015. &middot; I started cleaning houses in 2021."),
+    ("What time do you wake up on a work day?",
+     "I wake up at <b>5:30</b>.", "I wake up at 4:45. &middot; I don&rsquo;t use an alarm. I wake up at 7:00."),
+    ("What did you buy last week? How much was it?",
+     "I <b>bought</b> a winter hat. It was <b>$12</b>.",
+     "I bought diapers. They were $30. &middot; I bought a phone charger for $15."),
+    ("How many hours do you work in a week?",
+     "I work <b>40</b> hours a week.",
+     "I work 25 hours a week. &middot; I don&rsquo;t work right now. I take care of my kids."),
+    ("What won&rsquo;t you pay more than $20 for?",
+     "I won&rsquo;t pay more than <b>$20</b> for a T-shirt.",
+     "I won&rsquo;t pay more than $20 for a haircut. &middot; &hellip; for a pizza."),
+]
+
+
+def writing_warmup(p, key):
+    items = ""
+    for i, (q, model, other) in enumerate(WARM_QS, 1):
+        items += f"""  <div class="wq">
+    <div class="q"><b class="n">{i}.</b> {q}</div>
+    <div class="model">Example: {model}</div><div class="alt">Other answers: {other}</div>
+    {p.ln("<i>answers vary</i>")}
+  </div>
+"""
+    body = L.NAME_STRIP + f"""  <div class="station-bar"><div class="label">WRITING WARM-UP<span>everyone &middot; 10 minutes</span></div><div class="pg">Page 1</div></div>
+  <p class="how">Read the question and the example. Then write <b>your</b> answer. <b>You make up the answer.</b> Use <b>your own numbers</b>. Write numbers as numbers: 5:30, $12, 2015.</p>
+  <div class="key wkey">
+    <div><b>Years:</b> 1999 = nineteen ninety-nine<br>2015 = twenty fifteen</div>
+    <div><b>Big numbers:</b> use a comma<br>50,000 = fifty thousand</div>
+    <div><b>Last week / in 1999</b> &rarr; <b>V2</b><br>bought &middot; started &middot; was</div>
+  </div>
+{items}  <p class="star bottom"><b>&#9733; Star your best answer.</b> Read it out loud to a teacher. Say the numbers in English!</p>"""
+    tag = '<div class="keytag">ANSWER KEY</div>' if key else ""
+    return f'<section class="page">{tag}\n{body}\n</section>\n'
+
+
+NUMS = [("2011", "a year", "twenty eleven / two thousand eleven"),
+        ("1987", "a year", "nineteen eighty-seven"),
+        ("2,500", "a number", "two thousand five hundred"),
+        ("18,040", "a number", "eighteen thousand forty"),
+        ("$1,250", "money", "one thousand two hundred fifty dollars"),
+        ("$300", "fix it: <s>three hundreds dollars</s>", "three hundred dollars")]
+VOCAB = [("This $24.99 shirt is too small. I want to {} it for a medium.", "exchange"),
+         ("The store didn&rsquo;t {} my $40. They gave me a gift card.", "refund"),
+         ("Can I {} $200 from this ATM?", "withdraw"),
+         ("I {} $300 into my savings account every month.", "deposit"),
+         ("The gym {} me $35 two times this month!", "charged"),
+         ("Call the bank to {} the extra $35 charge.", "dispute")]
+FORMS = [("<b>Every Saturday</b>, my brother {} apples for $1.99 a pound. (sell)", "sells"),
+         ("<b>Yesterday</b>, she didn&rsquo;t {} her couch for $50. (sell)", "sell"),
+         ("<b>In 2019</b>, my uncle {} his car for $3,000. (sell)", "sold"),
+         ("<b>Have</b> you ever {} something for more than $500? (buy)", "bought")]
+
+
 def warmup(p, key):
-    mix = [("If the ATM (", "isn&rsquo;t", "won&rsquo;t be", 0, ") working, I will go inside the bank."),
-           ("You (", "must show", "must to show", 0, ") your ID to open an account."),
-           ("Have you ever (", "send", "sent", 1, ") money to another country?"),
-           ("I haven&rsquo;t paid my phone bill (", "already", "yet", 1, ")."),
-           ("If I don&rsquo;t get paid tomorrow, I (", "didn&rsquo;t pay", "won&rsquo;t pay", 1, ") my rent."),
-           ("You (", "shouldn&rsquo;t share", "shouldn&rsquo;t shares", 0, ") your PIN.")]
-    li1 = "".join(f'<li><b class="n">{i}.</b> {a}{p.circ(x, r == 0)} / {p.circ(y, r == 1)}{b}</li>'
-                  for i, (a, x, y, r, b) in enumerate(mix, 1))
-    fill = [("This shirt is too small. I want to {} it.", "exchange"),
-            ("Did the store agree to {} your money?", "refund"),
-            ("Don&rsquo;t {} cash from that ATM. It has a fee.", "withdraw"),
-            ("{} your paycheck into your bank account.", "Deposit"),
-            ("The store will {} your card when it ships.", "charge"),
-            ("If your bill is wrong, call the bank to {} the charge.", "dispute")]
-    li2 = "".join(f'<li><b class="n">{i}.</b> {t.format(p.b(a))}</li>' for i, (t, a) in enumerate(fill, 1))
-    page2 = L.NAME_STRIP + f"""  <div class="task">
-    <h2>1. Review mix</h2>
-    <p class="how">Circle the correct form. Each one is from a different week!</p>
-    <p class="example">Example: If it (<b class="circ" style="width:auto;padding:0 6px;border-radius:12px;">rains</b> / will rain), I take the bus.</p>
-    <ol class="items">{li1}</ol>
+    nums = "".join(f'<div><b>{chr(96 + i)}.</b> <b>{n}</b> <span class="small">({h})</span><br>{p.b(a, "wide")}</div>'
+                   for i, (n, h, a) in enumerate(NUMS, 1))
+    voc = "".join(f'<li><b class="n">{i}.</b> {t.format(p.b(a))}</li>' for i, (t, a) in enumerate(VOCAB, 1))
+    frm = "".join(f'<li><b class="n">{i}.</b> {t.format(p.b(a))}</li>' for i, (t, a) in enumerate(FORMS, 1))
+    page2 = f"""  <div class="task">
+    <h2>1. Numbers: write it the way we say it</h2>
+    <p class="how">Remember: no <b>and</b> inside a number &middot; no <b>-s</b> on hundred / thousand &middot; hyphen for 21&ndash;99 (forty-five).</p>
+    <div class="numgrid">{nums}</div>
   </div>
   <div class="task">
-    <h2>2. Fill in the blank</h2>
+    <h2>2. Money words</h2>
     <p class="how">Use every word once. Change the verb form if needed.</p>
     <div class="bank"><span>refund</span> <span>withdraw</span> <span>exchange</span> <span>charge</span> <span>dispute</span> <span>deposit</span></div>
-    <ol class="items">{li2}</ol>
+    <ol class="items wu-tight">{voc}</ol>
   </div>
   <div class="task">
-    <h2>3. Money advice</h2>
-    <p class="how"><b>You make up the advice.</b> Use your own ideas. Many answers are OK.</p>
-    <div class="own"><b>Example:</b> If you lose your bank card, you should <span class="u">call the bank right away</span>. &middot; Other good answers: <span class="u">check your bank app</span> &middot; <span class="u">lock your card</span></div>
-    <ol class="items">
-      <li><b class="n">1.</b> You should never {p.b("<i>answers vary: + V1</i>", "long")}.</li>
-      <li><b class="n">2.</b> If a store charges you two times, you should {p.b("<i>answers vary</i>", "long")}.</li>
-      <li><b class="n">3.</b> If you want to save money, you can {p.b("<i>answers vary</i>", "long")}.</li>
-    </ol>
-  </div>"""
-    items = [
-        ("<b>Every Saturday</b>, my brother {} fruit at the market. (sell)", "sells"),
-        ("<b>Right now</b>, I am {} a new phone plan. (buy)", "buying"),
-        ("<b>Yesterday</b>, she didn&rsquo;t {} her old couch. (sell)", "sell"),
-        ("<b>Last week</b>, did you {} a jacket? (buy)", "buy"),
-        ("My mother {} rice in big bags <b>every month</b>. (buy)", "buys"),
-        ("<b>Right now</b>, is the store {} winter coats? (sell)", "selling"),
-        ("We <b>haven&rsquo;t</b> {} a new TV yet. (buy)", "bought"),
-        ("<b>Have</b> they {} all the tickets? (sell)", "sold"),
-    ]
-    lis = "".join(f'<li><b class="n">{i}.</b> {t.format(p.b(a))}</li>' for i, (t, a) in enumerate(items, 1))
-    page3 = f"""  <div class="task">
-    <h2>4. Verb forms of the week</h2>
-    <p class="how">Write the other forms of <b>buy</b> and <b>sell</b>. <i>Buy</i> and <i>sell</i> are on this week&rsquo;s quiz!</p>
+    <h2>3. Quiz verbs: buy and sell</h2>
+    <p class="how">Write the other forms. <i>Buy</i> and <i>sell</i> are on this week&rsquo;s quiz!</p>
     {L.forms_table([BUY, SELL], p)}
-  </div>
-  <div class="task">
-    <h2>5. Use the right form</h2>
-    <p class="how">Look at the <b>bold</b> clue words. Write the correct form of <b>buy</b> or <b>sell</b>. Use your chart.</p>
-    <ol class="items">{lis}</ol>
-  </div>
-  <div class="task">
-    <h2>6. Bonus: Your turn</h2>
-    <p class="how">Write a true sentence about <b>you</b>. <b>+ not</b> = negative. <b>?</b> = ask a partner.</p>
-    <p class="prompt"><b>Last month</b> + buy</p>
-    <p class="ideas">Ideas: a winter coat &middot; a gift &middot; a bus pass &middot; groceries</p>
-    {p.ln("<i>answers vary: Last month, I bought a winter coat.</i>")}
-    <p class="prompt"><b>Online</b> + buy <b>+ not</b></p>
-    <p class="ideas">Ideas: shoes &middot; food &middot; clothes &middot; medicine</p>
-    {p.ln("<i>answers vary: I don&rsquo;t buy shoes online.</i>")}
-    <p class="prompt"><b>Have you ever</b> + sell<b>?</b></p>
-    <p class="ideas">Ideas: food &middot; old clothes &middot; a car &middot; something online</p>
-    {p.ln("<i>answers vary: Have you ever sold old clothes?</i>")}
+    <p class="how" style="margin-top:6px;">Look at the <b>bold</b> clue words. Write the correct form.</p>
+    <ol class="items wu-tight">{frm}</ol>
   </div>"""
-    return (L.page("wu3", "STATION 1: WARM-UP", "on your own", 1, page2, key)
-            + L.page("wu3", "STATION 1: WARM-UP", "on your own", 2, page3, key))
+    page3 = f"""  <div class="task">
+    <h2>4. Write: a good buy or a bad buy?</h2>
+    <p class="how" style="font-size:18px;">Write about <b>one thing you bought</b>. Was it a good buy or a bad buy? <b>You choose what to write about.</b> Write <b>5&ndash;6 sentences</b>.</p>
+    <div class="models">
+      <div><b>Mandy: a good buy</b><br>In 2023, I bought winter boots at a discount store. They were only $45. They are warm, and I still wear them every day. It was a very good buy!</div>
+      <div><b>Kevin: a bad buy</b><br>Last year, I bought a phone online for $120. After two weeks, it stopped working. I wanted a refund, but the store said no. I will never buy a phone online again.</div>
+    </div>
+    <div class="usebox">
+      <div class="uh">Check your writing:</div>
+      <div>&#9744; What did you buy?</div><div>&#9744; When? (a <b>year</b>)</div><div>&#9744; How much was it?</div>
+      <div>&#9744; Good or bad? Why?</div><div>&#9744; I used <b>bought</b>.</div><div>&#9744; I used a <b>money word</b>.</div>
+      <div class="uw">Money words: refund &middot; exchange &middot; charge &middot; deposit &middot; withdraw &middot; dispute</div>
+    </div>
+    {p.ln("<i>answers vary: past = V2 (bought, was, wanted); a price and a year or date</i>", 13)}
+  </div>
+  <p class="how bottom" style="font-size:18px;"><b>&#9733; Star your best sentence.</b> Read it to a teacher.</p>"""
+    lab = "STATION 1: PRACTICE"
+    return (L.page("wu3", lab, "numbers &middot; money words &middot; buy / sell", 2, page2, key)
+            + L.page("wu3", lab, "writing &middot; on your own", 3, page3, key))
 
 
 PAIRS = [("boat", "vote", "vote"), ("live", "leave", "live"), ("berry", "very", "very"), ("sit", "seat", "seat"),
          ("best", "vest", "best"), ("fill", "feel", "feel"), ("ban", "van", "van"), ("chip", "cheap", "cheap")]
-WHICH = [("I need to <b>leave</b> the bank.", "I need to <b>live</b> near the bank.", "a"),
-         ("Is this your <b>vest</b>?", "Is this your <b>best</b>?", "a"),
-         ("The <b>chips</b> are on sale.", "The <b>cheap</b> ones are on sale.", "b"),
-         ("They counted the <b>boats</b>.", "They counted the <b>votes</b>.", "b")]
+# Part B: the two sentences differ by one sound; each has its own reply. (sentence a, reply a, sentence b, reply b)
+RESPOND = [("I want to <b>leave</b> here.", "Why? What&rsquo;s wrong?",
+            "I want to <b>live</b> here.", "Me too! It&rsquo;s a nice street."),
+           ("Can you <b>fill</b> it?", "Sure. With water?",
+            "Can you <b>feel</b> it?", "Yes. It&rsquo;s very soft."),
+           ("Don&rsquo;t <b>slip</b>!", "Thanks. The floor is wet.",
+            "Don&rsquo;t <b>sleep</b>!", "Sorry, I&rsquo;m so tired."),
+           ("I&rsquo;m going to the <b>vet</b>.", "Oh no! Is your cat sick?",
+            "I&rsquo;m going to <b>bet</b>.", "Be careful with your money!"),
+           ("Did you see the <b>boat</b>?", "Yes, a big one on the water.",
+            "Did you see the <b>vote</b>?", "Yes. Ana won!")]
+BINGO = ["vote", "boat", "very", "berry", "vest", "best", "live", "leave", "fill", "feel", "chip", "cheap"]
+# Part D: the teacher reads each item and price. Prices test 13/30 (teen vs ty) inside B/V and i/ee words.
+SHOP = [("a big bag of beans", 13), ("a warm vest", 30), ("cheap sheets", 15),
+        ("a box of berries", 5), ("a vacuum", 80), ("green tea", 16)]
+TWISTERS = ["Vivian&rsquo;s very cheap vest.", "Bill&rsquo;s sheep sleep in a big blue van.", "Is the vet&rsquo;s van very clean?"]
 
 
 def speak(p, key):
@@ -119,8 +161,8 @@ def speak(p, key):
             f'<td class="n">{j + 1}</td><td>{p.circ(PAIRS[j][0], PAIRS[j][2] == PAIRS[j][0])}</td>'
             f'<td>{p.circ(PAIRS[j][1], PAIRS[j][2] == PAIRS[j][1])}</td>' for j in (i, i + 4)) + "</tr>"
         for i in range(4))
-    which = "".join(f'<li><b class="n">{i}.</b> &nbsp;{p.circ("a.", c == "a")} {a} &emsp; {p.circ("b.", c == "b")} {b}</li>'
-                    for i, (a, b, c) in enumerate(WHICH, 1))
+    resp = "".join(f'<tr><td class="n">{i}</td><td><b>a.</b> {sa}<br><b>b.</b> {sb}</td>'
+                   f'<td><b>a.</b> {ra}<br><b>b.</b> {rb}</td></tr>' for i, (sa, ra, sb, rb) in enumerate(RESPOND, 1))
     page4 = f"""  <h2>Two sounds you know</h2>
   <div class="rhythm">
     <div><div class="big">B / V</div><p><b>B</b> = lips together, pop! &nbsp; <b>V</b> = top teeth on bottom lip, buzz.</p><p class="small">boat / vote &middot; best / vest</p></div>
@@ -133,94 +175,167 @@ def speak(p, key):
     <table class="pairs">{rows}</table>
   </div>
   <div class="task">
-    <h2>B. Your turn: partner game</h2>
-    <p class="how">Use the same words. <b>Partner A</b> says one word. <b>Partner B</b> points to it. Right? Switch. Wrong? Try again slowly.</p>
-  </div>
-  <div class="task">
-    <h2>C. Listen again: which sentence?</h2>
-    <p class="how">Your teacher says <b>a</b> or <b>b</b>. Circle the letter.</p>
-    <ol class="items">{which}</ol>
+    <h2>B. Say it. They answer.</h2>
+    <p class="how">Go around the group. <b>One person</b> picks sentence <b>a</b> or <b>b</b> and says it. Don&rsquo;t point! <b>Everyone else</b> says the answer that matches. Wrong answer? Say it again, slowly. Then the next person picks a sentence.</p>
+    <table class="respond"><tr><th></th><th>One person says&hellip;</th><th>The group answers&hellip;</th></tr>{resp}</table>
   </div>"""
+    cells = "".join("<div></div>" for _ in range(9))
+    shop = "".join(f'<tr><td class="n">{i}</td>{p.td(it)}{p.td(f"${pr}")}</tr>' for i, (it, pr) in enumerate(SHOP, 1))
+    total = sum(pr for _, pr in SHOP)
+    tw = "".join(f"<li>{t}</li>" for t in TWISTERS)
     page5 = f"""  <div class="task">
-    <h2>D. Read aloud</h2>
-    <p class="how">Take turns. Read one sentence each. Watch your lips and your smile!</p>
-    <ol class="read-aloud">
-      <li>Vivian bought a very big bag of beans.</li>
-      <li>Please keep the receipt. You will need it.</li>
-      <li>Victor deposited his check at the bank.</li>
-      <li>Is this vest cheap? It&rsquo;s the best one.</li>
-      <li>If you leave the store, you can&rsquo;t get a refund.</li>
-      <li>We live near a very busy street.</li>
-      <li>Have you ever bought a used van?</li>
-      <li>Steve sells cheap vegetables every week.</li>
-    </ol>
+    <h2>C. Sound bingo</h2>
+    <div class="bingo-wrap">
+      <div class="bingo">{cells}</div>
+      <div>
+        <p class="how">Write <b>9 words</b> from the box, in any squares. Your teacher calls words. Hear your word? <b>&#10007;</b> it. <b>3 in a row = BINGO!</b> To win, say your 3 words. The group checks your sounds.</p>
+        <div class="bank">{" ".join(f"<span>{w}</span>" for w in BINGO)}</div>
+      </div>
+    </div>
   </div>
   <div class="task">
-    <h2>E. Talk together</h2>
-    <p class="how">Ask your group. Answer with a <b>full sentence</b>. Then ask one more question: <i>&ldquo;Why?&rdquo;</i> or <i>&ldquo;Really?&rdquo;</i></p>
-    <ol class="read-aloud">
-      <li>What is the best thing you have bought this year?</li>
-      <li>Have you ever returned something to a store? Why?</li>
-      <li>Do you usually pay with cash or a card?</li>
-      <li>Where can you buy cheap vegetables near you?</li>
-    </ol>
+    <h2>D. Shopping list: listen and write</h2>
+    <p class="how">Your teacher reads a shopping list. Write the <b>thing</b> and the <b>price</b>.</p>
+    <table class="shop"><tr><th></th><th>Thing</th><th style="width:22%;">Price</th></tr>{shop}</table>
+    <p class="how" style="margin-top:6px;"><b>Add it up!</b> Total: {p.b(f"${total}", "short")} &nbsp; Say the total in English. {p.note(f"one hundred fifty-nine dollars")}</p>
   </div>
   <div class="task">
-    <h2>F. My hard words</h2>
-    <p class="how">Write 3 words with <b>b, v, i,</b> or <b>ee</b> that are hard for you. Practice them at home.</p>
-    {p.ln("<i>answers vary</i>")}
+    <h2>E. Tongue twister challenge</h2>
+    <p class="how">Say it <b>3 times</b>. Then say it <b>faster</b>. Can you say it 3 times with no mistakes?</p>
+    <ol class="read-aloud">{tw}</ol>
   </div>
   <p class="pass bottom"><b>You can say &ldquo;Pass.&rdquo;</b> You never have to answer a question.</p>"""
     sub = "B/V and i/ee review &middot; with a teacher"
-    return L.page("", "STATION 2: SPEAK", sub, 3, page4, key) + L.page("", "STATION 2: SPEAK", sub, 4, page5, key)
+    return L.page("", "STATION 2: SPEAK", sub, 4, page4, key) + L.page("", "STATION 2: SPEAK", sub, 5, page5, key)
 
 
-PB_CSS, PB_FRONT, PB_BACK = L.phrase_bank("zero-first-conditional")
-# Review game (page 6): money questions from 4 grammar points. (emoji, question, pattern tag, sample answer for the key)
-QUESTIONS = [
-    ("&#128179;", "What do you do if you lose your bank card?", "If + V1, V1", "If I lose my card, I call the bank."),
-    ("&#128181;", "What will you do if you get paid extra this week?", "If + V1, will + V1", "If I get paid extra, I will save it."),
-    ("&#128200;", "What should you do if a store charges you two times?", "should + V1", "You should call the store."),
-    ("&#128091;", "Have you ever lost your wallet?", "Yes, I have. / No, never.", "No, I have never lost my wallet."),
-    ("&#128176;", "Have you paid all your bills yet this month?", "already / not yet", "Yes, I&rsquo;ve already paid them. / No, not yet."),
-    ("&#128273;", "What should you do if a stranger asks for your PIN?", "shouldn&rsquo;t / must not + V1", "You must not share your PIN."),
-    ("&#128717;&#65039;", "Have you ever returned something to a store?", "Yes, I have. + When did you&hellip;?", "Yes, I have. I returned shoes last month."),
-    ("&#128176;", "What can you buy for $5?", "can + V1", "I can buy a coffee and a muffin."),
-    ("&#128241;", "What do you do if your phone bill is too high?", "If + V1, V1", "If my bill is too high, I call the company."),
-    ("&#127759;", "Have you ever sent money to another country?", "Have you ever + V3?", "Yes, I have. I sent money to my mother."),
-    ("&#127974;", "What must you bring to open a bank account?", "must + V1", "You must bring your ID."),
-    ("&#9200;", "What happens if you pay a bill late?", "If + V1, V1", "If you pay late, you pay a fee."),
-    ("&#129518;", "Have you already done your grocery shopping this week?", "already / yet + V3", "Yes, I&rsquo;ve already done it. / No, I haven&rsquo;t done it yet."),
-    ("&#127873;", "What will you buy if you have $100 tomorrow?", "If + V1, will + V1", "If I have $100, I will buy winter boots."),
-    ("&#127970;", "Which bank or store do you recommend? Why should we go there?", "should + V1", "You should go to Market Basket. It&rsquo;s cheap."),
+# Station 3: Roll & Talk. Roll one die = a topic row. Every answer needs a number. (topic, [4 questions])
+DIE = ["&#9856;", "&#9857;", "&#9858;", "&#9859;", "&#9860;", "&#9861;"]
+TOPICS = [
+    ("Years", ["What year did you get your first cell phone?",
+               "What year did you start English class?",
+               "What is an important year in your life? Why?",
+               "What year was the oldest person in your family born? (Guess!)"]),
+    ("Prices", ["How much is a gallon of milk at your store?",
+                "How much is a haircut near you?",
+                "What is the most expensive thing you bought this year? How much was it?",
+                "How much is a bus or train ride here? Is it cheap?"]),
+    ("Time + how many", ["What time does your work day end?",
+                         "How many languages can you speak?",
+                         "How long does it take you to get to class?",
+                         "How many hours do you sleep on a work night?"]),
+    ("Have you ever&hellip;?", ["Have you ever bought something for more than $500? What was it?",
+                                "Have you ever sold something online? How much did you get?",
+                                "Have you ever won money or a prize? How much?",
+                                "Have you ever paid too much for something? How much?"]),
+    ("Just / already / yet", ["What have you already bought for winter? How much did it cost?",
+                              "What have you just bought this week? How much was it?",
+                              "How many hours have you already worked this week?",
+                              "Have you paid all your bills yet this month? How many bills do you have?"]),
+    ("Big numbers + fun", ["Is there a lucky number in your country? What is it?",
+                           "About how many people live in your hometown?",
+                           "How old is the oldest person in your family?",
+                           "<b>Your choice!</b> Ask any question with a number."]),
 ]
+FOLLOW = ["When?", "How much?", "How many?", "What year?", "Really? Why?", "Where?"]
 
 
 def game(p, key):
-    items = [(e, q, tag, None) for e, q, tag, _ in QUESTIONS]  # samples are in the leader guide
-    page6 = f"""  <div class="task">
+    page5 = f"""  <div class="task">
     <h2>How to play</h2>
     <ol class="items play" style="list-style:none;">
-      <li><b class="n">1.</b> Pick a question. Ask the person on your <b>left</b>. Everyone puts an <b>&#10007;</b> on it.</li>
-      <li><b class="n">2.</b> They answer with a <b>full sentence</b>. Look at the small words in the box for help. <b>If</b> questions: look at page 5.</li>
-      <li><b class="n">3.</b> The group checks: is the grammar right? <b>Yes</b> = 1 point ( <b>|</b> ). <b>Not sure?</b> Ask a teacher.</li>
-      <li><b class="n">4.</b> Then that person picks the next question. Most points when the timer rings wins!</li>
+      <li><b class="n">1.</b> <b>Roll the die.</b> Find that row on page 7. Pick a question. Put an <b>&#10007;</b> on it.</li>
+      <li><b class="n">2.</b> Ask the person on your <b>left</b>. They answer with a <b>full sentence</b> and a <b>number</b>.</li>
+      <li><b class="n">3.</b> Someone at the table asks <b>one more question</b>. Use the follow-up words below.</li>
+      <li><b class="n">4.</b> The group checks: <b>was the number right?</b> Yes = 1 point ( <b>|</b> ). Good follow-up question = 1 point. <b>Not sure?</b> Ask a teacher.</li>
+      <li><b class="n">5.</b> Now the person who answered rolls. All 4 questions in a row have an &#10007;? Pick any question.</li>
     </ol>
   </div>
-  <div class="gram3" style="font-size:15px;">
-    <div><b>If</b> it rains, I <b>take</b> the bus.<br><b>If</b> it rains tomorrow, I <b>will take</b> the bus.</div>
-    <div>You <b>should / must / can</b> + V1.<br>No <i>to</i>, no <i>-s</i>.</div>
-    <div><b>Have you ever</b> + V3?<br>I&rsquo;ve <b>already</b> paid. / Not <b>yet</b>.</div>
-  </div>
-  {L.board(items, key)}
-  {L.SCORE}
   <div class="task">
-    <h2>Write your best answer</h2>
-    {p.ln("<i>answers vary: check the pattern in the box</i>")}
+    <h2>Follow-up words</h2>
+    <div class="follow">{"".join(f"<span>{f}</span>" for f in FOLLOW)}</div>
   </div>
-  <p class="pass bottom"><b>You can say &ldquo;Pass.&rdquo;</b> You never have to answer a question.</p>"""
-    return (L.phrase_bank_page(PB_FRONT, "Review: if &middot; use it in the game", key)
-            + L.page("", "STATION 3: GAME", "Money review &middot; with your group", 6, page6, key))
+  <div class="task">
+    <h2>Number help</h2>
+    <div class="numhelp">
+      <div><b>Years</b><br>1998 = nineteen ninety-eight<br>2011 = twenty eleven <i>or</i> two thousand eleven</div>
+      <div><b>13 or 30?</b><br>thir<b>TEEN</b> (long, strong at the end)<br><b>THIR</b>ty (strong at the start)</div>
+      <div><b>Money</b><br>$45 = forty-five dollars<br>$1,200 = one thousand two hundred dollars</div>
+      <div><b>Big numbers</b><br>25,000 = twenty-five thousand<br>No <b>and</b>. No <b>-s</b>: two hundred, not <s>hundreds</s></div>
+    </div>
+  </div>
+  {L.SCORE}
+  <div class="tip"><b>Example:</b> &#9858; &rarr; &ldquo;How long does it take you to get to class?&rdquo; &rarr; &ldquo;It takes about <b>twenty-five</b> minutes.&rdquo; &rarr; <i>Follow-up:</i> &ldquo;<b>How</b> do you get here?&rdquo;</div>
+  <p class="pass bottom"><b>You can say &ldquo;Pass.&rdquo;</b> You never have to answer a question. You can make up a number, too!</p>"""
+    rows = "".join(f'<tr><td class="die">{DIE[i]}<span>{name}</span></td>'
+                   + "".join(f"<td>{q}</td>" for q in qs) + "</tr>"
+                   for i, (name, qs) in enumerate(TOPICS))
+    page6 = f"""  <p class="how"><b>Roll</b> &rarr; find your row &rarr; pick a question &rarr; <b>&#10007;</b> it. Answer with a <b>number</b>.</p>
+  <table class="roll">{rows}</table>
+  <div class="task guess">
+    <h2>Finished? Play &ldquo;Guess my number&rdquo;</h2>
+    <ol class="items play" style="list-style:none;">
+      <li><b class="n">1.</b> Write a <b>true</b> number about you on a paper. Don&rsquo;t show it! <span class="small">(the year your child was born &middot; your bus fare &middot; your shoe size)</span></li>
+      <li><b class="n">2.</b> Tell the group what it is: &ldquo;It&rsquo;s <b>the year I got my first job</b>.&rdquo;</li>
+      <li><b class="n">3.</b> They guess: &ldquo;Is it <b>two thousand five</b>?&rdquo; You say only <b>&ldquo;Higher&rdquo;</b> or <b>&ldquo;Lower.&rdquo;</b></li>
+    </ol>
+  </div>"""
+    sub = "Roll &amp; Talk &middot; with your group &middot; no writing!"
+    return (L.page("g3", "STATION 3: GAME", sub, 6, page5, key)
+            + L.page("g3", "STATION 3: GAME", sub, 7, page6, key))
+
+
+G_CSS = """
+  .wkey { margin-bottom: 8px; }
+  table.respond { width: 100%; border-collapse: collapse; }
+  table.respond th { font-size: 14px; border: 1.5px solid #000; padding: 3px 8px; text-align: left; }
+  table.respond td { border: 1.5px solid #000; padding: 4px 8px; font-size: 16px; line-height: 1.45; }
+  table.respond td.n { width: 5%; text-align: center; font-weight: bold; }
+  .bingo-wrap { display: flex; gap: 16px; align-items: flex-start; }
+  .bingo { display: grid; grid-template-columns: repeat(3, 1.05in); grid-auto-rows: 0.72in; border: 2.5px solid #000; flex: none; }
+  .bingo div { border: 1.5px solid #000; }
+  .bingo-wrap .bank { text-align: center; line-height: 1.8; font-size: 17px; }
+  table.shop { width: 100%; border-collapse: collapse; }
+  table.shop th { font-size: 14px; border: 1.5px solid #000; padding: 3px 8px; }
+  table.shop td { border: 1.5px solid #000; padding: 2px 8px; height: 32px; font-size: 16px; }
+  table.shop td.n { width: 5%; text-align: center; font-weight: bold; }
+  .rw table.pick.tall td { height: 50px; font-size: 15px; }
+  .textbox.dlg { line-height: 1.95; font-size: 16px; padding: 6px 14px; border-radius: 12px; }
+  .textbox.dlg .hint { font-size: 13px; font-style: italic; }
+  .blank.xl { min-width: 5.6in; }
+  .cashier { font-size: 14px; margin-top: 6px; border: 1.5px dashed #000; padding: 4px 10px; }
+  .wkey div { font-size: 15px; line-height: 1.3; }
+  .wq { margin-bottom: 9px; }
+  .wq .q { font-size: 19px; font-weight: bold; }
+  .wq .q b.n { display: inline-block; width: 1.4em; }
+  .wq .model, .wq .alt { font-size: 15px; font-style: italic; padding-left: 1.6em; }
+  .wq .alt { font-size: 14px; color: #333; }
+  .wq .line { height: 32px; margin-left: 1.6em; }
+  .star { font-size: 15px; border: 1.5px dashed #000; padding: 5px 10px; margin-top: 8px; }
+  .numgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 17px; }
+  .blank.wide { min-width: 3.3in; }
+  .models { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+  .models div { border: 1.5px dashed #000; padding: 6px 10px; font-size: 16px; line-height: 1.4; }
+  .usebox { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px 14px; border: 1.5px solid #000; padding: 6px 12px; font-size: 16px; margin-bottom: 6px; }
+  .usebox div { white-space: nowrap; }
+  .usebox .uh { grid-column: 1 / -1; font-weight: bold; }
+  .usebox .uw { grid-column: 1 / -1; font-size: 14px; font-style: italic; }
+  .wu3 .line { height: 34px; }
+  .wu-tight li { margin-bottom: 6px !important; font-size: 17px !important; }
+  .follow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .follow span { border: 2px solid #000; border-radius: 18px; padding: 4px 14px; font-size: 18px; font-weight: bold; }
+  .numhelp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .numhelp div { border: 1.5px solid #000; padding: 6px 10px; font-size: 16px; line-height: 1.45; }
+  .g3 .qscore { margin-top: 4px; }
+  table.roll { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 12px; }
+  table.roll td { border: 1.5px solid #000; padding: 6px 7px; font-size: 15px; line-height: 1.25; vertical-align: top; height: 1.12in; font-weight: bold; }
+  table.roll td.die { width: 14%; text-align: center; vertical-align: middle; background: #f2f2f2; font-weight: normal; }
+  table.roll td.die { font-size: 44px; line-height: 1; }
+  table.roll td.die span { display: block; font-size: 13px; font-weight: bold; margin-top: 4px; line-height: 1.2; }
+  .guess { border: 2px dashed #000; padding: 8px 12px; margin-top: auto; }
+  .guess h2 { font-size: 20px; }
+  .guess ol.items li { font-size: 16px; }
+"""
 
 
 TF = [("You can return the lamp marked FS.", "F"),
@@ -276,25 +391,33 @@ def real_world(p, key):
     </table>
   </div>
   <div class="task">
-    <h2>E. At the returns desk</h2>
-    <p class="how">Choose one person. <b>A</b> = the cashier. <b>B</b> = the customer. Fill in, then act it out. <b>Switch</b>.</p>
-    <div class="textbox">
-      <b>B:</b> Hi. I want to {p.b("<i>return / exchange</i>")} this {p.b("<i>item</i>", "short")}.<br>
-      <b>A:</b> OK. When did you buy it? &emsp; <b>B:</b> I bought it on {p.b("<i>November 14</i>")}.<br>
-      <b>A:</b> What&rsquo;s the problem? &emsp; <b>B:</b> {p.b("<i>answers vary</i>", "long")}<br>
-      <b>A:</b> Do you have the receipt? &emsp; <b>B:</b> {p.b("<i>answers vary</i>", "long")}<br>
-      <b>A:</b> {p.b("<i>answers vary: use the policy</i>", "long")}
+    <h2>E. At the returns desk: act it out</h2>
+    <p class="how"><b>Round 1:</b> be <b>Ana</b> or <b>Leo</b>. <b>A</b> = the cashier. <b>B</b> = a Silva. Fill in <b>your</b> lines from the receipt and the policy. Act it out. Then <b>switch</b>.<br><b>&#9733; Round 2:</b> be <b>Marco</b> or <b>Bia</b>. The answer is <b>no</b>. Cashier: say it nicely!</p>
+    <div class="textbox dlg">
+      <b>A:</b> Hi! How can I help you today?<br>
+      <b>B:</b> Hi. I want to {p.b("return", "short")} my {p.b("towels", "short")}. <span class="hint">(return / exchange)</span><br>
+      <b>A:</b> Sure. When did you buy it?<br>
+      <b>B:</b> I bought it {p.b("24", "short")} days ago. <span class="hint">(count the days on page 2)</span><br>
+      <b>A:</b> OK. What&rsquo;s the problem?<br>
+      <b>B:</b> {p.b("They&rsquo;re the wrong color.", "long")}<br>
+      <b>A:</b> Do you have your receipt?&emsp;<b>B:</b> {p.b("Yes, here it is.", "long")}<br>
+      <b>A:</b> Let me see&hellip; it was {p.b("$25.98", "short")}.<br>
+      <b>A:</b> {p.b("I can give you a full refund.", "long")} <span class="hint">(use the policy)</span><br>
+      <b>B:</b> {p.b("When will I get my money back?", "long")}<br>
+      <b>A:</b> {p.b("You paid with a debit card, so it goes back to your card in 5 to 7 business days.", "xl")}<br>
+      <b>B:</b> Great. Thank you for your help!&emsp;<b>A:</b> You&rsquo;re welcome. Have a nice day!
     </div>
+    <div class="cashier"><b>Cashier phrases:</b> Let me check the policy. &middot; I&rsquo;m sorry, but&hellip; &middot; You can&hellip; &middot; It goes back to your card in&hellip; &middot; Here is your receipt.</div>
   </div>"""
     sub = "with your group"
-    return L.page("rw", "STATION 4: REAL WORLD", sub, 7, page8, key) + L.page("rw", "STATION 4: REAL WORLD", sub, 8, page9, key)
+    return L.page("rw", "STATION 4: REAL WORLD", sub, 8, page8, key) + L.page("rw", "STATION 4: REAL WORLD", sub, 9, page9, key)
 
 
 def packet(key):
     p = L.P(key)
-    body = (warmup(p, key) + speak(p, key) + game(p, key) + real_world(p, key)
-            + L.verb_charts(9, BUY, "he", SELL, "they", key) + L.write_about_you_page(PB_BACK, key))
-    return L.doc("Week 13 Tuesday Stations Packet" + (" (Answer Key)" if key else ""), L.packet_css(key) + L.NO_COVER_CSS + PB_CSS, body)
+    body = (writing_warmup(p, key) + warmup(p, key) + speak(p, key) + game(p, key) + real_world(p, key)
+            + L.verb_charts(10, BUY, "he", SELL, "they", key))
+    return L.doc("Week 13 Tuesday Stations Packet" + (" (Answer Key)" if key else ""), L.packet_css(key) + L.NO_COVER_CSS + G_CSS, body)
 
 
 DOC_CSS = """
@@ -427,43 +550,44 @@ def self_check():
       <tr><td class="n">4&#9733;</td><td class="a">$7.50</td><td class="why">15% of $49.99 = $7.4985 &asymp; $7.50</td></tr>
     </table>
     <div class="tip"><b>Different answer?</b> Find the rule in the policy together. <b>Part D hint:</b> count the days, and look for <b>FS</b> on the receipt.</div>"""
-    return L.self_check_doc("Week 13 Station 4 Self-Check", body, page_ref="packet page 7")
+    return L.self_check_doc("Week 13 Station 4 Self-Check", body, page_ref="packet page 8")
 
 
 def leader_guide():
     words = "".join(f'<tr><td class="n">{i + 1}</td><td>{PAIRS[i][2]}</td><td class="n">{i + 5}</td><td>{PAIRS[i + 4][2]}</td></tr>' for i in range(4))
-    which = "".join(f'<li><b>{c}.</b> {(a if c == "a" else b)}</li>' for a, b, c in WHICH)
+    shop = "".join(f"<li>{it} &mdash; <b>${pr}</b></li>" for it, pr in SHOP)
     top = L.leader_top(13, "12/8/26", STATIONS, [
-        "<b>This week:</b> <b>review</b> (if, can / should / must, have you ever, just / already / yet) with money words. Quiz verbs: <b>buy, sell</b>. Week 13 Quiz (review of weeks 7&ndash;8) opens Thu 12/10, due Tue 12/15. Week 12 Quiz is due today.",
-        "<b>Before class:</b> print the packet double-sided (no cover page now; tell groups their station order out loud or on the board). Print the 2 color pages (2 copies) and the self-check card.",
+        "<b>This week:</b> <b>numbers practice</b> after Thursday&rsquo;s numbers lesson (numbers in words, big numbers with commas, 13 / 30, years), with money words. The game also mixes in <i>have you ever</i> and <i>just / already / yet</i>. Quiz verbs: <b>buy, sell</b>. Week 13 Quiz (review of weeks 7&ndash;8) opens Thu 12/10, due Tue 12/15. Week 12 Quiz is due today.",
+        "<b>Before class:</b> print the packet double-sided (no cover page now; tell groups their station order out loud or on the board). Print the 2 color pages (2 copies) and the self-check card. <b>Put 1&ndash;2 dice on the Station 3 table.</b>",
+        "<b>6:00&ndash;6:10, everyone:</b> Writing warm-up (packet page 1) at their seats. Volunteer arrives and settles in. Walk around, read starred answers, and have them <b>say the numbers out loud</b>. Then groups go to their first station.",
         "<b>Floating:</b> start each block at <b>Station 4</b> (show the receipt: <b>T</b> and <b>FS</b>; do Part B #1 together). Then Station 3, then Station 1.",
-        "<b>Moves:</b> 3-minute warning, then move. <b>Finished early</b> anywhere &rarr; verb charts (page 9) or write about you (page 10).",
-    ])
+        "<b>Moves:</b> 3-minute warning, then move. <b>Finished early</b> anywhere &rarr; verb charts (page 10).",
+    ], times=("6:10&ndash;6:33", "6:35&ndash;6:58", "7:00&ndash;7:23", "7:25&ndash;7:48"))
     page1 = f"""<section class="page">
   {top}
-  <div class="header-row" style="margin-top:6px;"><h1>Leading Station 2: SPEAK (B/V + i/ee)</h1><span class="tag">Packet pages 3&ndash;4</span></div>
-  <p>A review of Weeks 8 and 10. Mixing both sounds in one sentence is the hard part (<i>very cheap, best vest</i>). Use the same cues: <b>lips / teeth</b> for B/V, <b>relaxed / smile</b> for i/ee.</p>
+  <div class="header-row" style="margin-top:6px;"><h1>Leading Station 2: SPEAK (B/V + i/ee)</h1><span class="tag">Packet pages 4&ndash;5</span></div>
+  <p>A review of Weeks 8, 10, and 12 with <b>new activities</b> so it doesn&rsquo;t feel the same. Same cues: <b>lips / teeth</b> for B/V, <b>relaxed / smile</b> for i/ee. Part D adds <b>13 / 30</b> from last week&rsquo;s numbers lesson (thir<b>TEEN</b> / <b>THIR</b>ty).</p>
   <table class="timeline">
     <tr><td>3 min</td><td><b>Warm up.</b> <i>very cheap / berry chip</i>. Exaggerate both.</td></tr>
-    <tr><td>5 min</td><td><b>A. Listen and circle.</b> Say each word twice, naturally. Then check.</td></tr>
-    <tr><td>4 min</td><td><b>B. Partner game.</b> Walk around.</td></tr>
-    <tr><td>3 min</td><td><b>C. Which sentence?</b> Read the sentences below.</td></tr>
-    <tr><td>5 min</td><td><b>D. Read aloud.</b> One sentence each. Fix one sound per person.</td></tr>
-    <tr><td>5 min</td><td><b>E. Talk.</b> Full sentence + one follow-up.</td></tr>
+    <tr><td>4 min</td><td><b>A. Listen and circle.</b> Say each word twice, naturally. Then check.</td></tr>
+    <tr><td>5 min</td><td><b>B. Say it, they answer.</b> Go around the group. Model #1 both ways first. If the group&rsquo;s reply doesn&rsquo;t match, the speaker tries again.</td></tr>
+    <tr><td>5 min</td><td><b>C. Bingo.</b> Call the 12 words in any order (tick them off). Winner reads their line back.</td></tr>
+    <tr><td>5 min</td><td><b>D. Shopping list.</b> Read each line twice. Check prices, then add up together.</td></tr>
+    <tr><td>3 min</td><td><b>E. Tongue twisters.</b> End on a laugh.</td></tr>
   </table>
   <div class="cols">
     <div>
       <h2>A. Say these words</h2>
       <table class="script">{words}</table>
-      <h2>C. Say these sentences</h2>
-      <ol class="key">{which}</ol>
+      <h2>D. Read this list (total $159)</h2>
+      <ol class="key">{shop}</ol>
     </div>
     <div>
       <h2>When they say it wrong</h2>
       <ul class="dots">
         <li>Point: lips or teeth? Smile or relax?</li>
         <li>Fix <b>one word</b>, then move on.</li>
-        <li>In Part E, repeat it back correctly. Don&rsquo;t stop them.</li>
+        <li>Bingo winner: check each of their 3 words.</li>
       </ul>
       <div class="recast">Learner: &ldquo;I bought a <u>bery</u> <u>chip</u> coat.&rdquo;<br>You: &ldquo;A <b>v</b>ery ch<b>ee</b>p coat? Nice! Where?&rdquo;</div>
     </div>
@@ -472,40 +596,39 @@ def leader_guide():
     page2 = f"""<section class="page">
   <div class="header-row"><h1>Answer Keys</h1><span class="tag">Week 13 &middot; Tue 12/8/26 &middot; full key: packet-key PDF</span></div>
   <div class="box">
-    <h2>Station 1: WARM-UP (pages 1&ndash;2)</h2>
+    <h2>Page 1: WRITING WARM-UP &middot; Station 1: PRACTICE (pages 2&ndash;3)</h2>
     <div class="cols">
       <div>
-        <p><b>1. Review:</b> 1 isn&rsquo;t &middot; 2 must show &middot; 3 sent &middot; 4 saving &middot; 5 won&rsquo;t pay &middot; 6 shouldn&rsquo;t share</p>
-        <p><b>2. Words:</b> 1 exchange &middot; 2 refund &middot; 3 withdraw &middot; 4 Deposit &middot; 5 charge &middot; 6 dispute</p>
-        <p><b>3. Advice:</b> answers vary. Check <i>should / can + V1</i>.</p>
+        <p><b>Page 1 warm-up:</b> answers vary. Check the numbers and V2 after a past time (<i>bought, started, was</i>). Have them read one answer aloud.</p>
+        <p><b>1. Numbers:</b> a twenty eleven / two thousand eleven &middot; b nineteen eighty-seven &middot; c two thousand five hundred &middot; d eighteen thousand forty &middot; e one thousand two hundred fifty dollars &middot; f three hundred dollars (no <i>-s</i>)</p>
+        <p><b>2. Money words:</b> 1 exchange &middot; 2 refund &middot; 3 withdraw &middot; 4 deposit &middot; 5 charged &middot; 6 dispute</p>
       </div>
       <div>
-        <p><b>4. Forms:</b> buy, buys, buying, bought, bought &middot; sell, sells, selling, sold, sold</p>
-        <p><b>5. Right form:</b> 1 sells &middot; 2 buying &middot; 3 sell &middot; 4 buy &middot; 5 buys &middot; 6 selling &middot; 7 bought &middot; 8 sold</p>
-        <p><b>6. Your turn:</b> answers vary: <i>I bought &hellip; / I don&rsquo;t buy &hellip; online / Have you ever sold &hellip;?</i></p>
+        <p><b>3. Forms:</b> buy, buys, buying, bought, bought &middot; sell, sells, selling, sold, sold. <b>Right form:</b> 1 sells &middot; 2 sell &middot; 3 sold &middot; 4 bought</p>
+        <p><b>4. Good buy / bad buy (page 3):</b> answers vary. Check: a price, a year, V2 (<i>bought, was</i>). Read the starred sentence.</p>
       </div>
     </div>
   </div>
   <div class="box">
-    <h2>Station 2: SPEAK (pages 3&ndash;4)</h2>
-    <p><b>A:</b> {" &middot; ".join(f"{i + 1} {c}" for i, (_, _, c) in enumerate(PAIRS))} &middot; <b>C:</b> {" &middot; ".join(f"{i} {c}" for i, (_, _, c) in enumerate(WHICH, 1))} &middot; <b>D&ndash;F:</b> answers vary.</p>
+    <h2>Station 2: SPEAK (pages 4&ndash;5)</h2>
+    <p><b>A:</b> {" &middot; ".join(f"{i + 1} {c}" for i, (_, _, c) in enumerate(PAIRS))} &middot; <b>B, C, E:</b> answers vary. &middot; <b>D:</b> {" &middot; ".join(f"{it} ${pr}" for it, pr in SHOP)} &middot; total $159</p>
   </div>
   <div class="box">
-    <h2>Station 3: GAME, Money review (pages 5&ndash;6)</h2>
-    <p>Page 5 is the zero / first conditional phrase bank: 2 minutes on the two kinds of <i>if</i> (no <i>will</i> after <i>if</i>), then play. Page 6: 15 money questions from 4 weeks. Each box shows the pattern. The group gives the point; check with them if they aren&rsquo;t sure. Answers vary. Most common errors: <i>If I <s>will get</s> paid&hellip;</i> &middot; <i>You should <s>to</s> call&hellip;</i> &middot; <i>Have you ever <s>send</s>&hellip;?</i></p>
-    <p><b>Samples:</b> {" &middot; ".join(f"{i}. {a}" for i, (_, _, _, a) in enumerate(QUESTIONS, 1))}</p>
+    <h2>Station 3: GAME, Roll &amp; Talk (pages 6&ndash;7)</h2>
+    <p>Pure conversation, no writing. Roll one die &rarr; that row on page 7 &rarr; pick a question. Every answer needs a <b>number</b>; someone asks one follow-up. The group gives the points. Learners can make up a number or say &ldquo;Pass.&rdquo; Rows: &#9856; years + dates &middot; &#9857; prices &middot; &#9858; time + how many &middot; &#9859; have you ever &middot; &#9860; just / already / yet &middot; &#9861; big numbers + fun. Early finishers: <i>Guess my number</i> (higher / lower) at the bottom of page 7.</p>
+    <p><b>Listen for:</b> years (<i>nineteen ninety-eight</i>, not <s>one thousand nine hundred&hellip;</s>) &middot; 13 / 30 stress &middot; <s>hundreds</s> / <s>thousands</s> &middot; <i>Have you ever <s>buy</s> &rarr; bought</i> &middot; <i>I&rsquo;ve already <s>buy</s> &rarr; bought</i>. Recast, don&rsquo;t stop the game.</p>
   </div>
   <div class="box">
-    <h2>Station 4: REAL WORLD, Receipt + return policy (pages 7&ndash;8 + 2 color pages)</h2>
+    <h2>Station 4: REAL WORLD, Receipt + return policy (pages 8&ndash;9 + 2 color pages)</h2>
     <p><b>A:</b> 1 Nov. 14, 2026 &middot; 2 debit card &middot; 3 30 days &middot; 4 final sale</p>
     <p><b>B:</b> 1 False &middot; 2 False (store credit) &middot; 3 Not on the page &middot; 4 True &middot; 5 False (no T) &middot; 6 True</p>
     <p><b>C:</b> 1 a full refund (26 days) &middot; 2 store credit &middot; 3 cash &middot; &#9733;4 $7.50 (15% of $49.99)</p>
     <p><b>D:</b> {" &middot; ".join(f"<b>{n}</b> ({it}) &rarr; {a}: {w}" for n, it, a, w in FAMILY)}</p>
-    <p><b>E:</b> answers vary. The cashier&rsquo;s answer must match the policy.</p>
+    <p><b>E:</b> answers vary; the cashier&rsquo;s lines must match the policy. Ana sample: towels &middot; 24 days &middot; wrong color &middot; receipt yes &middot; $25.98 &middot; full refund &middot; debit card, 5&ndash;7 business days. Leo: exchange for a small (clothing, 60 days), $59.99. Round 2: Marco (FS, no) and Bia (opened, after 14 days, no). Listen for the numbers: <i>twenty-four</i>, <i>twenty-five dollars</i>.</p>
     <p style="font-size:12px;">Store, family, and card number are made up. Tax: 6.25% on $135.95 of taxable items = $8.50; the jacket is clothing under $175, so no tax in MA. A self-check card for Parts A&ndash;C goes face-down on the table.</p>
   </div>
   <div class="box">
-    <h2>FINISHED EARLY: verb charts (page 9) and write about you (page 10, answers vary)</h2>
+    <h2>FINISHED EARLY: verb charts (page 10)</h2>
     <p><b>Chart 1 (he + buy, helpers only):</b> Present: &mdash; / doesn&rsquo;t / Does &middot; Past: &mdash; / didn&rsquo;t / Did &middot; Future: will / won&rsquo;t / Will &middot; Pres. cont.: is / isn&rsquo;t / Is &middot; Past cont.: was / wasn&rsquo;t / Was &middot; Fut. cont.: will be / won&rsquo;t be / Will &hellip; be &middot; Pres. perfect: has / hasn&rsquo;t / Has</p>
     <p><b>Chart 2 (they + sell):</b> sell, sells, selling, sold, sold &middot; {" &middot; ".join(" / ".join(r) for r in L.conjugate("they", SELL))}</p>
   </div>
