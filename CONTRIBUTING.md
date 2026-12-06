@@ -32,7 +32,7 @@ For UI or integration changes, also run the appropriate browser tests against an
 
 ## Repository hygiene
 
-Keep secrets, database snapshots, student exports, generated test reports, and local editor backups out of commits. Use `.env.example` to document configuration without real credentials. Preserve authored teaching resources; use the documented output locations for generated artifacts.
+Keep secrets, database snapshots, student exports, generated test reports, and local editor backups out of commits. Use `.env.example` to document configuration without real credentials. Preserve authored teaching resources; use the [output retention policy](output/README.md) for generated artifacts. New output is local by default; only explicitly add reviewed, sanitized deliverables or receipts.
 
 Avoid moving files solely for appearance when imports, scripts, or teaching links depend on their paths. Update references whenever a move is necessary.
 

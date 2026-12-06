@@ -1,52 +1,28 @@
-import fs from "node:fs";
-import path from "node:path";
+import { execFileSync } from "node:child_process";
 
-const repoRoot = process.cwd();
-const blockedNames = new Set([".DS_Store"]);
-const blockedRelativePaths = new Set([
+// Inspect tracked and addable paths, including tracked files now matched by an
+// ignore rule. Ignored local caches and Finder metadata cannot enter a commit.
+const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], {
+  encoding: "utf8",
+}).split("\0").filter(Boolean);
+const blockedPaths = new Set([
   "prisma/dev.db",
   "prisma/dev.db-journal",
   "prisma/backups/dev.db.bak",
 ]);
-const ignoredDirectories = new Set([
-  ".git",
-  "node_modules",
-  ".next",
-  "coverage",
-  "playwright-report",
-  "test-results",
-]);
-
-const findings = [];
-
-function walk(directory) {
-  const entries = fs.readdirSync(directory, { withFileTypes: true });
-  for (const entry of entries) {
-    const absolutePath = path.join(directory, entry.name);
-    const relativePath = path.relative(repoRoot, absolutePath);
-
-    if (entry.isDirectory()) {
-      if (ignoredDirectories.has(entry.name)) {
-        continue;
-      }
-      walk(absolutePath);
-      continue;
-    }
-
-    if (blockedNames.has(entry.name) || blockedRelativePaths.has(relativePath)) {
-      findings.push(relativePath);
-    }
-  }
+const privateOutputDirectories = [
+  "output/cycle1-engagement-2026-11-11/",
+  "output/month-one-evaluation/",
+  "output/student-evaluation-preview/",
+];
+const findings = [...new Set(files)].filter((file) =>
+  file.split("/").at(-1) === ".DS_Store" ||
+  blockedPaths.has(file) ||
+  privateOutputDirectories.some((directory) => file.startsWith(directory)) ||
+  /^output\/word-rescue\/release-backup-.*\.json$/.test(file)
+);
+if (findings.length) {
+  console.error("[repo-hygiene] Remove these artifacts from Git tracking (preserve private data locally):");
+  for (const file of findings.sort()) console.error(`- ${file}`);
+  process.exitCode = 1;
 }
-
-walk(repoRoot);
-
-if (findings.length === 0) {
-  process.exit(0);
-}
-
-console.error("[repo-hygiene] Remove blocked local artifacts before committing:");
-for (const finding of findings.sort()) {
-  console.error(`- ${finding}`);
-}
-process.exit(1);

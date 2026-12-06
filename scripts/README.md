@@ -41,5 +41,18 @@ Most `db:seed:*` commands run `npx tsx prisma/seed-*.ts` — see `package.json` 
 ## Conventions
 
 - TypeScript scripts: run with `npx tsx` or `node --import tsx`
-- Generated outputs → `tmp/` or `docs/audits/` (see [`../docs/audits/README.md`](../docs/audits/README.md))
+- Generated outputs → ignored `output/` or `tmp/`; see [output retention](../output/README.md). Existing audit conventions remain in [`../docs/audits/README.md`](../docs/audits/README.md).
 - Do not commit `__pycache__/`, local DB files, or audit report outputs
+
+## Legacy simple-tense importer
+
+`npm run import:simple-tenses -- --dry-run` validates all five local HTML inputs
+under `_legacy/activities/` without connecting to a database. Paths are resolved
+relative to the script, so the command also works outside the repository root.
+Missing inputs fail before any writes. Restore missing source files from your
+local archive before importing; these legacy inputs are intentionally not in Git.
+
+The `.ts` implementation is canonical; the duplicate `.js` and `.mjs` versions
+were retired. Omit `--dry-run` only for an intentional import. The shared database
+target guard applies. Existing activities are skipped by title, and failures
+return a nonzero status. This legacy tool is not the current grammar seed workflow.

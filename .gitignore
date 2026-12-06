@@ -136,7 +136,6 @@ deep-research-report.md
 /src/components/dashboard-v3/
 /src/lib/dashboard-v2.ts
 /src/lib/dashboard-v3.ts
-deep-research-report.md
 
 # referenced by check:vocab-duplicates in package.json — must stay tracked
 !scripts/vocab/check-vocab-duplicates.js
@@ -155,3 +154,8 @@ deep-research-report.md
 /output/guide-mobile-fit/
 /output/month-one-evaluation/
 /output/student-evaluation-preview/
+
+# Output is local by default; existing tracked deliverables remain tracked.
+# Review/sanitize durable receipts before explicitly adding them with git add -f.
+/output/*
+!/output/README.md

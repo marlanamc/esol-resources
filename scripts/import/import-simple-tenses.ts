@@ -1,15 +1,17 @@
 /**
  * Script to batch import Simple tense complete guides
  *
- * Usage: node --loader ts-node/esm scripts/import-simple-tenses.ts
+ * Usage: npm run import:simple-tenses -- --dry-run
+ * Omit --dry-run only when intentionally importing into the configured database.
  */
 
 import * as fs from 'fs';
 import * as path from 'path';
 import { parse } from 'node-html-parser';
 import { PrismaClient } from '@prisma/client';
+import { requireSafeDbTarget } from '../lib/require-safe-db-target.js';
 
-const prisma = new PrismaClient();
+let prisma: PrismaClient;
 
 interface ActivityMetadata {
     title: string;
@@ -69,7 +71,7 @@ async function importActivity(htmlPath: string, filename: string) {
 
         if (existing) {
             console.log(`   ℹ️  Already exists (ID: ${existing.id}), skipping...`);
-            return existing;
+            return 'skipped';
         }
 
         const content = JSON.stringify({
@@ -91,7 +93,7 @@ async function importActivity(htmlPath: string, filename: string) {
         });
 
         console.log(`   ✅ Imported successfully (ID: ${activity.id})`);
-        return activity;
+        return 'imported';
     } catch (error) {
         console.error(`   ❌ Error:`, error);
         return null;
@@ -101,7 +103,7 @@ async function importActivity(htmlPath: string, filename: string) {
 async function batchImport() {
     console.log('🚀 Starting batch import of Simple tense guides...\n');
 
-    const legacyDir = path.resolve('_legacy/activities');
+    const legacyDir = path.resolve(__dirname, '../../_legacy/activities');
 
     // List of Simple tense activities to import
     const simpleTenseFiles = [
@@ -112,6 +114,18 @@ async function batchImport() {
         'will-vs-going-to-complete-guide.html',
     ];
 
+    const args = process.argv.slice(2);
+    if (args.some((arg) => arg !== '--dry-run')) throw new Error('Usage: npm run import:simple-tenses -- [--dry-run]');
+    const missing = simpleTenseFiles.filter((file) => !fs.existsSync(path.join(legacyDir, file)));
+    if (missing.length) throw new Error(`Missing legacy inputs in ${legacyDir}: ${missing.join(', ')}`);
+    // Parse every input before opening a database connection.
+    for (const file of simpleTenseFiles) extractMetadata(path.join(legacyDir, file));
+    if (args.includes('--dry-run')) {
+        console.log(`Validated ${simpleTenseFiles.length} legacy guides. No database connection or writes.`);
+        return;
+    }
+    requireSafeDbTarget('import simple tense guides');
+    prisma = new PrismaClient();
     let imported = 0;
     let skipped = 0;
     let failed = 0;
@@ -120,9 +134,9 @@ async function batchImport() {
         const filePath = path.join(legacyDir, filename);
         const result = await importActivity(filePath, filename);
 
-        if (result === null && fs.existsSync(filePath)) {
+        if (result === null) {
             failed++;
-        } else if (result && result.createdAt.getTime() > Date.now() - 1000) {
+        } else if (result === 'imported') {
             imported++;
         } else {
             skipped++;
@@ -136,6 +150,8 @@ async function batchImport() {
     console.log(`   ❌ Failed: ${failed}`);
     console.log('='.repeat(50));
 
+    if (failed > 0) throw new Error(`${failed} imports failed; review errors before retrying.`);
+
     if (imported > 0) {
         console.log('\n🔗 View activities at: /dashboard/activities');
     }
@@ -145,12 +161,12 @@ async function batchImport() {
 batchImport()
     .then(() => {
         console.log('\n✨ Batch import complete!');
-        process.exit(0);
+        process.exitCode = 0;
     })
     .catch((error) => {
         console.error('\n💥 Batch import failed:', error);
-        process.exit(1);
+        process.exitCode = 1;
     })
     .finally(async () => {
-        await prisma.$disconnect();
+        await prisma?.$disconnect();
     });
