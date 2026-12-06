@@ -1,3 +1,4 @@
+import { shuffleArray as shuffle } from '@/lib/shared/shuffle';
 import type { PartOfSpeech } from '@/types/parts-of-speech';
 import { cardsFor, contrastsFor, getWordSortCard } from './content';
 import { WORD_SORT_GROUPS, WORD_SORT_LEVELS, WORD_SORT_THRESHOLDS } from './types';
@@ -49,14 +50,7 @@ export function isWordSortLevelUnlocked(progress: WordSortProgress, level: WordS
   const index = WORD_SORT_LEVELS.indexOf(level);
   return index === 0 || progress.levels[WORD_SORT_LEVELS[index - 1]].passed;
 }
-export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
+export { shuffleArray as shuffle } from '@/lib/shared/shuffle';
 export function buildWordSortDecks(target: WordSortTarget, level: WordSortLevel, recent: string[] = [], random: () => number = Math.random): WordSortDeck[] {
   const used = new Set<string>();
   const recentSet = new Set(recent);

@@ -1,3 +1,4 @@
+import { shuffleArray as shuffle } from "@/lib/shared/shuffle";
 import { TIMELINE_TENSES_QUESTIONS } from "@/data/timeline-tenses-questions";
 import { TIMELINE_COMPARISON_QUESTIONS } from "@/data/timeline-comparison-questions";
 import { TIMELINE_CONTEXT_QUESTIONS } from "@/data/timeline-context-questions";
@@ -152,15 +153,6 @@ export function getLevelPool(level: TensePathLevel, bank: TensePathQuestion[] = 
 }
 
 type Rng = () => number;
-
-function shuffle<T>(items: T[], rng: Rng): T[] {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 /** Unseen questions first (shuffled), then recently seen ones (shuffled). */
 function freshFirst(items: TensePathQuestion[], recent: Set<string>, rng: Rng): TensePathQuestion[] {

@@ -10,7 +10,7 @@
  *   audit/audit-prompt-3of3.txt     — paste-ready Claude.ai chunk 3
  *
  * No npm install, no API calls. Run with:
- *   node scripts/audit-definitions.mjs
+ *   node scripts/diagnostics/audit-definitions.mjs
  */
 
 import fs from "node:fs";
@@ -18,7 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(__dirname, "../..");
 const dataFile = path.join(repoRoot, "src/data/public-level1-vocab.ts");
 const auditDir = path.join(repoRoot, "audit");
 
@@ -31,7 +31,8 @@ const rewriteReportPath = path.join(auditDir, "applied-rewrites.json");
 let skipIds = new Set();
 if (fs.existsSync(rewriteReportPath)) {
   const report = JSON.parse(fs.readFileSync(rewriteReportPath, "utf8"));
-  skipIds = new Set((report.accepted || []).map((a) => a.id));
+  // Older preview runs wrote reports; they do not represent applied edits.
+  skipIds = new Set((report.dryRun ? [] : report.accepted || []).map((a) => a.id));
   console.log(`Skipping ${skipIds.size} already-rewritten definitions (second-pass mode).`);
 }
 

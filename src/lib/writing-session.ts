@@ -1,3 +1,5 @@
+import { shuffleArray } from "@/lib/shared/shuffle";
+
 // Shared constants and helpers for live writing sessions
 
 export const ANIMAL_GROUPS = [
@@ -27,15 +29,7 @@ export type SessionStatus =
   | "results"
   | "finished";
 
-/** Shuffle array in-place using Fisher-Yates */
-export function shuffleArray<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+export { shuffleArray } from "@/lib/shared/shuffle";
 
 /** Split students into groups of 3-4, returning array of group arrays */
 export function chunkIntoGroups(studentIds: string[]): string[][] {
