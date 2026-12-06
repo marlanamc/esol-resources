@@ -1,3 +1,5 @@
+import { shuffleArray } from "@/lib/shared/shuffle";
+
 export type FillBlankCard = {
   term: string;
   category: string;
@@ -28,13 +30,7 @@ function mulberry32(seed: number) {
 }
 
 export function shuffleDeterministic<T>(arr: T[], seedStr: string): T[] {
-  const rand = mulberry32(hashStringToSeed(seedStr));
-  const out = [...arr];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
+  return shuffleArray(arr, mulberry32(hashStringToSeed(seedStr)));
 }
 
 function sentenceWordSet(sentence: string): Set<string> {

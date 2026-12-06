@@ -7,6 +7,7 @@
  * - /ɪd/: After /t/ or /d/ sounds (adds a syllable)
  */
 
+import { shuffleArray } from "@/lib/shared/shuffle";
 export type EdSound = "d" | "t" | "id";
 
 export interface EdVerb {
@@ -177,17 +178,7 @@ export function getVerbsBySound(sound: EdSound): EdVerb[] {
   return ED_VERBS.filter((v) => v.sound === sound);
 }
 
-/**
- * Shuffle an array (Fisher-Yates)
- */
-export function shuffleArray<T>(array: T[]): T[] {
-  const result = [...array];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
+export { shuffleArray } from "@/lib/shared/shuffle";
 
 /**
  * Get a balanced set of verbs for a game round.

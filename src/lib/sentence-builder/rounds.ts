@@ -1,3 +1,4 @@
+import { shuffleArray as shuffle } from "@/lib/shared/shuffle";
 import type {
     SentenceBuilderBlank,
     SentenceBuilderPickRound,
@@ -110,15 +111,6 @@ export function stripRich(text: string): string {
 
 function capitalize(word: string): string {
     return word.charAt(0).toUpperCase() + word.slice(1);
-}
-
-function shuffle<T>(arr: readonly T[], random: () => number): T[] {
-    const out = arr.slice();
-    for (let i = out.length - 1; i > 0; i--) {
-        const j = Math.floor(random() * (i + 1));
-        [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
 }
 
 /**

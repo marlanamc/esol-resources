@@ -1,4 +1,5 @@
-import { ED_VERBS, getEndingTD, type EdSound, type EdVerb } from "@/lib/ed-pronunciation-data";
+import { shuffleArray as shuffle } from "@/lib/shared/shuffle";
+import { ED_VERBS, getEndingTD, hasExtraClap, type EdSound, type EdVerb } from "@/lib/ed-pronunciation-data";
 import type { PathRoundMode } from "@/lib/pattern-path/engine";
 import {
   SOUND_PATH_LEVELS,
@@ -37,22 +38,11 @@ export const QUESTION_TYPE_LABEL: Record<SoundQuestionType, string> = {
 
 type Rng = () => number;
 
-function shuffle<T>(items: T[], rng: Rng): T[] {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 export function isTricky(verb: EdVerb): boolean {
   return verb.past in TRICKY_SPELLINGS;
 }
 
-export function hasExtraClap(verb: EdVerb): boolean {
-  return verb.sound === "id";
-}
+export { hasExtraClap } from "@/lib/ed-pronunciation-data";
 
 /** The verbs a level may use in this round. */
 export function getLevelVerbs(level: SoundPathLevel, mode: "round1" | "round2" | "mixed"): EdVerb[] {

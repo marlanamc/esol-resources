@@ -1,3 +1,4 @@
+import { shuffleArray } from "@/lib/shared/shuffle";
 import { NUMBER_FLOORS, TONE_NAME, type NumberFloor } from "./floors";
 import {
   DAYS_IN_MONTH,
@@ -112,12 +113,7 @@ const randInt = (rng: Rng, min: number, max: number) => min + Math.floor(rng() *
 const pick = <T>(rng: Rng, items: readonly T[]): T => items[Math.floor(rng() * items.length)]!;
 
 export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [out[i], out[j]] = [out[j]!, out[i]!];
-  }
-  return out;
+  return shuffleArray(items, rng);
 }
 
 /** A 0-999 group that reads well: often round, sometimes not. */
@@ -179,7 +175,6 @@ function generateNumberForFloor(floorId: NumberFloorId, rng: Rng): number {
     }
   }
 }
-
 
 // ---------------------------------------------------------------- fixed pools (recorded audio)
 
