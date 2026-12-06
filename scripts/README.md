@@ -20,7 +20,6 @@ Operational scripts for seeding, imports, audits, and content generation. Invoke
 | [`diagnostics/`](diagnostics/) | Ad-hoc diagnostic scripts |
 | [`planning/`](planning/) | Summer wiki build |
 | [`lib/`](lib/) | Shared helpers for scripts |
-| [`data/`](data/) | Classroom objective generation |
 | [`course-map/`](course-map/) | Course-map ordering, releases, and maintenance |
 | [`gamification/`](gamification/) | Reward reconciliation tools |
 | [`number-tower/`](number-tower/) | Number Tower audio generation |
@@ -105,9 +104,28 @@ remove classroom materials, database activities, assignments, or student progres
 | `activities/add-speaking-activities.js` | Old Markdown importer requires the missing `past-perfect-housing.md` and uses obsolete reader URLs. Retained Markdown sources are untouched. `import/import-speaking-activities.ts` handles the structured speaking collection, not a migration of these four old IDs. |
 | `import/import-present-perfect-guide.js` | Obsolete HTML conversion upserts `present-perfect-guide`, which is now maintained by `prisma/seed-grammar-only.ts` (`db:seed:guides`). No legacy files or renderer support were removed. |
 
-`data/rebuild_simplified_class_objectives.py` remains historical tooling, not a
-validated replacement for the retired patchers: it also references old worksheet
-and `ESOL_LMS` inputs. Do not run it against current materials without migration.
+### Historical objectives builder
+
+`data/rebuild_simplified_class_objectives.py` was retired separately after reviewing
+its inputs and callers. Its last version is available at commit `4b867583`:
+
+```sh
+git show 4b867583:scripts/data/rebuild_simplified_class_objectives.py
+```
+
+It was a one-off generator for weeks 16–37 of January–June 2026, not a reusable
+school-year builder. Its root path became stale after the script moved; the
+original warm-up schedule and `ESOL_LMS/quizzes.json` are absent, and worksheets
+now live under `FY26/worksheets/`. Missing quiz data was silently treated as no
+quizzes, and overwrites were checked individually during writing, allowing a
+partially rebuilt batch before a later conflict stopped it.
+
+All 22 existing `class_uploads/Class-Objectives/week*-2026-SIMPLIFIED.html`
+handouts and the `FY26/` worksheets are preserved. No active command, workflow,
+or code caller was found. There is no validated drop-in replacement for this
+historical generator. Before restoring it, recover and verify the original inputs,
+add explicit input/output paths and preview mode, reject missing quiz data, and
+validate the entire batch before writing. Do not point it at FY27 materials.
 
 ## Worksheet vocabulary shuffling
 
