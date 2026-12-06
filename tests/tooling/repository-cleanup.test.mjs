@@ -8,6 +8,41 @@ import test from 'node:test';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
+test('worksheet shuffling requires a target, previews without writes, and is idempotent', (t) => {
+  const dir = fixture(t);
+  const nested = path.join(dir, 'week01');
+  fs.mkdirSync(nested);
+  const worksheet = path.join(nested, 'matching.html');
+  const original = '<html><body><div class="vocab-defs"><div class="vocab-def">Warm clothing</div></div></body></html>';
+  fs.writeFileSync(worksheet, original);
+  const plain = path.join(dir, 'reading.html');
+  fs.writeFileSync(plain, '<html><body>A reading</body></html>');
+  const run = (args) => spawnSync(process.execPath, [path.join(root, 'scripts/vocab/shuffle-worksheet-vocab.js'), ...args], {
+    cwd: os.tmpdir(), encoding: 'utf8',
+  });
+  assert.equal(run([]).status, 1);
+  assert.equal(run([dir, '--unknown']).status, 1);
+  assert.equal(run([path.join(dir, 'missing')]).status, 1);
+  const preview = run([dir, '--dry-run']);
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.match(preview.stdout, /Would update: 1/);
+  assert.equal(fs.readFileSync(worksheet, 'utf8'), original);
+  const malformed = path.join(dir, 'malformed.html');
+  fs.writeFileSync(malformed, '<div class="vocab-defs">Missing body</div>');
+  const invalid = run([dir]);
+  assert.equal(invalid.status, 1);
+  assert.match(invalid.stderr, /no worksheets changed/);
+  assert.equal(fs.readFileSync(worksheet, 'utf8'), original);
+  fs.unlinkSync(malformed);
+  const apply = run([dir]);
+  assert.equal(apply.status, 0, apply.stderr);
+  const updated = fs.readFileSync(worksheet, 'utf8');
+  assert.match(updated, /Shuffle vocab definitions on page load/);
+  assert.equal(run([dir]).status, 0);
+  assert.equal(fs.readFileSync(worksheet, 'utf8'), updated);
+  assert.equal(fs.readFileSync(plain, 'utf8'), '<html><body>A reading</body></html>');
+});
+
 test('definition previews preserve source and receipts; audits ignore old preview receipts', (t) => {
   const dir = fixture(t);
   for (const subdir of ['scripts/diagnostics', 'scripts/maintenance', 'src/data', 'audit']) {

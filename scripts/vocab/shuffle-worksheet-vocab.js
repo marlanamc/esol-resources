@@ -2,6 +2,8 @@
 /**
  * Script to add vocab definition shuffling to all worksheet HTML files.
  * This ensures the vocabulary matching exercise has randomized definition order.
+ * Usage: node scripts/vocab/shuffle-worksheet-vocab.js <directory> [--dry-run]
+ * Choose a specific worksheet folder; paths are relative to the working directory.
  */
 
 const fs = require('fs');
@@ -58,15 +60,31 @@ function findHtmlFiles(dir) {
 }
 
 function main() {
-  const worksheetsDir = path.join(__dirname, '..', 'worksheets');
-  const files = findHtmlFiles(worksheetsDir);
+  const args = process.argv.slice(2);
+  const directories = args.filter(arg => !arg.startsWith('--'));
+  if (directories.length !== 1 || args.some(arg => arg.startsWith('--') && arg !== '--dry-run')) {
+    throw new Error('Usage: node scripts/vocab/shuffle-worksheet-vocab.js <directory> [--dry-run]');
+  }
+  const dryRun = args.includes('--dry-run');
+  const worksheetsDir = path.resolve(directories[0]);
+  if (!fs.existsSync(worksheetsDir) || !fs.statSync(worksheetsDir).isDirectory()) {
+    throw new Error(`Worksheet directory not found: ${worksheetsDir}`);
+  }
+  const files = findHtmlFiles(worksheetsDir).sort();
+  // Read and validate the entire batch before making any changes.
+  const contents = new Map(files.map(file => [file, fs.readFileSync(file, 'utf-8')]));
+  for (const [file, content] of contents) {
+    if (content.includes('vocab-defs') && !content.includes('Shuffle vocab definitions on page load') && !content.includes('</body>')) {
+      throw new Error(`Missing </body> in ${file}; no worksheets changed.`);
+    }
+  }
 
   let updated = 0;
   let skipped = 0;
   let noVocab = 0;
 
   for (const file of files) {
-    let content = fs.readFileSync(file, 'utf-8');
+    let content = contents.get(file);
 
     // Skip if already has our shuffle script
     if (content.includes('Shuffle vocab definitions on page load')) {
@@ -85,8 +103,8 @@ function main() {
     // Insert script before </body>
     if (content.includes('</body>')) {
       content = content.replace('</body>', shuffleScript + '</body>');
-      fs.writeFileSync(file, content, 'utf-8');
-      console.log(`✅ Updated: ${path.relative(worksheetsDir, file)}`);
+      if (!dryRun) fs.writeFileSync(file, content, 'utf-8');
+      console.log(`${dryRun ? "Would update" : "Updated"}: ${path.relative(worksheetsDir, file)}`);
       updated++;
     } else {
       console.log(`⚠️  No </body> tag found: ${path.relative(worksheetsDir, file)}`);
@@ -94,10 +112,15 @@ function main() {
   }
 
   console.log('\n📊 Summary:');
-  console.log(`   Updated: ${updated}`);
+  console.log(`   ${dryRun ? "Would update" : "Updated"}: ${updated}`);
   console.log(`   Skipped (already has script): ${skipped}`);
   console.log(`   Skipped (no vocab section): ${noVocab}`);
   console.log(`   Total files: ${files.length}`);
 }
 
-main();
+try {
+  main();
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}

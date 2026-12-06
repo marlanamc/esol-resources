@@ -45,3 +45,11 @@ Before starting, query production for how many of the 17 are still assigned to
 active students vs. orphaned; migrate only what's in use, then remove the three
 wiring points (`api/legacy-guide/route.ts`, the `ActivityRenderer` branch, and the
 `next.config.ts` tracing include) and delete `_legacy/`.
+
+## Cleanup follow-up (December 2026)
+
+The example `import-present-perfect-guide.js` importer above has been retired:
+its `present-perfect-guide` ID is maintained by `prisma/seed-grammar-only.ts`.
+The historical description above is retained as investigation context; retirement
+of that importer does not remove `_legacy/` files, renderer support, or live data.
+See [the scripts index](../../scripts/README.md#retired-classroom-migration-tools).

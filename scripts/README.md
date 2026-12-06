@@ -12,8 +12,8 @@ Operational scripts for seeding, imports, audits, and content generation. Invoke
 | [`vocab/`](vocab/) | Weekly vocab seed, review sync, duplicate checks |
 | [`db/`](db/) | Backups, recovery, diagnostics, and database maintenance |
 | [`grammar/`](grammar/) | One-off grammar guide maintenance (release flags, dedupe) |
-| [`quizzes/`](quizzes/) | Quiz backfills, class-objectives sync |
-| [`activities/`](activities/) | Speaking activity backfills, UI metadata |
+| [`quizzes/`](quizzes/) | Weekly quiz generation, synchronization, and historical backfills |
+| [`activities/`](activities/) | Speaking release updates and UI metadata backfills |
 | [`maintenance/`](maintenance/) | Password resets, course-map export, style migrations |
 | [`migrations/`](migrations/) | Legacy data migration helpers |
 | [`audio/`](audio/) | Upload `public/audio` to Vercel Blob |
@@ -91,3 +91,34 @@ working directory. Older receipts marked `dryRun: true` do not skip audit items.
 `node scripts/generate-pwa-icons.mjs` is the supported generator. It renders
 `public/icon.svg` into the PNG icons used by the manifest and Apple home screen.
 The old `content/generate-icons.js` placeholder generator has been retired.
+
+## Retired classroom migration tools
+
+These scripts were removed after reference and source checks. Their implementations
+remain in Git history (last available together at `8a8d25b7`). Retirement does not
+remove classroom materials, database activities, assignments, or student progress.
+
+| Former path | Reason and current direction |
+| --- | --- |
+| `quizzes/update-class-objectives-verbs.js` | One-off hard-coded weeks 25–35 edits to the 2026 objectives; selected the first matching file and replaced its first table body. Do not replay against another school year. |
+| `quizzes/update-class-objectives-quizzes.js` | One-off 2026 quiz-number correction using the old `ESOL_LMS/quizzes.json` and week-minus-14 mapping. Current quiz authoring uses `quizzes:build` / `quizzes:sync`; these are not replacements for editing historical handouts. |
+| `activities/add-speaking-activities.js` | Old Markdown importer requires the missing `past-perfect-housing.md` and uses obsolete reader URLs. Retained Markdown sources are untouched. `import/import-speaking-activities.ts` handles the structured speaking collection, not a migration of these four old IDs. |
+| `import/import-present-perfect-guide.js` | Obsolete HTML conversion upserts `present-perfect-guide`, which is now maintained by `prisma/seed-grammar-only.ts` (`db:seed:guides`). No legacy files or renderer support were removed. |
+
+`data/rebuild_simplified_class_objectives.py` remains historical tooling, not a
+validated replacement for the retired patchers: it also references old worksheet
+and `ESOL_LMS` inputs. Do not run it against current materials without migration.
+
+## Worksheet vocabulary shuffling
+
+Preview an explicitly selected directory:
+
+```sh
+node scripts/vocab/shuffle-worksheet-vocab.js FY26/worksheets --dry-run
+```
+
+The tool recursively processes HTML, skips worksheets already containing the
+shuffle snippet, and leaves files without a vocabulary matching section unchanged.
+It validates required closing body tags before writing any file. Omit `--dry-run`
+only for intentional content changes; finalized worksheet changes require the
+teaching-resource sync workflow. There is no implicit school-year target.
