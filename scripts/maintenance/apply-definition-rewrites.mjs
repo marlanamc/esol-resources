@@ -13,7 +13,7 @@
  *   4. on accept, rewrites the matching englishDefinition in the source file
  *
  * Run with:
- *   node scripts/apply-definition-rewrites.mjs
+ *   node scripts/maintenance/apply-definition-rewrites.mjs
  *
  * Add --dry-run to preview without writing.
  */
@@ -24,7 +24,7 @@ import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(__dirname, "../..");
 const dataFile = path.join(repoRoot, "src/data/public-level1-vocab.ts");
 const auditDir = path.join(repoRoot, "audit");
 
@@ -207,10 +207,12 @@ if (DRY_RUN) {
   if (collisions > 0) console.log(`${collisions} edits skipped due to anchor mismatch.`);
 }
 
-// Always write a record of what happened so you can sanity-check.
-const reportPath = path.join(auditDir, "applied-rewrites.json");
-fs.writeFileSync(reportPath, JSON.stringify({ accepted, skipped, applied, collisions, dryRun: DRY_RUN }, null, 2), "utf8");
-console.log(`Report written to ${reportPath}`);
+// Preview runs must not overwrite the receipt used by subsequent audits.
+if (!DRY_RUN) {
+  const reportPath = path.join(auditDir, "applied-rewrites.json");
+  fs.writeFileSync(reportPath, JSON.stringify({ accepted, skipped, applied, collisions, dryRun: DRY_RUN }, null, 2), "utf8");
+  console.log(`Report written to ${reportPath}`);
+}
 
 function escapeRegex(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

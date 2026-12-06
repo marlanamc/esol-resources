@@ -74,3 +74,20 @@ Dated migrations, backfills, and repair scripts are retained as operational
 history. Do not rerun them merely to validate cleanup: they can change accounts,
 student progress, or rewards. Prefer the documented npm alias for recurring work;
 inspect the target and effect before running a one-off tool.
+
+## Vocabulary definition review
+
+Run `node scripts/diagnostics/audit-definitions.mjs` to generate local CSV and
+review prompts in `audit/`. After reviewing suggested changes, preview them with
+`node scripts/maintenance/apply-definition-rewrites.mjs --dry-run`. Preview mode
+leaves both the vocabulary source and the prior application receipt unchanged.
+Omitting `--dry-run` starts the interactive application workflow and can change
+lesson content; follow the teaching-resource sync policy after finalized edits.
+Both tools resolve paths from their own locations, independent of the shell's
+working directory. Older receipts marked `dryRun: true` do not skip audit items.
+
+## PWA icons
+
+`node scripts/generate-pwa-icons.mjs` is the supported generator. It renders
+`public/icon.svg` into the PNG icons used by the manifest and Apple home screen.
+The old `content/generate-icons.js` placeholder generator has been retired.

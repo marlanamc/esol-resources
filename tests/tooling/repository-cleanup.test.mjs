@@ -7,6 +7,44 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
+
+test('definition previews preserve source and receipts; audits ignore old preview receipts', (t) => {
+  const dir = fixture(t);
+  for (const subdir of ['scripts/diagnostics', 'scripts/maintenance', 'src/data', 'audit']) {
+    fs.mkdirSync(path.join(dir, subdir), { recursive: true });
+  }
+  for (const file of ['scripts/diagnostics/audit-definitions.mjs', 'scripts/maintenance/apply-definition-rewrites.mjs']) {
+    fs.copyFileSync(path.join(root, file), path.join(dir, file));
+  }
+  const sourcePath = path.join(dir, 'src/data/public-level1-vocab.ts');
+  const source = 'const terms = [{ term: "coat", englishDefinition: "A thing you wear." }];';
+  fs.writeFileSync(sourcePath, source);
+  const receiptPath = path.join(dir, 'audit/applied-rewrites.json');
+  const receipt = JSON.stringify({ accepted: [{ id: 1 }], dryRun: true });
+  fs.writeFileSync(receiptPath, receipt);
+  fs.writeFileSync(path.join(dir, 'audit/audit-results-1.json'), JSON.stringify([
+    { id: 1, status: 'vague', suggestion: 'Warm clothing worn outside.' },
+  ]));
+  const run = (file, args = []) => spawnSync(process.execPath, [path.join(dir, file), ...args], {
+    cwd: os.tmpdir(), encoding: 'utf8', input: 'y\n', timeout: 10000,
+  });
+  const preview = run('scripts/maintenance/apply-definition-rewrites.mjs', ['--dry-run']);
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.match(preview.stdout, /Would apply 1 edits/);
+  assert.equal(fs.readFileSync(sourcePath, 'utf8'), source);
+  assert.equal(fs.readFileSync(receiptPath, 'utf8'), receipt);
+  const audit = run('scripts/diagnostics/audit-definitions.mjs');
+  assert.equal(audit.status, 0, audit.stderr);
+  assert.match(fs.readFileSync(path.join(dir, 'audit/audit-prompt-1of1.txt'), 'utf8'), /coat/);
+  const apply = run('scripts/maintenance/apply-definition-rewrites.mjs');
+  assert.equal(apply.status, 0, apply.stderr);
+  assert.match(fs.readFileSync(sourcePath, 'utf8'), /Warm clothing worn outside/);
+  assert.equal(JSON.parse(fs.readFileSync(receiptPath, 'utf8')).dryRun, false);
+  const secondAudit = run('scripts/diagnostics/audit-definitions.mjs');
+  assert.equal(secondAudit.status, 0, secondAudit.stderr);
+  assert.match(secondAudit.stdout, /Skipping 1 already-rewritten/);
+});
+
 function fixture(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'esol-cleanup-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
