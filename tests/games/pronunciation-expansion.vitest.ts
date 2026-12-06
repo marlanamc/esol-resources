@@ -92,7 +92,8 @@ describe("pronunciation labs on the Course Map", () => {
       .map((i) => i.activityId)
       .filter((id): id is string => !!id && id.startsWith("pron-"));
     expect(pronIds.length).toBeGreaterThan(0);
-    for (const id of pronIds) expect(id).toMatch(/-map$/);
+    // pron-which-word-* are map-only activities (no library row to copy).
+    for (const id of pronIds) expect(id).toMatch(/-map$|^pron-which-word-/);
   });
 });
 
@@ -106,5 +107,28 @@ describe("sentence listening audio", () => {
       expect(textById.get(audioId)).toBe(q.audioPrompt);
     }
     expect(sentenceAudioId(sets["b-v"].sentences[0])).toBe(sets["b-v"].sentences[0].id);
+  });
+});
+
+describe("Which word? game", () => {
+  it("has two words that both fit each sentence and no repeated items", async () => {
+    const { WHICH_WORD_ITEMS, WHICH_WORD_TIPS, fillTemplate } = await import("@/data/pronunciation-which-word");
+    expect(new Set(WHICH_WORD_ITEMS.map((i) => i.id)).size).toBe(WHICH_WORD_ITEMS.length);
+    for (const item of WHICH_WORD_ITEMS) {
+      expect(item.template.split("___")).toHaveLength(2);
+      expect(item.words[0].word).not.toBe(item.words[1].word);
+      for (const w of item.words) {
+        expect(WHICH_WORD_TIPS[item.contrast][w.sound]).toBeTruthy();
+        expect(fillTemplate(item.template, w.word)).toContain(w.word);
+      }
+    }
+  });
+
+  it("is the Week 13 pronunciation tile, with only Short i / Long e and B / V", async () => {
+    const { COURSE_MAP_UNITS } = await import("@/lib/course-map-data");
+    const { WHICH_WORD_WEEK13_CONTENT } = await import("@/data/pronunciation-which-word");
+    const week13 = COURSE_MAP_UNITS.flatMap((u) => u.weeks).find((w) => w.number === 13)!;
+    expect(week13.items.find((i) => i.id === "bv-shorti-longe-review")?.activityId).toBe("pron-which-word-week13");
+    expect(new Set(WHICH_WORD_WEEK13_CONTENT.items.map((i) => i.contrast))).toEqual(new Set(["short-i-long-e", "b-v"]));
   });
 });
