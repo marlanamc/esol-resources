@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ESOL: Debug Next.js server",
+      "preLaunchTask": "ESOL: Start local database",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev -- --inspect",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "ESOL: Debug browser (start local preview first)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "${input:previewUrl}",
+      "webRoot": "${workspaceFolder}"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "previewUrl",
+      "type": "promptString",
+      "description": "Local preview URL shown in the development terminal",
+      "default": "http://localhost:3000"
+    }
+  ]
+}
