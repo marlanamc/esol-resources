@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { CourseMapActivity } from "@/lib/course-map";
-import { buildCourseMapProgressState, getMapActivityKeepGoing, isMapActivityCompleted } from "@/lib/course-map-progress";
+import { buildCourseMapProgressState, getMapActivityKeepGoing, getMapActivityLevelProgress, isMapActivityCompleted } from "@/lib/course-map-progress";
+import { processRound as processNumberRound } from "@/lib/number-tower/progress";
+import { NUMBER_FLOORS } from "@/lib/number-tower/floors";
 import { emptyProgress, type PathProgress } from "@/lib/pattern-path/engine";
 import { processRound } from "@/lib/tense-path/progress";
 import { TENSE_PATH_CHECKPOINTS, TENSE_PATH_FINAL_ID, TENSE_PATH_LEVELS } from "@/lib/tense-path/levels";
@@ -41,5 +43,26 @@ describe("done, keep going", () => {
         const sp = processRound(emptyProgress(), "extra-clap", "round1", Array.from({ length: 10 }, (_, i) => ({ questionId: `s${i}`, correct: true }))).progress;
         expect(getMapActivityKeepGoing(soundPath, state("sound-path", "completed", sp))).toBe("1 of 6 levels");
         expect(getMapActivityKeepGoing(quiz, buildCourseMapProgressState([{ activityId: "verb-quiz-9", status: "completed", categoryData: null }]))).toBeNull();
+    });
+});
+
+describe("progress dots before done", () => {
+    const numberTower: CourseMapActivity = { id: "number-tower-years-dates", title: "Number Tower: Years + Dates", activityType: "game", status: "available", activityId: "number-tower" };
+
+    it("shows floors passed in Number Tower before the map goal is met", () => {
+        const p = processNumberRound(emptyProgress(), "years", "round1", Array.from({ length: 8 }, (_, i) => ({ questionId: `y${i}`, correct: true }))).progress;
+        const progress = state("number-tower", "in_progress", p);
+        expect(isMapActivityCompleted(numberTower, progress)).toBe(false);
+        expect(getMapActivityLevelProgress(numberTower, progress)).toEqual({ passed: 1, total: NUMBER_FLOORS.length });
+    });
+
+    it("shows nothing until a level is passed, and nothing for ordinary activities", () => {
+        expect(getMapActivityLevelProgress(tensePath, state("tense-path", "in_progress", emptyProgress()))).toBeNull();
+        expect(getMapActivityLevelProgress(quiz, buildCourseMapProgressState([{ activityId: "verb-quiz-9", status: "in_progress", categoryData: null }]))).toBeNull();
+    });
+
+    it("works the same for Tense Path", () => {
+        const p = pass(emptyProgress(), "always-true", "round1");
+        expect(getMapActivityLevelProgress(tensePath, state("tense-path", "in_progress", p))).toEqual({ passed: 1, total: TENSE_PATH_LEVELS.length });
     });
 });

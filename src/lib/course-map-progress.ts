@@ -200,8 +200,7 @@ export function getMapActivityKeepGoing(
     progress: CourseMapProgressState | Record<string, string | null>
 ): string | null {
     const levels = getMapActivityKeepGoingLevels(activity, progress);
-    // Number Tower counts floors, not levels.
-    const unit = getMapActivityProgressId(activity) === "number-tower" ? "floors" : "levels";
+    const unit = getMapActivityLevelUnit(activity);
     return levels ? `${levels.passed} of ${levels.total} ${unit}` : null;
 }
 
@@ -218,6 +217,30 @@ export function getMapActivityKeepGoingLevels(
     const summary = summarize(normalizeProgress(entry?.categoryData ?? null));
     if (summary.finalPassed) return null;
     return { passed: summary.passed, total: summary.totalLevels };
+}
+
+/**
+ * Levels passed so far in a level game that is NOT done yet, so the map can
+ * show progress dots from the first passed level. Null when it isn't a level
+ * game, nothing is passed yet, or the final is passed.
+ */
+export function getMapActivityLevelProgress(
+    activity: CourseMapActivity,
+    progress: CourseMapProgressState | Record<string, string | null>
+): { passed: number; total: number } | null {
+    const progressId = getMapActivityProgressId(activity);
+    const summarize = progressId ? PATH_GAME_SUMMARY[progressId] : undefined;
+    if (!progressId || !summarize) return null;
+    const entry = resolveProgressEntry(progress, progressId);
+    if (!entry) return null;
+    const summary = summarize(normalizeProgress(entry.categoryData ?? null));
+    if (summary.finalPassed || summary.passed === 0) return null;
+    return { passed: summary.passed, total: summary.totalLevels };
+}
+
+/** "levels", or "floors" for Number Tower. */
+export function getMapActivityLevelUnit(activity: CourseMapActivity): "levels" | "floors" {
+    return getMapActivityProgressId(activity) === "number-tower" ? "floors" : "levels";
 }
 
 export function getActionableRequiredActivities(units: CourseMapUnit[]): CourseMapActivity[] {
