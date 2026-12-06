@@ -2,9 +2,13 @@
  * Script to import the "Countable vs Uncountable Nouns" matching game
  *
  * Usage: npx tsx scripts/import/import-countable-uncountable-game.ts
+ *
+ * contentKind is "map" so the Course Map shows it (Week 14, after How Much / How Many).
  */
 
 import { PrismaClient } from '@prisma/client';
+import { MAP } from '../../src/lib/content-kind';
+import { requireSafeDbTarget } from '../lib/require-safe-db-target.js';
 
 const prisma = new PrismaClient();
 
@@ -17,7 +21,7 @@ car :: Countable - you can count them (1 car, 2 cars, 3 cars)
 water :: Uncountable - a group word. You can't count it (but you can count glasses of water)
 money :: Uncountable - a group word. You can't count it (but you can count dollars or coins)
 advice :: Uncountable - a group word. You can't count it (but you can count pieces of advice)
-time :: Uncountable - a group word. You can't count it (but you can count hours or minutes)
+rice :: Uncountable - a group word. You can't count it (but you can count bags or cups of rice)
 furniture :: Uncountable - a group word. You can't count it (but you can count chairs or tables)
 
 [ROUND 2]
@@ -38,9 +42,9 @@ store :: Countable - you can count them (1 store, 2 stores, 5 stores)
 desk :: Countable - you can count them (1 desk, 2 desks, 3 desks)
 window :: Countable - you can count them (1 window, 2 windows, 4 windows)
 email :: Countable - you can count them (1 email, 2 emails, 50 emails)
-work :: Uncountable - a group word. You can't count it (but you can count jobs or tasks)
-silence :: Uncountable - a group word. You can't count it (silence is peaceful or it isn't)
-light :: Uncountable - a group word. You can't count it (but you can count lights or lamps)
+homework :: Uncountable - a group word. You can't count it (but you can count assignments or pages)
+salt :: Uncountable - a group word. You can't count it (but you can count pinches or shakers of salt)
+sugar :: Uncountable - a group word. You can't count it (but you can count spoons or bags of sugar)
 bread :: Uncountable - a group word. You can't count it (but you can count loaves or slices)
 milk :: Uncountable - a group word. You can't count it (but you can count cups of milk)
 
@@ -63,7 +67,7 @@ document :: Countable - you can count them (1 document, 2 documents, stacks of d
 package :: Countable - you can count them (1 package, 2 packages, 6 packages)
 ticket :: Countable - you can count them (1 ticket, 2 tickets, 10 tickets)
 information :: Uncountable - a group word. You can't count it (but you can count facts or pieces)
-experience :: Uncountable - a group word. You can't count it (but you can count experiences or events)
+news :: Uncountable - a group word. You can't count it (but you can count news stories)
 energy :: Uncountable - a group word. You can't count it (but you can count bursts of energy)
 safety :: Uncountable - a group word. You can't count it (but you can count safety checks)
 nutrition :: Uncountable - a group word. You can't count it (but you can count nutrients or meals)
@@ -77,11 +81,12 @@ resource :: Countable - you can count them (1 resource, 2 resources, many resour
 kindness :: Uncountable - a group word. You can't count it (but you can count kind acts)
 trust :: Uncountable - a group word. You can't count it (but you can count moments of trust)
 support :: Uncountable - a group word. You can't count it (but you can count support messages)
-growth :: Uncountable - a group word. You can't count it (but you can count growth spurts)
-freedom :: Uncountable - a group word. You can't count it (but you can count freedoms or rights)`;
+juice :: Uncountable - a group word. You can't count it (but you can count cups or bottles of juice)
+butter :: Uncountable - a group word. You can't count it (but you can count sticks of butter)`;
 
 async function importGame() {
     try {
+        requireSafeDbTarget('import the Countable vs Uncountable game');
         console.log('🎮 Starting Countable vs Uncountable Nouns game import...\n');
 
         // Find a teacher account (required for createdBy field)
@@ -108,12 +113,13 @@ async function importGame() {
                 where: { id: 'countable-uncountable-nouns' },
                 data: {
                     title: 'Countable vs Uncountable Nouns',
-                    description: 'Learn to identify which nouns are countable (jobs, hours, apartments) and which are uncountable (money, time, experience). This is essential for using quantifiers like many/much, few/little, and fewer/less correctly.',
+                    description: 'Learn to identify which nouns are countable (jobs, hours, apartments) and which are uncountable (money, rice, advice). This is essential for using quantifiers like many/much, few/little, and fewer/less correctly.',
                     content: gameContent,
                     type: 'game',
                     category: 'games',
                     level: 'intermediate',
-                    ui: 'matching'
+                    ui: 'matching',
+                    contentKind: MAP
                 }
             });
 
@@ -126,12 +132,13 @@ async function importGame() {
                 data: {
                     id: 'countable-uncountable-nouns',
                     title: 'Countable vs Uncountable Nouns',
-                    description: 'Learn to identify which nouns are countable (jobs, hours, apartments) and which are uncountable (money, time, experience). This is essential for using quantifiers like many/much, few/little, and fewer/less correctly.',
+                    description: 'Learn to identify which nouns are countable (jobs, hours, apartments) and which are uncountable (money, rice, advice). This is essential for using quantifiers like many/much, few/little, and fewer/less correctly.',
                     type: 'game',
                     category: 'games',
                     level: 'intermediate',
                     content: gameContent,
                     ui: 'matching',
+                    contentKind: MAP,
                     createdBy: teacher.id
                 }
             });
