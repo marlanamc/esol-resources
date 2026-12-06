@@ -80,3 +80,18 @@ describe("pronunciation expansion metadata", () => {
     ]);
   });
 });
+
+describe("pronunciation labs on the Course Map", () => {
+  it("links the contentKind=map copies, not the Practice Library rows", async () => {
+    // getVisibleMap drops activityIds whose activity isn't contentKind=map, so a
+    // map tile pointing at a library lab is silently inert. The "-map" copies are
+    // made by scripts/course-map/sync-pronunciation-map-wrappers.ts.
+    const { COURSE_MAP_UNITS } = await import("@/lib/course-map-data");
+    const pronIds = COURSE_MAP_UNITS.flatMap((u) => u.weeks)
+      .flatMap((w) => w.items)
+      .map((i) => i.activityId)
+      .filter((id): id is string => !!id && id.startsWith("pron-"));
+    expect(pronIds.length).toBeGreaterThan(0);
+    for (const id of pronIds) expect(id).toMatch(/-map$/);
+  });
+});

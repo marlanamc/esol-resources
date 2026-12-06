@@ -335,6 +335,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           {
             "id": "parts-of-speech-library",
             "activityId": "parts-of-speech-game",
+            "href": "/activity/parts-of-speech-game",
             "slot": "extra",
             "order": 10,
             "wrappedGame": false,
@@ -807,7 +808,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "b-v-minimal-pair",
-            "activityId": "pron-b-v-listening",
+            "activityId": "pron-b-v-listening-map",
             "slot": "required",
             "order": 2,
             "wrappedGame": true,
@@ -1032,6 +1033,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           {
             "id": "time-indicators-sorting",
             "activityId": "time-indicators-sorting",
+            "href": "/activity/time-indicators-sorting",
             "slot": "extra",
             "order": 3,
             "wrappedGame": true,
@@ -1084,7 +1086,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "short-i-long-e-lab",
-            "activityId": "pron-short-i-long-e-listening",
+            "activityId": "pron-short-i-long-e-listening-map",
             "slot": "required",
             "order": 3,
             "wrappedGame": true,
@@ -1157,7 +1159,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "bv-shorti-longe-review",
-            "activityId": "pron-mixed-review",
+            "activityId": "pron-mixed-review-map",
             "slot": "required",
             "order": 3,
             "wrappedGame": true,
@@ -1438,7 +1440,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "r-l-lab",
-            "activityId": "pron-r-l-listening",
+            "activityId": "pron-r-l-listening-map",
             "slot": "required",
             "order": 2,
             "wrappedGame": true,
@@ -1815,7 +1817,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "v-w-lab",
-            "activityId": "pron-v-w-listening",
+            "activityId": "pron-v-w-listening-map",
             "slot": "required",
             "order": 4,
             "wrappedGame": true,
@@ -2081,7 +2083,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "s-th-lab",
-            "activityId": "pron-s-th-listening",
+            "activityId": "pron-s-th-listening-map",
             "slot": "required",
             "order": 4,
             "wrappedGame": true,
@@ -2358,7 +2360,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "sh-ch-lab",
-            "activityId": "pron-sh-ch-listening",
+            "activityId": "pron-sh-ch-listening-map",
             "slot": "required",
             "order": 2,
             "wrappedGame": true,
@@ -2661,7 +2663,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "p-b-lab",
-            "activityId": "pron-p-b-listening",
+            "activityId": "pron-p-b-listening-map",
             "slot": "required",
             "order": 4,
             "wrappedGame": true,
@@ -2865,7 +2867,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "b-v-refresh",
-            "activityId": "pron-b-v-listening",
+            "activityId": "pron-b-v-listening-map",
             "slot": "required",
             "order": 4,
             "wrappedGame": true,
@@ -2958,7 +2960,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "mixed-pronunciation-review",
-            "activityId": "pron-mixed-review",
+            "activityId": "pron-mixed-review-map",
             "slot": "required",
             "order": 4,
             "wrappedGame": true,
