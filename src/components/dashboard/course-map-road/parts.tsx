@@ -277,9 +277,10 @@ function splitTileTitle(title: string): [string, string | null] {
 }
 
 /** Levels passed as a row of dots in the game's color: progress at a glance, no reading. */
-function LevelTrail({ levels, color }: { levels: { passed: number; total: number }; color: string }) {
+function LevelTrail({ levels, color, done, unit = "levels" }: { levels: { passed: number; total: number }; color: string; done: boolean; unit?: string }) {
+    const label = `${levels.passed} of ${levels.total} ${unit}`;
     return (
-        <span className="flex max-w-[96px] flex-wrap justify-center gap-1" role="img" aria-label={`Done. Keep going: ${levels.passed} of ${levels.total} levels`}>
+        <span className="flex max-w-[96px] flex-wrap justify-center gap-1" role="img" aria-label={done ? `Done. Keep going: ${label}` : label}>
             {Array.from({ length: levels.total }, (_, index) => (
                 <span key={index} className="h-2 w-2 rounded-full" style={{ background: index < levels.passed ? color : "var(--road-progress-todo)" }} />
             ))}
@@ -317,7 +318,8 @@ function WeekTile({ activity, showNext, accent }: { activity: RoadActivity; show
           : quiz && !locked
             ? "var(--road-required-bg)"
             : "var(--text-muted)";
-    const levels = activity.done ? activity.keepGoingLevels : undefined;
+    // Level games show their dots from the first passed level, done or not.
+    const levels = activity.done ? activity.keepGoingLevels : activity.levelProgress;
     const [name, topic] = splitTileTitle(title);
 
     const badge = locked ? (
@@ -346,7 +348,7 @@ function WeekTile({ activity, showNext, accent }: { activity: RoadActivity; show
                 {topic ? <span className="block text-[0.75rem] font-semibold text-text-muted">{topic}</span> : null}
             </span>
             {levels ? (
-                <LevelTrail levels={levels} color={tone.accent} />
+                <LevelTrail levels={levels} color={tone.accent} done={activity.done} unit={activity.levelUnit} />
             ) : status ? (
                 <span className={`text-[0.75rem] leading-tight ${activity.done || isNext || quiz ? "font-bold" : "font-semibold"}`} style={{ color: statusColor }}>
                     {activity.quizScore && activity.done ? <span className="sr-only">Best score: </span> : null}

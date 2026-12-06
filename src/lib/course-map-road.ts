@@ -4,7 +4,7 @@ import type {
     CourseMapOutlineUnit,
     CourseMapUnit,
 } from "@/lib/course-map";
-import { getMapActivityKeepGoingLevels, type CourseMapProgressState } from "@/lib/course-map-progress";
+import { getMapActivityKeepGoingLevels, getMapActivityLevelProgress, getMapActivityLevelUnit, type CourseMapProgressState } from "@/lib/course-map-progress";
 import type { WeeklyQuizScore } from "@/lib/weekly-quiz";
 import { WORD_LAB_COUNT, formatNextUpActivityTitle } from "@/lib/course-map-hero";
 import {
@@ -106,6 +106,10 @@ export interface RoadActivity {
     keepGoing?: string;
     /** keepGoing as numbers, for the progress ring on the home card. */
     keepGoingLevels?: { passed: number; total: number };
+    /** Levels passed so far in a level game that is not done yet (dots on the tile). */
+    levelProgress?: { passed: number; total: number };
+    /** "levels", or "floors" for Number Tower. */
+    levelUnit?: "levels" | "floors";
     estMinutes?: number;
 }
 
@@ -267,6 +271,8 @@ function toRoadActivity(
     const done = isMapActivityCompleted(activity, progress);
     const quizScore = done && activity.activityId ? quizScores[activity.activityId] : undefined;
     const keepGoingLevels = done ? getMapActivityKeepGoingLevels(activity, progress) : null;
+    const levelProgress = done ? null : getMapActivityLevelProgress(activity, progress);
+    const levelUnit = getMapActivityLevelUnit(activity);
     return {
         id: activity.id,
         title: formatNextUpActivityTitle(activity.title),
@@ -277,7 +283,9 @@ function toRoadActivity(
         done,
         isNext: false,
         ...(quizScore ? { quizScore } : {}),
-        ...(keepGoingLevels ? { keepGoing: `${keepGoingLevels.passed} of ${keepGoingLevels.total} levels`, keepGoingLevels } : {}),
+        ...(keepGoingLevels ? { keepGoing: `${keepGoingLevels.passed} of ${keepGoingLevels.total} ${levelUnit}`, keepGoingLevels } : {}),
+        ...(levelProgress ? { levelProgress } : {}),
+        ...(keepGoingLevels || levelProgress ? { levelUnit } : {}),
     };
 }
 
