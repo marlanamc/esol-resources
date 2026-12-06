@@ -1159,12 +1159,12 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           },
           {
             "id": "bv-shorti-longe-review",
-            "activityId": "pron-mixed-review-map",
+            "activityId": "pron-which-word-week13",
             "slot": "required",
             "order": 3,
             "wrappedGame": true,
             "activityType": "pronunciation",
-            "title": "B vs V / Short i Long e Review"
+            "title": "Which Word? Short i, Long e, B and V"
           },
           {
             "id": "vocab-dec-w2-matching",

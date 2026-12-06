@@ -8,6 +8,8 @@ import { saveActivityProgress } from '@/lib/activityProgress';
 import { PointsToast } from '@/components/ui/PointsToast';
 import { getPronunciationActivityDescriptor } from '@/lib/pronunciation-activity';
 import { PRONUNCIATION_SENTENCE_LISTENING_SETS, sentenceAudioId } from '@/data/pronunciation-sentence-listening';
+import { isWhichWordContent } from '@/data/pronunciation-which-word';
+import WhichWordGame from '@/components/games/WhichWordGame';
 import type {
   PronunciationSentenceListeningContent,
   PronunciationSentenceListeningQuestion,
@@ -105,7 +107,24 @@ function getAvailableSets(content: PronunciationSentenceListeningContent) {
     .filter((entry): entry is { key: string; content: PronunciationSentenceListeningContent } => Boolean(entry));
 }
 
-export default function PronunciationSentenceListeningGame({ contentStr, activityId, assignmentId }: Props) {
+export default function PronunciationSentenceListeningGame(props: Props) {
+  // "Which word?" mode (sentence with a blank, pick the word you heard) shares
+  // the pronunciation-listening activity type, so points and routing are the same.
+  const whichWord = useMemo(() => {
+    try {
+      const parsed: unknown = JSON.parse(props.contentStr);
+      return isWhichWordContent(parsed) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }, [props.contentStr]);
+  if (whichWord) {
+    return <WhichWordGame content={whichWord} activityId={props.activityId} assignmentId={props.assignmentId} />;
+  }
+  return <SentenceListeningGame {...props} />;
+}
+
+function SentenceListeningGame({ contentStr, activityId, assignmentId }: Props) {
   const content = useMemo(() => safeParseContent(contentStr), [contentStr]);
   const availableSets = useMemo(() => (content ? getAvailableSets(content) : []), [content]);
   const descriptor = useMemo(
@@ -302,7 +321,7 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
 
       {/* ── MENU ── */}
       {state.phase === 'menu' ? (
-        <section className="rounded-2xl border border-slate-300/60 dark:border-slate-100/15 bg-[radial-gradient(circle_at_top,_rgba(191,219,254,0.65),_rgba(255,255,255,0.96)_40%,_rgba(241,245,249,0.98)_100%)] px-4 py-5 text-slate-950 dark:text-slate-50 shadow-lg sm:px-6 sm:py-6">
+        <section className="rounded-2xl border border-slate-300/60 dark:border-slate-100/15 bg-[radial-gradient(circle_at_top,_rgba(191,219,254,0.65),_rgba(255,255,255,0.96)_40%,_rgba(241,245,249,0.98)_100%)] dark:bg-none dark:bg-slate-100/5 px-4 py-5 text-slate-950 dark:text-slate-50 shadow-lg sm:px-6 sm:py-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
