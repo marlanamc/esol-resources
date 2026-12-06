@@ -95,3 +95,16 @@ describe("pronunciation labs on the Course Map", () => {
     for (const id of pronIds) expect(id).toMatch(/-map$/);
   });
 });
+
+describe("sentence listening audio", () => {
+  it("plays a single-set recording with the same text for every mixed-review sentence", async () => {
+    const { PRONUNCIATION_SENTENCE_LISTENING_SETS: sets, sentenceAudioId } = await import("@/data/pronunciation-sentence-listening");
+    const textById = new Map(Object.values(sets).flatMap((s) => s.sentences.map((q) => [q.id, q.audioPrompt] as const)));
+    for (const q of sets["mixed-review"].sentences) {
+      const audioId = sentenceAudioId(q);
+      expect(audioId.startsWith("mix-")).toBe(false);
+      expect(textById.get(audioId)).toBe(q.audioPrompt);
+    }
+    expect(sentenceAudioId(sets["b-v"].sentences[0])).toBe(sets["b-v"].sentences[0].id);
+  });
+});
