@@ -11,10 +11,14 @@
  * Content is copied from the library row, so run this after
  * prisma/seed-pronunciation-expansion.ts whenever lab content changes.
  *
+ * Also creates pron-which-word-week13 (Week 13 "Which word?" game: Short i vs
+ * Long e + B vs V), built from src/data/pronunciation-which-word.ts.
+ *
  * Usage: node --env-file=.env --import tsx scripts/course-map/sync-pronunciation-map-wrappers.ts
  */
 import { PrismaClient } from "@prisma/client";
 import { MAP } from "../../src/lib/content-kind";
+import { WHICH_WORD_WEEK13_CONTENT } from "../../src/data/pronunciation-which-word";
 
 const { requireSafeDbTarget } = require("../lib/require-safe-db-target");
 
@@ -61,6 +65,22 @@ async function main() {
     await prisma.activity.upsert({ where: { id }, update: fields, create: { id, ...fields } });
     console.log(`Synced ${id} (from ${source.id})`);
   }
+
+  const whichWordId = "pron-which-word-week13";
+  const whichWordFields = {
+    title: "Which Word? Short i, Long e, B and V",
+    description: "Hear a sentence and choose the word you heard: ship or sheep, boat or vote.",
+    type: "game",
+    ui: "pronunciation-listening",
+    category: "pronunciation",
+    level: "beginner",
+    content: JSON.stringify(WHICH_WORD_WEEK13_CONTENT),
+    isReleased: true,
+    contentKind: MAP,
+    createdBy: sources[0].createdBy,
+  };
+  await prisma.activity.upsert({ where: { id: whichWordId }, update: whichWordFields, create: { id: whichWordId, ...whichWordFields } });
+  console.log(`Synced ${whichWordId}`);
 }
 
 main()
