@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Winter Break Packet</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif; color: #000; background: #fff; font-size: 14px; line-height: 1.35; }
+.page { width: 8.5in; height: 11in; padding: 0.35in 0.5in 0.3in; display: flex; flex-direction: column; overflow: hidden; break-after: page; }
+@media screen { body { background: #e6e6e6; padding: 24px 0; } .page { background: #fff; margin: 0 auto 24px; box-shadow: 0 1px 4px rgba(0,0,0,.25); } }
+@media print { @page { size: letter portrait; margin: 0; } }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cb { display: inline-block; width: 15px; height: 15px; border: 1.5px solid #000; vertical-align: -2px; margin-right: 5px; flex: none; background: #fff; }
+.chip { border: 1.5px solid #000; padding: 0 7px; font-size: 13px; white-space: nowrap; }
+.chip.v { border-style: dashed; font-weight: bold; }
+.chip.hot { background: #000; color: #fff; font-weight: bold; }
+.plus { font-weight: bold; }
+
+.act { display: flex; flex-direction: column; }
+.act.full { flex: 1; min-height: 0; }
+.act.half { height: 5.05in; overflow: hidden; }
+.act.half + .act.half { border-top: 2.5px dashed #000; padding-top: 10px; margin-top: 8px; }
+
+.top { display: flex; align-items: stretch; gap: 12px; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 7px; }
+.daybadge { flex: none; background: #000; color: #fff; border-radius: 8px; padding: 3px 12px; text-align: center; line-height: 1.1; display: flex; flex-direction: column; justify-content: center; }
+.daybadge .d { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.daybadge .n { font-size: 24px; font-weight: bold; }
+.toptxt { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.toptxt .when { font-size: 14px; }
+.toptxt h1 { font-size: 24px; line-height: 1.1; }
+.gram { flex: none; text-align: right; display: flex; flex-direction: column; justify-content: center; }
+.gram b { font-size: 15px; }
+.gram .kind { font-size: 13px; }
+
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 8px; }
+.rule { border: 1.5px solid #000; padding: 4px 8px 5px; display: flex; flex-direction: column; gap: 4px; }
+.rule .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; font-weight: bold; }
+.rule .f { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.rule .ex { font-style: italic; font-size: 13px; }
+h2 { font-size: 15px; margin-bottom: 4px; }
+
+.models { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 8px; }
+.model { border: 2px solid #000; padding: 5px 10px 7px; }
+.model .who { font-size: 15px; font-weight: bold; }
+.model .ctx { font-size: 12px; font-style: italic; border-bottom: 1px solid #000; padding-bottom: 3px; margin-bottom: 4px; }
+.model p { font-size: 13.5px; line-height: 1.4; }
+.model p b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+
+.task { border: 2px solid #000; background: #000; color: #fff; padding: 4px 10px; font-size: 15px; }
+.taskbody { border: 2px solid #000; border-top: none; padding: 5px 10px 7px; margin-bottom: 4px; display: flex; flex-direction: column; }
+.full .taskbody { flex: 1; min-height: 0; }
+.cue { font-size: 13px; font-style: italic; margin-bottom: 3px; }
+.ideas { font-size: 13px; margin-bottom: 4px; }
+.starters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 2px; }
+.starters span { border: 1.5px dashed #000; border-radius: 12px; padding: 0 9px; font-size: 13px; font-weight: bold; }
+.write { background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 0.36in, #000 0.36in, #000 calc(0.36in + 1px)); background-size: 100% calc(0.36in + 1px); }
+.full .taskbody > .write:last-child { flex: 1; min-height: 0; }
+.write.short { margin-bottom: 2px; }
+
+.check { border: 1.5px dashed #000; padding: 4px 9px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 3px 14px; align-items: center; }
+.check .h { font-weight: bold; }
+.bottom { display: flex; gap: 8px; align-items: stretch; margin-top: auto; }
+.bottom .check { flex: 1; }
+.tnote { flex: none; width: 2.2in; height: 0.55in; border: 1.5px solid #000; padding: 2px 7px; font-size: 12px; }
+.foot { font-size: 10px; display: flex; justify-content: space-between; margin-top: 3px; }
+
+.lead { font-size: 14px; margin-bottom: 6px; }
+.lead.small { font-size: 13px; font-style: italic; }
+.vid { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 4px; }
+.qrbox { flex: none; width: 1.45in; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 2px solid #000; border-radius: 10px; padding: 6px; }
+.qrbox .qrsvg { width: 1.25in; height: 1.25in; }
+.qrbox span { font-size: 11px; text-align: center; font-weight: bold; }
+.appbox { flex: none; width: 1.05in; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.appbox img { width: 0.85in; height: 0.85in; border-radius: 0.2in; }
+.appbox span { font-size: 13px; font-weight: bold; }
+.astep { display: flex; gap: 8px; align-items: center; font-size: 14.5px; margin-bottom: 5px; }
+.qrbox.tiny { width: 1.25in; border-style: dashed; }
+.qrbox.tiny .qrsvg { width: 1.05in; height: 1.05in; }
+.vbody { flex: 1; display: flex; flex-direction: column; }
+.vintro { font-size: 14px; margin-bottom: 3px; }
+.vtip { font-size: 12.5px; font-style: italic; margin-bottom: 2px; }
+.vq { display: flex; gap: 6px; font-size: 14px; font-weight: bold; margin-top: 3px; }
+.vq .qn { flex: none; }
+.vq.talk { border-top: 1.5px dashed #000; padding-top: 4px; margin-top: 4px; }
+
+.huntwrap { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+.huntwrap table.hunt { flex: 1; }
+table.hunt { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 6px; }
+table.hunt th { background: #000; color: #fff; text-align: left; padding: 3px 8px; }
+table.hunt td { border: 1.5px solid #000; height: 0.45in; padding: 2px 8px; }
+table.hunt td.w { width: 1.35in; font-weight: bold; }
+table.hunt tr.ex td { font-style: italic; height: auto; padding: 4px 8px; }
+table.hunt.int td.w { width: 3.1in; font-weight: normal; }
+table.hunt.int td { height: 0.5in; }
+.receipt { flex: none; width: 2.25in; border: 1.5px solid #000; padding: 6px 9px; font-family: "Courier New", Courier, monospace; font-size: 11.5px; line-height: 1.3; background: #fafafa; }
+.receipt .rh { display: flex; flex-direction: column; align-items: center; margin-bottom: 4px; }
+.receipt .rh b { font-size: 14px; letter-spacing: .08em; }
+.receipt .rl { display: flex; justify-content: space-between; gap: 6px; }
+.receipt .rs { font-size: 10.5px; font-weight: bold; padding-left: 8px; }
+.receipt .rt { font-weight: bold; font-size: 13px; }
+.receipt .rdash { border-top: 1.5px dashed #000; margin: 3px 0; }
+.receipt .rf { text-align: center; font-size: 11px; margin-top: 2px; }
+.who-row { display: flex; gap: 8px; align-items: flex-end; font-weight: bold; margin-bottom: 6px; }
+.fillin { flex: 1; border-bottom: 1.5px solid #000; height: 20px; display: inline-block; min-width: 2in; }
+
+.textwrap { display: flex; gap: 16px; align-items: flex-start; }
+.phone { flex: none; width: 3.05in; border: 3px solid #000; border-radius: 30px; padding: 8px 8px 10px; position: relative; background: #fff; }
+.notch { width: 0.9in; height: 9px; background: #000; border-radius: 0 0 8px 8px; margin: -8px auto 4px; }
+.ph-head { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #999; padding: 0 4px 4px; }
+.ph-head .back { font-size: 20px; line-height: 1; }
+.ph-head .avatar { width: 22px; height: 22px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: bold; }
+.ph-head .pname { font-weight: bold; font-size: 14px; }
+.ph-body { display: flex; flex-direction: column; gap: 4px; padding: 4px 2px; }
+.stamp-t { text-align: center; font-size: 10px; color: #555; }
+.msg { display: flex; align-items: center; gap: 5px; }
+.msg p { background: #e6e6e6; border-radius: 14px 14px 14px 4px; padding: 3px 10px; font-size: 13px; line-height: 1.3; max-width: 2.45in; }
+.msg u, .fixex u { text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.mn { flex: none; width: 18px; height: 18px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: bold; }
+.ph-input { display: flex; justify-content: space-between; align-items: center; border: 1.2px solid #999; border-radius: 14px; padding: 2px 4px 2px 10px; font-size: 11px; color: #777; margin-top: 3px; }
+.ph-input .send { width: 18px; height: 18px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; font-size: 11px; }
+.fixcol { flex: 1; display: flex; flex-direction: column; }
+.fixhead { font-weight: bold; font-size: 14px; margin-bottom: 2px; }
+.fixhead.reply { margin-top: 8px; }
+.fixex { font-size: 13px; margin-bottom: 2px; }
+.fixrow { display: flex; align-items: flex-end; gap: 8px; height: 0.33in; }
+.fixrow .ln { flex: 1; border-bottom: 1px solid #000; height: 100%; }
+.fixrow .mn { margin-bottom: 3px; }
+.replybubble { border: 1.5px solid #000; border-radius: 16px 16px 4px 16px; height: 0.75in; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 0.34in, #bbb 0.34in, #bbb calc(0.34in + 1px)); }
+
+/* cover */
+.cover h1 { font-size: 34px; line-height: 1.05; }
+.cover .sub { font-size: 16px; font-style: italic; margin-top: 2px; }
+.name-row { display: flex; gap: 14px; align-items: flex-end; font-size: 18px; font-weight: bold; margin: 10px 0 10px; }
+.name-row .fill { flex: 1; border-bottom: 2px solid #000; height: 26px; }
+.prize { display: flex; gap: 14px; align-items: center; border: 3px solid #000; border-radius: 14px; padding: 8px 14px; margin-bottom: 10px; }
+.prize .peach { font-size: 44px; line-height: 1; }
+.prize b { font-size: 17px; display: block; }
+.prize span { font-size: 13.5px; }
+.how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 10px; }
+.how div { border: 1.5px solid #000; padding: 5px 8px; font-size: 13px; display: flex; gap: 7px; align-items: flex-start; }
+.how b.n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; font-size: 13px; }
+.cal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.cal div { border: 2px solid #000; padding: 4px 8px; display: flex; flex-direction: column; gap: 1px; }
+.cal div.extra { grid-column: span 2; border-style: dashed; }
+.cal .d { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; display: flex; justify-content: space-between; }
+.cal .t { font-size: 14.5px; font-weight: bold; line-height: 1.2; }
+.cal .g { font-size: 12px; }
+.bank { border: 2px solid #000; padding: 5px 10px; margin-bottom: 10px; }
+.bank p { font-size: 13px; margin-bottom: 2px; }
+table.verbs { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.verbs th, table.verbs td { border: 1.5px solid #000; padding: 1px 7px; text-align: left; }
+table.verbs th { background: #000; color: #fff; }
+.vwrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* postcard */
+.peach-bonus { display: flex; gap: 12px; align-items: center; border: 2px solid #000; border-radius: 10px; padding: 6px 10px; margin-bottom: 4px; }
+.qrbox.sm { width: 1.3in; border: none; padding: 0; }
+.qrbox.sm .qrsvg { width: 1.2in; height: 1.2in; }
+.pc .card { border: 2.5px solid #000; border-radius: 6px; display: grid; grid-template-columns: 1.45fr 1fr; margin-bottom: 8px; }
+.pc .cardl { padding: 8px 12px; border-right: 1.5px solid #000; display: flex; flex-direction: column; gap: 4px; }
+.pc .cardr { padding: 8px 12px; display: flex; flex-direction: column; gap: 10px; }
+.pc .sign { display: flex; gap: 8px; align-items: flex-end; font-weight: bold; }
+.stamp { align-self: flex-end; width: 0.95in; height: 1.1in; border: 2px dashed #000; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 34px; }
+.stamp span { font-size: 11px; font-weight: bold; letter-spacing: .1em; }
+.addr { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.addr span { border-bottom: 1px solid #000; padding-bottom: 2px; }
+.pcpic { flex: 1; border: 1.5px dashed #000; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; padding: 6px; font-size: 12px; font-style: italic; min-height: 1.6in; }
+.qline { display: flex; gap: 6px; align-items: flex-end; height: 0.36in; font-weight: bold; }
+.qline .ln { flex: 1; border-bottom: 1px solid #000; height: 100%; text-align: right; font-size: 18px; }
+</style></head><body><section class="page cover">
+  <h1>My Winter Break Packet</h1>
+  <div class="sub">10 days · 10 short activities · Wednesday, December 23 to Friday, January 1</div>
+  <div class="name-row">Name:<span class="fill"></span></div>
+  <div class="prize">
+    <div class="peach">🍑</div>
+    <div><b>Bring back your finished packet on Tuesday, January 5<br>and get a goody bag from Georgia!</b>
+    <span>Your teacher is going home to Athens, Georgia for the holidays. She will bring back a surprise for you.</span></div>
+  </div>
+  <h2>How it works</h2>
+  <div class="how">
+    <div><b class="n">1</b><span>Do <b>1 activity a day</b>. Most take 10 minutes.</span></div>
+    <div><b class="n">2</b><span>📱 = scan the QR code with your <b>phone camera</b>.</span></div>
+    <div><b class="n">3</b><span>✍️ = read Mandy and Kevin. Then write about <b>YOUR</b> life.</span></div>
+    <div><b class="n">4</b><span>Check the box when you finish. Mistakes are OK!</span></div>
+  </div>
+  <h2>My 10 days <span style="font-weight:normal;font-size:13px">(check the box when you finish)</span></h2>
+  <div class="cal"><div><span class="d"><span>Day 1 · Wed Dec 23</span><span class="cb"></span></span><span class="t">My Break Plans</span><span class="g">✍️ Writing</span></div><div><span class="d"><span>Day 2 · Thu Dec 24</span><span class="cb"></span></span><span class="t">Holidays Here and There</span><span class="g">✍️ Writing</span></div><div><span class="d"><span>Day 3 · Fri Dec 25</span><span class="cb"></span></span><span class="t">Snowflake Bentley</span><span class="g">📱 Watch</span></div><div><span class="d"><span>Day 4 · Sat Dec 26</span><span class="cb"></span></span><span class="t">Number Hunt</span><span class="g">🔢 Real life</span></div><div><span class="d"><span>Day 5 · Sun Dec 27</span><span class="cb"></span></span><span class="t">Fix Kevin's Texts</span><span class="g">🧩 Grammar</span></div><div><span class="d"><span>Day 6 · Mon Dec 28</span><span class="cb"></span></span><span class="t">How Long? Interview</span><span class="g">🗣️ Speaking</span></div><div><span class="d"><span>Day 7 · Tue Dec 29</span><span class="cb"></span></span><span class="t">Play in the App</span><span class="g">📱 App game</span></div><div><span class="d"><span>Day 8 · Wed Dec 30</span><span class="cb"></span></span><span class="t">A Winter Food I Love</span><span class="g">✍️ Writing</span></div><div><span class="d"><span>Day 9 · Thu Dec 31</span><span class="cb"></span></span><span class="t">New Year Around the World</span><span class="g">📱 Watch</span></div><div><span class="d"><span>Day 10 · Fri Jan 1</span><span class="cb"></span></span><span class="t">Hello, 2027!</span><span class="g">✍️ Writing</span></div><div class="extra"><span class="d"><span>Sat Jan 2 – Mon Jan 4</span><span class="cb"></span></span><span class="t">Catch-up + Bonus</span><span class="g">A postcard to Georgia</span></div></div>
+  <h2>Winter word bank</h2>
+  <div class="bank"><p><b>Holidays:</b> Christmas Eve · Christmas Day · New Year's Eve · New Year's Day · a holiday from my country</p><p><b>Winter:</b> snow · ice · a snowstorm · boots · gloves · a scarf · hot chocolate · soup · the heat is on</p><p><b>Things to do:</b> rest · sleep late · visit · cook · bake · shop the sales · watch movies · make a video call</p><p><b>Feelings:</b> relaxed · busy · tired · happy · excited · homesick · lonely · thankful · hopeful</p></div>
+  <h2>Verbs you will use</h2>
+  <div class="vwrap"><table class="verbs"><tr><th>V1</th><th>V2</th><th>V3</th></tr><tr><td>eat</td><td>ate</td><td>eaten</td></tr><tr><td>make</td><td>made</td><td>made</td></tr><tr><td>buy</td><td>bought</td><td>bought</td></tr><tr><td>go</td><td>went</td><td>gone</td></tr><tr><td>see</td><td>saw</td><td>seen</td></tr><tr><td>give</td><td>gave</td><td>given</td></tr></table><table class="verbs"><tr><th>V1</th><th>V2</th><th>V3</th></tr><tr><td>have</td><td>had</td><td>had</td></tr><tr><td>know</td><td>knew</td><td>known</td></tr><tr><td>live</td><td>lived</td><td>lived</td></tr><tr><td>work</td><td>worked</td><td>worked</td></tr><tr><td>celebrate</td><td>celebrated</td><td>celebrated</td></tr><tr><td>watch</td><td>watched</td><td>watched</td></tr></table></div><div style="flex:1"></div><div class="foot"><span>ESOL 3 · Winter Break Packet</span><span>Page 1 of 8 · Bring it back Tuesday, January 5 for your goody bag!</span></div></section><section class="page "><div class="act full">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">1</span></div>
+    <div class="toptxt"><span class="when">Wednesday, Dec 23</span><h1>My Break Plans</h1></div>
+    <div class="gram"><span class="kind">✍️ Writing</span><b>Will · Won't · If</b></div>
+  </div>
+  <div class="rules"><div class="rule"><span class="lbl">a plan</span><span class="f"><span class="chip hot">will</span><span class="plus">+</span><span class="chip v">V1</span></span><span class="ex">I will sleep late on Friday.</span></div><div class="rule"><span class="lbl">not a plan</span><span class="f"><span class="chip hot">won't</span><span class="plus">+</span><span class="chip v">V1</span></span><span class="ex">I won't go to work.</span></div><div class="rule"><span class="lbl">maybe</span><span class="f"><span class="chip hot">If</span><span class="plus">+</span><span class="chip v">V1 / V1-s</span><span class="plus">+</span><span class="chip">, … will</span><span class="plus">+</span><span class="chip v">V1</span></span><span class="ex">If it snows, we will stay home.</span></div></div>
+  <h2>Read the models. Two people, two different answers.</h2>
+  <div class="models"><div class="model"><div class="who">Mandy</div><div class="ctx">Ten days off with her family</div><p>My break starts today! Tomorrow I <b>will cook</b> a big dinner for my family. On Friday, I <b>will sleep</b> late. I <b>won't go</b> back to work until January 4th. <b>If</b> it <b>snows</b>, my kids <b>will build</b> a snowman. <b>If</b> I <b>have</b> time, I <b>will finish</b> this packet!</p></div><div class="model"><div class="who">Kevin</div><div class="ctx">Works most days. No trip this year.</div><p>I <b>won't have</b> a long break. I <b>will work</b> at the food pantry most days. On my days off, I <b>will watch</b> movies and rest. On December 31st, I <b>will call</b> my family back home. <b>If</b> I <b>save</b> money, I <b>will buy</b> new boots.</p></div></div>
+  <div class="task">Write about <b>YOUR</b> break. What <b>will</b> you do? What <b>won't</b> you do? <b>You make up the "if" part!</b></div>
+  <div class="taskbody">
+    <div class="cue">Working a lot? Write about your work days and your days off.</div>
+    <div class="ideas"><b>Ideas:</b> rest · sleep late · cook · visit friends · work · clean · shop · watch movies · call my family · study English</div>
+    <div class="starters"><span>This week, I will ___.</span><span>I won't ___.</span><span>On December 31st, I will ___.</span><span>If ___, I will ___.</span></div>
+    <div class="write"></div>
+  </div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span>will + <b>V1</b></span><span><span class="cb"></span>won't + <b>V1</b></span><span><span class="cb"></span>If ___, ___ will</span><span><span class="cb"></span>5+ sentences</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div class="foot"><span>ESOL 3 · Winter Break Packet</span><span>Page 2 of 8 · Bring it back Tuesday, January 5 for your goody bag!</span></div></section><section class="page "><div class="act full">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">2</span></div>
+    <div class="toptxt"><span class="when">Thursday, Dec 24 · Christmas Eve</span><h1>Holidays Here and There</h1></div>
+    <div class="gram"><span class="kind">✍️ Writing</span><b>Comparatives</b></div>
+  </div>
+  <div class="rules"><div class="rule"><span class="lbl">short words</span><span class="f"><span class="chip">adjective + -er</span><span class="plus">+</span><span class="chip hot">than</span></span><span class="ex">Boston is colder than my country.</span></div><div class="rule"><span class="lbl">long words</span><span class="f"><span class="chip hot">more</span><span class="plus">+</span><span class="chip">adjective</span><span class="plus">+</span><span class="chip hot">than</span></span><span class="ex">Food here is more expensive.</span></div><div class="rule"><span class="lbl">special</span><span class="f"><span class="chip">good ➜ better</span><span class="plus">+</span><span class="chip">bad ➜ worse</span></span><span class="ex">My mom's food is better!</span></div></div>
+  <h2>Read the models. Two people, two different answers.</h2>
+  <div class="models"><div class="model"><div class="who">Mandy</div><div class="ctx">Christmas Eve at home with her kids</div><p>Tonight is Christmas Eve! In my country, Christmas is <b>warmer than</b> here. The parties are <b>louder</b> and <b>longer</b>. We dance in the street! Here, Christmas is <b>quieter</b>, but the lights are <b>more beautiful</b>. Food here is <b>more expensive than</b> in my country. My kids like Christmas here <b>better</b> because they love the snow.</p></div><div class="model"><div class="who">Kevin</div><div class="ctx">Working tonight. His favorite holiday is New Year's Eve.</div><p>I am working tonight, so Christmas Eve is quiet for me. In my country, Christmas Eve is <b>more important than</b> Christmas Day. We eat tamales at midnight. Here, Christmas Day is <b>bigger</b>. But my favorite holiday is New Year's Eve. It is <b>happier</b> and <b>louder than</b> Christmas, and the fireworks are <b>better</b>!</p></div></div>
+  <div class="task">How do <b>YOU</b> spend this holiday? Compare a holiday <b>here</b> and in <b>your country</b>.</div>
+  <div class="taskbody">
+    <div class="cue">No Christmas for you? No problem. Write about your <b>favorite holiday</b>. When is it? What do you do? Compare it here and there.</div>
+    <div class="ideas"><b>Ideas:</b> colder · warmer · bigger · smaller · louder · quieter · busier · more expensive · more beautiful · more important · better · worse</div>
+    <div class="starters"><span>On Christmas, I usually ___.</span><span>My favorite holiday is ___ because ___.</span><span>In my country, ___ is ___er than here.</span><span>Here, ___ is more ___.</span></div>
+    <div class="write"></div>
+  </div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span>-er than</span><span><span class="cb"></span>more ___ than</span><span><span class="cb"></span>better / worse</span><span><span class="cb"></span>5+ sentences</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div class="foot"><span>ESOL 3 · Winter Break Packet</span><span>Page 3 of 8 · Bring it back Tuesday, January 5 for your goody bag!</span></div></section><section class="page "><div class="act half">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">3</span></div>
+    <div class="toptxt"><span class="when">Friday, Dec 25 · Christmas Day</span><h1>Snowflake Bentley</h1></div>
+    <div class="gram"><span class="kind">📱 Watch</span><b>4-minute video</b></div>
+  </div>
+  <div class="vid">
+    <div class="qrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="qrsvg" shape-rendering="crispEdges" ><path class="qrline" stroke="#000" d="M4 4.5h7m3 0h1m3 0h1m1 0h1m1 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h2m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h2m2 0h1m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h4m2 0h1m5 0h1m1 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m-24 1h1m1 0h4m1 0h2m4 0h1m1 0h2m1 0h1m5 0h2m1 0h2m1 0h1m-31 1h3m5 0h2m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m4 0h3m-30 1h1m1 0h1m2 0h3m1 0h4m3 0h2m1 0h1m2 0h4m1 0h5m-33 1h2m1 0h1m3 0h2m3 0h1m2 0h3m1 0h2m1 0h1m3 0h2m2 0h3m-33 1h2m1 0h1m1 0h3m2 0h1m2 0h2m2 0h2m1 0h1m4 0h2m5 0h1m-33 1h1m3 0h1m3 0h1m1 0h4m1 0h1m3 0h2m2 0h2m2 0h1m2 0h1m-31 1h2m1 0h1m1 0h2m2 0h1m9 0h3m4 0h1m2 0h2m-28 1h1m5 0h3m2 0h3m1 0h2m5 0h1m1 0h1m1 0h2m1 0h1m-33 1h4m2 0h1m4 0h5m4 0h1m1 0h7m-28 1h1m2 0h1m2 0h1m2 0h4m1 0h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h3m-33 1h1m2 0h1m2 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h3m2 0h2m2 0h1m1 0h3m-31 1h3m2 0h4m1 0h5m2 0h1m1 0h2m8 0h1m2 0h1m-33 1h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h2m4 0h1m2 0h1m2 0h1m2 0h3m-31 1h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h4m1 0h1m2 0h3m1 0h3m1 0h4m-33 1h1m1 0h1m1 0h2m2 0h3m1 0h1m3 0h1m5 0h1m2 0h2m3 0h3m-33 1h2m1 0h2m1 0h1m1 0h1m1 0h6m1 0h4m3 0h6m1 0h1m-24 1h1m3 0h1m2 0h1m1 0h1m3 0h4m3 0h1m1 0h2m-32 1h7m2 0h2m2 0h1m1 0h1m2 0h2m2 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m2 0h3m3 0h3m2 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h9m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h3m3 0h7m4 0h1m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h2m-33 1h1m5 0h1m1 0h3m4 0h2m1 0h1m1 0h1m1 0h1m1 0h9m-33 1h7m2 0h2m3 0h1m1 0h1m1 0h2m3 0h2m2 0h2"/></svg><span>Scan with your phone camera</span></div>
+    <div class="vbody">
+      <p class="vintro">Merry Christmas! Is it snowing today? Meet Wilson Bentley, a farmer from Vermont. He took the <b>first photo of a snowflake</b> in history!</p>
+      <p class="vtip"><b>Tip:</b> Turn on captions (CC). Watch 2 times!</p>
+      <div class="vq"><span class="qn">1.</span><span class="qt">What did Bentley's mother give him when he was about 15?</span></div><div class="write short" style="height:calc(1 * (0.36in + 1px))"></div><div class="vq"><span class="qn">2.</span><span class="qt">How much did his camera cost in 1882? Write it in words.</span></div><div class="write short" style="height:calc(1 * (0.36in + 1px))"></div><div class="vq"><span class="qn">3.</span><span class="qt">When did he take his first good snowflake photo? Write the date.</span></div><div class="write short" style="height:calc(1 * (0.36in + 1px))"></div>
+    </div>
+  </div>
+  <div class="vq talk"><span class="qn">★</span><span class="qt">Do you like snow? Why or why not? What do you do on a snowy day?</span></div>
+  <div class="write short" style="height:calc(2 * (0.36in + 1px))"></div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span>I watched it 2 times</span><span><span class="cb"></span>I answered in sentences</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div class="act half">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">4</span></div>
+    <div class="toptxt"><span class="when">Saturday, Dec 26</span><h1>Number Hunt</h1></div>
+    <div class="gram"><span class="kind">🔢 Real life</span><b>Numbers in words</b></div>
+  </div>
+  <p class="lead">After Christmas, stores have big sales! Read this receipt. Find the numbers. Write them in <b>words</b>. <i>Have a real receipt? You can use it too!</i></p>
+  <div class="huntwrap">
+  <div class="receipt">
+    <div class="rh"><b>CORNER MARKET</b><span>1475 Washington Street</span><span>Boston, MA 02118</span><span>(617) 555-0193</span></div>
+    <div class="rl"><span>12/26/2026</span><span>2:45 PM</span></div>
+    <div class="rdash"></div>
+    <div class="rl"><span>Winter coat</span><span>89.99</span></div><div class="rs">SALE 40% OFF</div><div class="rl"><span>Gloves</span><span>12.50</span></div><div class="rl"><span>Rice, 20 lb bag</span><span>18.75</span></div><div class="rl"><span>55-inch TV</span><span>1,199.00</span></div>
+    <div class="rdash"></div>
+    <div class="rl"><span>Subtotal</span><span>1,320.24</span></div>
+    <div class="rl"><span>Tax 6.25%</span><span>74.94</span></div>
+    <div class="rl rt"><span>TOTAL</span><span>$1,395.18</span></div>
+    <div class="rdash"></div>
+    <div class="rf">You saved $60.00 today!<br>Happy New Year!</div>
+  </div>
+  <table class="hunt">
+    <tr><th>Find…</th><th style="width:0.95in">Number</th><th>In words</th></tr>
+    <tr class="ex"><td class="w">example: the gloves</td><td>$12.50</td><td>twelve fifty</td></tr>
+    <tr><td class="w">the date</td><td></td><td></td></tr><tr><td class="w">the phone number</td><td></td><td></td></tr><tr><td class="w">the address (house number)</td><td></td><td></td></tr><tr><td class="w">a percent (%)</td><td></td><td></td></tr><tr><td class="w">the total (1,000+)</td><td></td><td></td></tr>
+  </table>
+  </div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span>hyphens: twenty-six</span><span><span class="cb"></span>phone numbers one by one</span><span><span class="cb"></span>no "and" inside numbers</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div style="flex:1"></div><div class="foot"><span>ESOL 3 · Winter Break Packet</span><span>Page 4 of 8 · Bring it back Tuesday, January 5 for your goody bag!</span></div></section><section class="page "><div class="act half">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">5</span></div>
+    <div class="toptxt"><span class="when">Sunday, Dec 27</span><h1>Fix Kevin's Texts</h1></div>
+    <div class="gram"><span class="kind">🧩 Grammar</span><b>Fall grammar review</b></div>
+  </div>
+  <p class="lead">Kevin sent you 6 texts. Each one has <b>1 mistake</b> (underlined). Write the correct words.</p>
+  <div class="textwrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="ph-head"><span class="back">‹</span><span class="avatar">K</span><span class="pname">Kevin</span></div>
+      <div class="ph-body"><div class="stamp-t">Sunday</div><div class="msg"><span class="mn">1</span><p>Hi! I have <u>went</u> to the store today.</p></div><div class="stamp-t">10:02 AM</div><div class="msg"><span class="mn">2</span><p>My sister <u>live</u> in New York.</p></div><div class="msg"><span class="mn">3</span><p>She has lived there <u>since</u> three years.</p></div><div class="msg"><span class="mn">4</span><p>Yesterday we <u>eat</u> tamales together.</p></div><div class="stamp-t">10:05 AM</div><div class="msg"><span class="mn">5</span><p>New York is <u>more cold</u> than Boston!</p></div><div class="msg"><span class="mn">6</span><p>I should <u>to buy</u> a new coat.</p></div></div>
+      <div class="ph-input"><span>Text message</span><span class="send">↑</span></div>
+    </div>
+    <div class="fixcol">
+      <div class="fixhead">Fix it! Write the correct words.</div>
+      <div class="fixex"><i>Example:</i> &nbsp;I <u>goed</u> home. ➜ <b>went</b></div>
+      <div class="fixrow"><span class="mn">1</span><span class="ln"></span></div><div class="fixrow"><span class="mn">2</span><span class="ln"></span></div><div class="fixrow"><span class="mn">3</span><span class="ln"></span></div><div class="fixrow"><span class="mn">4</span><span class="ln"></span></div><div class="fixrow"><span class="mn">5</span><span class="ln"></span></div><div class="fixrow"><span class="mn">6</span><span class="ln"></span></div>
+      <div class="fixhead reply">★ Text Kevin back! 1–2 sentences about your break.</div>
+      <div class="replybubble"></div>
+    </div>
+  </div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span>6 fixes</span><span><span class="cb"></span>1 text back</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div class="act half">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">6</span></div>
+    <div class="toptxt"><span class="when">Monday, Dec 28</span><h1>How Long? Interview</h1></div>
+    <div class="gram"><span class="kind">🗣️ Speaking</span><b>for · since</b></div>
+  </div>
+  <p class="lead">Talk to someone <b>in English</b>: a family member, a neighbor, a coworker, or call a classmate! Ask 3 questions. Write their answers as sentences with <b>for</b> or <b>since</b>.</p>
+  <p class="who-row">I talked to: <span class="fillin"></span></p>
+  <table class="hunt int">
+    <tr><th>Ask</th><th>Write the answer (he / she has + V3…)</th></tr>
+    <tr class="ex"><td class="w">example: How long have you lived in Boston?</td><td>My neighbor has lived in Boston for ten years.</td></tr>
+    <tr><td class="w">How long have you lived <b>at your address</b>?</td><td></td></tr><tr><td class="w">How long have you <b>worked</b> at your job? / <b>had</b> your phone?</td><td></td></tr><tr><td class="w">How long have you <b>known</b> your best friend?</td><td></td></tr>
+  </table>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span>for + how much time</span><span><span class="cb"></span>since + start point</span><span><span class="cb"></span>has + <b>V3</b></span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div style="flex:1"></div><div class="foot"><span>ESOL 3 · Winter Break Packet</span><span>Page 5 of 8 · Bring it back Tuesday, January 5 for your goody bag!</span></div></section><section class="page "><div class="act half">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">7</span></div>
+    <div class="toptxt"><span class="when">Tuesday, Dec 29</span><h1>It's Tuesday! Play in the App</h1></div>
+    <div class="gram"><span class="kind">📱 App game</span><b>Number Tower</b></div>
+  </div>
+  <div class="vid">
+    <div class="appbox"><img src="data:image/png;base64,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" alt="My ESOL app icon"><span>My ESOL</span></div>
+    <div class="vbody">
+      <p class="vintro">No class today, so play at home!</p>
+      <div class="astep"><span class="mn">1</span><span>Tap the <b>My ESOL</b> app on your home screen.</span></div><div class="astep"><span class="mn">2</span><span>Tap <b>☰</b> (menu) ➜ <b>Course Map</b>.</span></div><div class="astep"><span class="mn">3</span><span>Go back to <b>Week 12 · Spending + Budgeting</b>.</span></div><div class="astep"><span class="mn">4</span><span>Tap <b>Number Tower</b>. Play! You earn points.</span></div>
+    </div>
+    <div class="qrbox tiny"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="qrsvg" shape-rendering="crispEdges" ><path class="qrline" stroke="#000" d="M4 4.5h7m2 0h1m1 0h3m4 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h2m1 0h2m1 0h3m4 0h1m1 0h2m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h2m6 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m4 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m1 0h1m4 0h5m3 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h1m2 0h1m2 0h2m4 0h2m-24 1h3m1 0h2m2 0h1m3 0h7m1 0h1m1 0h1m6 0h2m-32 1h5m2 0h5m1 0h2m1 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h5m1 0h1m1 0h1m2 0h5m1 0h1m2 0h1m1 0h8m1 0h2m-33 1h1m2 0h1m4 0h3m2 0h3m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-30 1h1m1 0h1m2 0h4m4 0h1m1 0h2m1 0h2m2 0h1m1 0h2m2 0h2m-28 1h2m1 0h1m1 0h2m3 0h1m2 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-30 1h1m2 0h2m1 0h3m1 0h5m2 0h4m1 0h1m1 0h5m-28 1h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h4m2 0h6m-30 1h1m3 0h2m2 0h2m3 0h1m5 0h7m1 0h1m1 0h1m-31 1h2m1 0h3m1 0h4m2 0h1m1 0h1m1 0h2m3 0h5m1 0h2m1 0h2m-33 1h4m2 0h1m2 0h3m2 0h3m3 0h1m5 0h3m1 0h2m-32 1h1m2 0h2m6 0h4m2 0h1m1 0h2m2 0h4m1 0h1m2 0h1m-31 1h1m1 0h1m2 0h3m4 0h1m1 0h1m1 0h1m1 0h4m1 0h2m3 0h2m1 0h1m-33 1h3m2 0h1m2 0h2m3 0h2m1 0h5m2 0h1m2 0h1m2 0h2m1 0h1m-31 1h1m2 0h3m1 0h1m1 0h2m2 0h1m2 0h1m3 0h2m1 0h1m2 0h2m1 0h2m-32 1h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m3 0h1m1 0h1m1 0h3m2 0h3m-30 1h1m1 0h3m1 0h1m1 0h7m1 0h2m1 0h2m1 0h7m2 0h2m-25 1h1m1 0h3m2 0h2m2 0h1m1 0h1m1 0h2m3 0h2m-30 1h7m2 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h4m3 0h4m-32 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m3 0h9m1 0h2m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h2m3 0h2m2 0h1m2 0h1m3 0h1m2 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m2 0h1m3 0h3m1 0h2m-31 1h1m5 0h1m1 0h1m7 0h3m3 0h4m1 0h2m3 0h1m-33 1h7m2 0h1m1 0h4m1 0h2m1 0h3m1 0h1m2 0h1m1 0h3"/></svg><span>No app? Scan here.</span></div>
+  </div>
+  <div class="vq"><span class="qn">1.</span><span class="qt">What floor did you get to?</span></div><div class="write short" style="height:calc(1 * (0.36in + 1px))"></div>
+  <div class="vq"><span class="qn">2.</span><span class="qt">Write 3 numbers from the game in words.</span></div><div class="write short" style="height:calc(3 * (0.36in + 1px))"></div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span>I played 10+ minutes</span><span><span class="cb"></span>3 numbers in words</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div class="act half">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">8</span></div>
+    <div class="toptxt"><span class="when">Wednesday, Dec 30</span><h1>A Winter Food I Love</h1></div>
+    <div class="gram"><span class="kind">✍️ Writing</span><b>V1 · V1-s · V2</b></div>
+  </div>
+  <div class="models"><div class="model"><div class="who">Mandy</div><div class="ctx">Chicken soup</div><p>My favorite winter food is chicken soup. My mother always <b>made</b> it when it <b>was</b> cold. Now I <b>make</b> it every Sunday. It <b>has</b> rice, carrots, and a lot of garlic.</p></div><div class="model"><div class="who">Kevin</div><div class="ctx">Hot chocolate</div><p>I love hot chocolate with cinnamon. My grandmother <b>made</b> it every December. Now I <b>buy</b> it at the store, but hers <b>was</b> better!</p></div></div>
+  <div class="task">What is <b>YOUR</b> favorite winter or holiday food? Who made it? Who makes it now?</div>
+  <div class="taskbody">
+    <div class="starters"><span>My favorite winter food is ___.</span><span>My ___ made it ___.</span><span>Now I ___.</span><span>It has ___.</span></div>
+    <div class="write" style="height:calc(4 * (0.36in + 1px))"></div>
+  </div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span><b>V2</b> for the past</span><span><span class="cb"></span><b>V1 / V1-s</b> for now</span><span><span class="cb"></span>4+ sentences</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div style="flex:1"></div><div class="foot"><span>ESOL 3 · Winter Break Packet</span><span>Page 6 of 8 · Bring it back Tuesday, January 5 for your goody bag!</span></div></section><section class="page "><div class="act half">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">9</span></div>
+    <div class="toptxt"><span class="when">Thursday, Dec 31 · New Year's Eve</span><h1>New Year Around the World</h1></div>
+    <div class="gram"><span class="kind">📱 Watch</span><b>4-minute video</b></div>
+  </div>
+  <div class="vid">
+    <div class="qrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="qrsvg" shape-rendering="crispEdges" ><path class="qrline" stroke="#000" d="M4 4.5h7m2 0h2m3 0h1m1 0h1m1 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m6 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h4m1 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m10 0h4m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h2m1 0h1m2 0h1m5 0h1m1 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h5m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m-24 1h1m1 0h4m1 0h2m4 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h2m1 0h1m-32 1h4m6 0h1m2 0h1m1 0h2m1 0h2m3 0h1m4 0h3m-31 1h1m2 0h1m1 0h4m2 0h2m4 0h2m1 0h1m2 0h4m1 0h5m-30 1h3m1 0h4m1 0h1m1 0h4m1 0h2m1 0h1m3 0h2m2 0h3m-33 1h2m4 0h2m1 0h1m7 0h2m1 0h2m2 0h3m5 0h1m-33 1h5m5 0h2m1 0h3m3 0h2m1 0h2m3 0h1m2 0h1m-31 1h2m1 0h1m1 0h5m1 0h1m4 0h1m2 0h3m2 0h1m1 0h1m2 0h2m-29 1h1m5 0h3m3 0h1m3 0h1m4 0h3m1 0h1m1 0h2m1 0h1m-33 1h4m2 0h1m4 0h4m5 0h1m1 0h7m-28 1h1m5 0h1m1 0h4m2 0h1m2 0h2m1 0h1m2 0h3m1 0h1m1 0h3m-33 1h1m2 0h2m1 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h3m3 0h1m1 0h2m1 0h1m-30 1h2m2 0h1m2 0h1m4 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m-29 1h2m2 0h6m2 0h1m1 0h1m2 0h1m5 0h1m3 0h1m2 0h1m-33 1h2m2 0h2m3 0h2m2 0h4m5 0h4m2 0h3m-31 1h1m2 0h1m2 0h1m3 0h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h3m1 0h4m-33 1h1m1 0h4m1 0h4m4 0h2m5 0h1m2 0h2m3 0h3m-33 1h2m1 0h2m1 0h3m1 0h5m2 0h4m2 0h7m1 0h1m-24 1h2m2 0h2m1 0h1m6 0h3m3 0h1m1 0h2m-32 1h7m2 0h2m4 0h1m1 0h3m3 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m3 0h2m3 0h1m1 0h2m2 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m6 0h6m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h3m5 0h1m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h2m-33 1h1m5 0h1m1 0h4m3 0h1m2 0h1m3 0h1m1 0h9m-33 1h7m2 0h3m2 0h1m1 0h1m1 0h2m3 0h2m1 0h3"/></svg><span>Scan with your phone camera</span></div>
+    <div class="vbody">
+      <p class="vintro">Happy New Year's Eve! Two TV hosts talk about fun New Year traditions in other countries. They talk fast, so watch 2 times.</p>
+      <p class="vtip"><b>Tip:</b> Turn on captions (CC). Watch 2 times!</p>
+      <div class="vq"><span class="qn">1.</span><span class="qt">In Spain, how many grapes do people eat at midnight? Why?</span></div><div class="write short" style="height:calc(1 * (0.36in + 1px))"></div><div class="vq"><span class="qn">2.</span><span class="qt">In Ecuador, what do people do with an empty suitcase? Why?</span></div><div class="write short" style="height:calc(1 * (0.36in + 1px))"></div><div class="vq"><span class="qn">3.</span><span class="qt">In Denmark, what do people break on their friends' front steps?</span></div><div class="write short" style="height:calc(1 * (0.36in + 1px))"></div>
+    </div>
+  </div>
+  <div class="vq talk"><span class="qn">★</span><span class="qt">What do people do on New Year's Eve in your country? What will you do tonight?</span></div>
+  <div class="write short" style="height:calc(2 * (0.36in + 1px))"></div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span>I watched it 2 times</span><span><span class="cb"></span>I answered in sentences</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div class="act half">
+  <div class="top">
+    <div class="daybadge"><span class="d">Day</span><span class="n">10</span></div>
+    <div class="toptxt"><span class="when">Friday, Jan 1 · New Year's Day</span><h1>Hello, 2027!</h1></div>
+    <div class="gram"><span class="kind">✍️ Writing</span><b>will + because</b></div>
+  </div>
+  <div class="models"><div class="model"><div class="who">Mandy</div><div class="ctx">Goals for her family</div><p>In 2027, I <b>will walk</b> every morning <b>because</b> I want more energy. I <b>will speak</b> English at my kids' school. This fall, I <b>learned</b> for and since!</p></div><div class="model"><div class="who">Kevin</div><div class="ctx">Goals for work</div><p>In 2027, I <b>will save</b> $50 every month <b>because</b> I want to visit my mom. I <b>will practice</b> English at work. This fall, I <b>learned</b> a lot of new verbs.</p></div></div>
+  <div class="task">Write 3 goals for <b>YOUR</b> 2027 + 1 thing you learned this fall. <b>Your goals, your life!</b></div>
+  <div class="taskbody">
+    <div class="starters"><span>In 2027, I will ___ because ___.</span><span>I won't ___.</span><span>This fall, I learned ___.</span></div>
+    <div class="write" style="height:calc(4 * (0.36in + 1px))"></div>
+  </div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span>will + <b>V1</b></span><span><span class="cb"></span>because</span><span><span class="cb"></span>1 thing I learned (<b>V2</b>)</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div style="flex:1"></div><div class="foot"><span>ESOL 3 · Winter Break Packet</span><span>Page 7 of 8 · Bring it back Tuesday, January 5 for your goody bag!</span></div></section><section class="page "><div class="act full pc">
+  <div class="top">
+    <div class="daybadge"><span class="d">Bonus</span><span class="n">★</span></div>
+    <div class="toptxt"><span class="when">Sat Jan 2 – Mon Jan 4 · catch-up days</span><h1>A Postcard to Georgia</h1></div>
+    <div class="gram"><span class="kind">✍️ Writing</span><b>V2 · will</b></div>
+  </div>
+  <p class="lead">Your teacher is in <b>Athens, Georgia</b> for the holidays. Write her a postcard about <b>YOUR</b> break! What did you do (<b>V2</b>)? What will you do in January (<b>will</b>)?</p>
+  <p class="lead small">Missed a day? These are catch-up days. Finish that day first, then write your postcard.</p>
+  <div class="card">
+    <div class="cardl">
+      <div class="starters"><span>Dear Teacher,</span><span>My break was ___.</span><span>I ___ (V2).</span><span>In January, I will ___.</span><span>Have you ___?</span></div>
+      <div class="write" style="height:calc(9 * (0.36in + 1px))"></div>
+      <p class="sign">From: <span class="fillin"></span></p>
+    </div>
+    <div class="cardr">
+      <div class="stamp">🍑<span>GEORGIA</span></div>
+      <div class="addr"><span>To: My English Teacher</span><span>Athens, Georgia</span><span>U.S.A.</span></div>
+      <div class="pcpic"><span>Draw something from <b>your</b> break here!</span></div>
+    </div>
+  </div>
+  <div class="peach-bonus">
+    <div class="qrbox sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="qrsvg" shape-rendering="crispEdges" ><path class="qrline" stroke="#000" d="M4 4.5h7m2 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h2m1 0h1m1 0h1m1 0h2m1 0h1m6 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h2m3 0h1m1 0h3m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m3 0h4m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h5m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h4m2 0h1m1 0h4m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m2 0h3m2 0h1m2 0h1m-24 1h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h5m1 0h1m1 0h2m1 0h1m-31 1h1m1 0h3m2 0h1m7 0h1m2 0h1m3 0h2m1 0h1m3 0h3m-32 1h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m3 0h3m1 0h1m3 0h1m1 0h1m-32 1h2m2 0h2m1 0h4m5 0h6m2 0h1m1 0h1m4 0h2m-33 1h1m3 0h1m1 0h3m2 0h2m2 0h1m2 0h1m1 0h1m1 0h2m1 0h5m2 0h1m-33 1h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m3 0h2m6 0h1m2 0h1m-29 1h1m3 0h2m1 0h1m2 0h2m2 0h3m2 0h1m1 0h4m4 0h1m-32 1h1m1 0h2m1 0h1m1 0h1m2 0h2m3 0h3m2 0h2m2 0h3m-27 1h1m1 0h1m2 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m1 0h1m2 0h1m2 0h2m2 0h5m1 0h1m1 0h1m1 0h3m4 0h2m-29 1h3m1 0h2m1 0h3m3 0h1m2 0h1m1 0h1m2 0h5m1 0h1m1 0h1m-30 1h1m1 0h2m2 0h1m2 0h4m1 0h2m2 0h2m2 0h2m1 0h1m3 0h2m-33 1h1m4 0h3m3 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h4m-30 1h1m1 0h1m2 0h1m1 0h3m5 0h1m4 0h1m1 0h1m6 0h3m-29 1h2m1 0h1m4 0h1m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h3m2 0h1m1 0h3m3 0h1m1 0h1m2 0h3m1 0h3m3 0h2m-33 1h3m2 0h2m1 0h2m2 0h5m1 0h11m2 0h1m-24 1h2m2 0h1m2 0h1m5 0h4m3 0h1m1 0h2m-32 1h7m2 0h7m1 0h2m2 0h2m1 0h1m1 0h1m1 0h2m-30 1h1m5 0h1m4 0h1m3 0h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h4m1 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m4 0h2m3 0h1m2 0h3m1 0h2m-32 1h1m1 0h3m1 0h1m2 0h2m2 0h2m2 0h2m1 0h2m3 0h4m1 0h1m-31 1h1m5 0h1m1 0h1m2 0h1m1 0h5m1 0h1m1 0h1m4 0h1m-27 1h7m8 0h1m2 0h8m6 0h1"/></svg><span>2-minute video</span></div>
+    <div class="vbody">
+      <p class="vintro"><b>Bonus video: Georgia is "the Peach State"!</b> Watch a Georgia farmer pick and pack peaches.</p>
+      <div class="vq"><span class="qn">?</span><span class="qt">How many pounds of peaches go in one bin?</span></div><div class="write short" style="height:calc(1 * (0.36in + 1px))"></div>
+    </div>
+  </div>
+  <div class="vq talk"><span class="qn">?</span><span class="qt"><b>Tuesday questions.</b> Write 2 questions for a classmate about their break. You will ask them on January 5!</span></div>
+  <div class="qline">1.<span class="ln">?</span></div>
+  <div class="qline">2.<span class="ln">?</span></div>
+  <div class="bottom"><div class="check"><span class="h">Check:</span><span><span class="cb"></span><b>V2</b> for my break</span><span><span class="cb"></span>will for January</span><span><span class="cb"></span>2 questions</span></div><div class="tnote"><b>Teacher:</b></div></div>
+</div><div class="foot"><span>ESOL 3 · Winter Break Packet</span><span>Page 8 of 8 · Bring it back Tuesday, January 5 for your goody bag!</span></div></section></body></html>
