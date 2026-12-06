@@ -1125,7 +1125,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
       {
         "id": "week-14",
         "number": 13,
-        "title": "How Long + How Much: For, Since, Countable + Uncountable",
+        "title": "Numbers, Dates + How Long",
         "items": [
           {
             "id": "vocab-dec-w2-flashcards",
@@ -1147,10 +1147,19 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
             "title": "How Long + For and Since"
           },
           {
+            "id": "number-tower-years-dates",
+            "activityId": "number-tower",
+            "slot": "required",
+            "order": 2,
+            "wrappedGame": true,
+            "activityType": "game",
+            "title": "Number Tower: Years + Dates"
+          },
+          {
             "id": "bv-shorti-longe-review",
             "activityId": "pron-mixed-review",
             "slot": "required",
-            "order": 2,
+            "order": 3,
             "wrappedGame": true,
             "activityType": "pronunciation",
             "title": "B vs V / Short i Long e Review"
@@ -1162,7 +1171,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
             "wrappedGame": true,
             "activityType": "game",
             "vocabUi": "matching",
-            "order": 3,
+            "order": 4,
             "title": "Returns and Financial Problems: Matching"
           },
           {
@@ -1172,31 +1181,13 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
             "wrappedGame": true,
             "activityType": "game",
             "vocabUi": "fill-blank",
-            "order": 4,
-            "title": "Returns and Financial Problems: Fill in the Blank"
-          },
-          {
-            "id": "how-much-how-many",
-            "href": "/grammar-reader/how-much-how-many",
-            "slot": "required",
             "order": 5,
-            "wrappedGame": false,
-            "activityType": "guide",
-            "title": "How Much / How Many: Countable + Uncountable"
-          },
-          {
-            "id": "countable-uncountable-game",
-            "activityId": "countable-uncountable-nouns",
-            "slot": "required",
-            "order": 6,
-            "wrappedGame": true,
-            "activityType": "game",
-            "title": "Countable vs Uncountable Practice"
+            "title": "Returns and Financial Problems: Fill in the Blank"
           },
           {
             "id": "grocery-budget-practice",
             "slot": "required",
-            "order": 7,
+            "order": 6,
             "wrappedGame": false,
             "activityType": "game",
             "title": "Grocery Budget Practice"
@@ -1205,7 +1196,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
             "id": "verb-quiz-10",
             "activityId": "verb-quiz-10",
             "slot": "required",
-            "order": 8,
+            "order": 7,
             "wrappedGame": false,
             "activityType": "quiz",
             "title": "Week 13 Quiz"
@@ -1213,7 +1204,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           {
             "id": "econ-news-headlines-practice",
             "slot": "extra",
-            "order": 9,
+            "order": 8,
             "wrappedGame": false,
             "activityType": "speaking",
             "title": "Bring Your Own Headline: Discussion"
@@ -1221,7 +1212,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
           {
             "id": "econ-news-short-writing",
             "slot": "extra",
-            "order": 10,
+            "order": 9,
             "wrappedGame": false,
             "activityType": "writing",
             "title": "Short Writing: \"Prices are higher than...\""
@@ -1230,14 +1221,14 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
             "id": "reading-econ-news",
             "href": "/grammar-reader/reading-econ-news",
             "slot": "extra",
-            "order": 11,
+            "order": 10,
             "wrappedGame": false,
             "activityType": "guide",
             "title": "Understanding the News for Econ: Headlines + Charts"
           }
         ],
-        "goal": "I can say how long something has continued using for and since, and ask about quantities with how much and how many.",
-        "reviewPractice": "Recall W9 have/has + V3 and W4 verb forms. Two short grammar points this week (merged so Fall Review stays on Dec 22)."
+        "goal": "I can say years and dates, and say how long something has continued using for and since.",
+        "reviewPractice": "Recall W12 big numbers and prices, and W9 have/has + V3. Number Tower: play the Years and Dates floors."
       },
       {
         "id": "week-15",
@@ -1265,11 +1256,29 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
             "title": "More, Less, the Most: Comparatives + Superlatives"
           },
           {
+            "id": "how-much-how-many",
+            "href": "/grammar-reader/how-much-how-many",
+            "slot": "required",
+            "order": 2,
+            "wrappedGame": false,
+            "activityType": "guide",
+            "title": "How Much / How Many: Countable + Uncountable"
+          },
+          {
+            "id": "countable-uncountable-game",
+            "activityId": "countable-uncountable-nouns",
+            "slot": "required",
+            "order": 3,
+            "wrappedGame": true,
+            "activityType": "game",
+            "title": "Countable vs Uncountable Practice"
+          },
+          {
             "id": "week-13-core-matching",
             "activityId": "vocab-dec-groceries",
             "vocabUi": "matching",
             "slot": "required",
-            "order": 2,
+            "order": 4,
             "wrappedGame": true,
             "activityType": "game",
             "title": "Grocery Shopping: Quantity, Value, and Waste: Matching"
@@ -1279,7 +1288,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
             "activityId": "vocab-dec-groceries",
             "vocabUi": "fill-blank",
             "slot": "required",
-            "order": 3,
+            "order": 5,
             "wrappedGame": true,
             "activityType": "game",
             "title": "Grocery Shopping: Quantity, Value, and Waste: Fill in the Blank"
@@ -1288,7 +1297,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
             "id": "verb-quiz-11",
             "activityId": "verb-quiz-11",
             "slot": "required",
-            "order": 4,
+            "order": 6,
             "wrappedGame": false,
             "activityType": "quiz",
             "title": "Week 14 Quiz"
