@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "library:fy27": "node tools/fy27-library/server.mjs",
     "db:local": "NODE_OPTIONS=--experimental-sqlite prisma dev start esol",
     "prebuild": "node scripts/check-env.mjs && npm run check:repo-hygiene && npm run check:nullable-upserts && npm run audit:answer-position && npm run sync:gerund-csv:check",
     "build": "prisma generate && node scripts/migrate-deploy.mjs && npm run db:seed:course-map && next build",

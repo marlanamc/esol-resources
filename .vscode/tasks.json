@@ -2,6 +2,15 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "ESOL: Browse FY27 library",
+      "type": "shell",
+      "command": "npm run library:fy27",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "runOptions": { "instanceLimit": 1 }
+    },
+    {
       "label": "ESOL: Start local database",
       "type": "shell",
       "command": "npm run db:local",

@@ -2,6 +2,17 @@
 
 Where things live. Each HTML file has a matching PDF for printing when one has been made.
 
+## Visual file library
+
+In VS Code, choose **Terminal → Run Task → ESOL: Browse FY27 library**, then open
+<http://localhost:4317>. You can also run `npm run library:fy27` from the project root.
+Keep that terminal running while using the library.
+
+The library shows large filenames, search, week and material filters, and PDF/HTML previews.
+It reads the FY27 folder directly: click **Refresh files** after creating materials, or switch
+away and return to the browser tab. Matching PDF and HTML filenames appear together.
+It runs only on your computer and does not use the classroom database.
+
 ```
 FY27/
 ├── placecards/              Name placecards and binder labels

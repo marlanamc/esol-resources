@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FY27 · Teaching library</title><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Class Companion light theme; keep these aligned with src/app/globals.css. */
+:root {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  color: #1a202c;
+  background: #fdf9f0;
+  --accent: #b05740;
+  --accent-dark: #8e4432;
+  --sage: #6a8d73;
+  --muted: #5e6b7d;
+  --line: #e2d9cd;
+  --display: "Lora", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+button, input, select { font: inherit; }
+button, a, select { touch-action: manipulation; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--sage); outline-offset: 3px;
+}
+header {
+  padding: 16px 28px; border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 24px; align-items: center;
+  box-shadow: 0 2px 8px #28201708;
+}
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand-mark {
+  flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center;
+  color: #fffdfa; background: var(--accent); border-radius: 18px;
+  box-shadow: 0 5px 12px #8e443219;
+}
+.brand-mark svg { width: 26px; height: 26px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: 12px; font-weight: 700; color: #4d6b53; }
+h1 { font: 600 30px/1.2 var(--display); color: var(--accent); margin: 4px 0 0; }
+.button {
+  border: 1px solid #decebc; border-radius: 14px; background: #fffdfa;
+  padding: 11px 16px; color: var(--accent-dark); text-decoration: none; display: inline-block;
+  font-weight: 600; transition: background .15s, box-shadow .15s;
+}
+.button:hover { background: #f7eee6; box-shadow: 0 3px 8px #2820170a; }
+#refresh { border-radius: 28px; box-shadow: 0 3px 12px #2820170a; }
+.workspace { display: grid; grid-template-columns: minmax(420px,1fr) minmax(380px,.95fr); min-height: 0; }
+.browse { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+.filters { padding: 24px 28px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.search { grid-column: 1/-1; }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 7px; }
+input, select { width: 100%; border: 1px solid #ded3c5; border-radius: 12px; padding: 12px; background: #fffdfa; color: #1a202c; }
+input { font-size: 17px; }
+.summary { padding: 0 28px 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+.summary select { width: auto; padding: 7px; font-size: 13px; }
+#list { overflow: auto; padding: 0 18px 24px; flex: 1; }
+.row { display: block; text-align: left; width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 22px 16px; color: inherit; transition: background .15s; }
+.row:hover { background: #f7f2e8; }
+.row[aria-pressed=true] { background: #f5e8df; box-shadow: inset 3px 0 var(--accent); border-radius: 12px; }
+.row[aria-pressed=true] .row-title { color: var(--accent-dark); }
+.row-title { display: block; font-size: 22px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.row-path { display: block; color: var(--muted); font-size: 13px; line-height: 1.6; margin: 9px 0; overflow-wrap: anywhere; }
+.row-meta { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.tag { border: 1px solid #c4d7bf; color: #426447; background: #eef4ec; border-radius: 6px; padding: 3px 7px; font-weight: 650; }
+.tag[data-format=PDF] { color: var(--accent-dark); background: #fff7ed; border-color: #e8c9b9; }
+.inspector { display: flex; flex-direction: column; min-height: 0; padding: 28px; background: #faf7f3; }
+.inspector h2 { font: 600 26px/1.35 var(--display); margin: 10px 0; overflow-wrap: anywhere; }
+#detailPath { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; margin: 0 0 18px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; }
+.actions .active { background: var(--accent); border-color: var(--accent); color: #fffdfa; }
+#preview { flex: 1; min-height: 270px; border: 1px solid #ded3c5; background: #fffdfa; border-radius: 16px; width: 100%; box-shadow: 0 5px 18px #2820170c; }
+.placeholder { margin: auto; text-align: center; max-width: 320px; color: var(--muted); line-height: 1.6; }
+.placeholder strong { display: block; font: 600 28px var(--display); color: var(--accent-dark); margin-bottom: 12px; }
+#empty { padding: 50px 20px; text-align: center; color: var(--muted); }
+#error { color: #9b3429; padding: 10px 28px; }
+.hint { font-size: 12px; color: var(--muted); margin-top: 12px; }
+#selected { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+[hidden] { display: none !important; }
+@media(max-width:850px) {
+  body { display: block; height: auto; }
+  header { padding: 16px 20px; flex-wrap: wrap; }
+  .brand { gap: 14px; }
+  .brand-mark { width: 48px; height: 48px; flex-basis: 48px; border-radius: 18px; }
+  h1 { font-size: 28px; }
+  .workspace { height: auto; grid-template-columns: 1fr; }
+  .browse { border-right: 0; max-height: 65vh; }
+  .inspector { min-height: 70vh; padding: 22px; }
+  .filters { padding: 18px; }
+  #list { padding: 0 8px; }
+  .row-title { font-size: 20px; }
+  .summary { padding-left: 18px; padding-right: 18px; }
+}
+@media(prefers-reduced-motion:reduce) { * { transition: none !important; } }
+</style></head><body>
+<header><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-2-6-2-9-1v16c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v16"/></svg></span><div><div class="eyebrow">ESOL Class Companion · FY27</div><h1>Teaching library</h1></div></div><button class="button" id="refresh">Refresh files</button></header>
+<main class="workspace"><section class="browse" aria-label="Browse teaching materials"><div class="filters"><div class="search"><label for="search">Find a material</label><input id="search" type="search" placeholder="Try week 13, verb chart, or numbers…"></div><div><label for="category">Material type</label><select id="category"><option value="">All materials</option></select></div><div><label for="week">Teaching week</label><select id="week"><option value="">All weeks</option><option value="reusable">Reusable / no week</option></select></div></div><div class="summary"><span id="count" role="status" aria-live="polite">Loading materials…</span><select id="sort" aria-label="Sort materials"><option value="modified">Recently updated</option><option value="name">Filename A–Z</option><option value="week">Week order</option></select></div><div id="error" role="alert" hidden></div><div id="list"></div><div id="empty" hidden>No matching materials.<br><button class="button" id="clear" style="margin-top:15px">Clear filters</button></div></section>
+<aside class="inspector" aria-label="File preview"><div id="welcome" class="placeholder"><strong>Take a closer look.</strong>Select a filename to preview the handout and open its PDF or HTML version.</div><div id="selected" hidden><div class="eyebrow" id="detailType"></div><h2 id="detailTitle"></h2><p id="detailPath"></p><div class="actions" id="formats"></div><div class="actions"><a class="button" id="open" target="_blank" rel="noopener">Open in new tab ↗</a><button class="button" id="copy">Copy file path</button></div><iframe id="preview" title="Selected teaching material"></iframe><p class="hint" id="hint">HTML previews are read-only. Open PDFs in a new tab to print.</p></div></aside></main>
+<script>
+const $=id=>document.getElementById(id);let items=[],selection=null,format=null;const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+function categoryFor(p){const a=p.split('/');return a.length===1?'Library notes':a[0]==='worksheets'?(a[1]||'Worksheets'):a[0]||'Other'}
+function label(s){return s.replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase())}
+function fileUrl(f){return '/files/'+f.path.split('/').map(encodeURIComponent).join('/')}
+async function refresh(){const b=$('refresh');b.disabled=true;b.textContent='Refreshing…';try{const r=await fetch('/api/files');if(!r.ok)throw Error();const data=await r.json();const groups=new Map();for(const f of data.files){const key=f.path.replace(/\.[^.]+$/,'');let x=groups.get(key);if(!x){const match=key.match(/week[- ]?0*(\d+)/i);x={key,title:f.name.replace(/\.[^.]+$/,''),category:categoryFor(f.path),week:match?Number(match[1]):null,files:[],modified:f.modified};groups.set(key,x)}x.files.push(f);if(f.modified>x.modified)x.modified=f.modified}items=[...groups.values()];const c=$('category').value,w=$('week').value;$('category').replaceChildren(new Option('All materials',''));for(const v of [...new Set(items.map(x=>x.category))].sort())$('category').add(new Option(label(v),v));$('category').value=c;$('week').replaceChildren(new Option('All weeks',''),new Option('Reusable / no week','reusable'));for(const v of [...new Set(items.map(x=>x.week).filter(Boolean))].sort((a,b)=>a-b))$('week').add(new Option('Week '+v,String(v)));$('week').value=w;$('error').hidden=true;render();if(selection){const x=items.find(x=>x.key===selection);if(x)select(x,format);else{$('selected').hidden=true;$('welcome').hidden=false;selection=null}}}catch{$('error').textContent='Could not read FY27. Check that the library server is running, then refresh.';$('error').hidden=false;$('count').textContent='Files unavailable';}finally{b.disabled=false;b.textContent='Refresh files'}}
+function render(){const query=$('search').value.toLowerCase().replace(/week\s+(\d+)/g,'week$1').split(/\s+/).filter(Boolean);const list=items.filter(x=>(!$('category').value||x.category===$('category').value)&&(!$('week').value||($('week').value==='reusable'?!x.week:String(x.week)===$('week').value))&&query.every(q=>x.key.toLowerCase().replace(/week[- ]?0*(\d+)/g,'week$1').includes(q)||x.files.some(f=>f.ext.toLowerCase()===q)));list.sort((a,b)=>$('sort').value==='modified'?b.modified.localeCompare(a.modified)||collator.compare(a.title,b.title):$('sort').value==='week'?(a.week||999)-(b.week||999)||collator.compare(a.title,b.title):collator.compare(a.title,b.title));$('list').replaceChildren();for(const x of list){const b=document.createElement('button');b.className='row';b.setAttribute('aria-pressed',String(selection===x.key));const title=document.createElement('span');title.className='row-title';title.textContent=x.title;const p=document.createElement('span');p.className='row-path';p.textContent='FY27 / '+x.key.split('/').slice(0,-1).join(' / ');const meta=document.createElement('span');meta.className='row-meta';for(const f of x.files.sort((a,b)=>collator.compare(a.ext,b.ext))){const t=document.createElement('span');t.className='tag';t.dataset.format=f.ext;t.textContent=f.ext;meta.append(t)}const date=document.createElement('span');date.textContent='Updated '+new Date(x.modified).toLocaleDateString(undefined,{month:'short',day:'numeric'});meta.append(date);b.append(title,p,meta);b.onclick=()=>select(x);$('list').append(b)}$('count').textContent=list.length+' materials · '+list.reduce((n,x)=>n+x.files.length,0)+' files';$('empty').hidden=list.length!==0;}
+function select(x,preferred){selection=x.key;const f=x.files.find(f=>f.ext===preferred)||x.files.find(f=>f.ext==='PDF')||x.files[0];format=f.ext;$('welcome').hidden=true;$('selected').hidden=false;$('detailType').textContent=label(x.category)+(x.week?' · Week '+x.week:'');$('detailTitle').textContent=x.title;$('detailPath').textContent='FY27/'+f.path;$('formats').replaceChildren();for(const v of x.files){const b=document.createElement('button');b.className='button'+(v.ext===f.ext?' active':'');b.textContent=v.ext;b.setAttribute('aria-pressed',String(v.ext===f.ext));b.onclick=()=>select(x,v.ext);$('formats').append(b)}$('open').href=fileUrl(f);$('preview').hidden=f.ext==='XLSX';$('preview').src=f.ext==='XLSX'?'about:blank':fileUrl(f);$('hint').textContent=f.ext==='XLSX'?'Open the spreadsheet to download it and view it in your spreadsheet app.':'HTML previews are read-only. Open PDFs in a new tab to print.';$('copy').textContent='Copy file path';render()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('detailPath').textContent);$('copy').textContent='Copied!'}catch{$('copy').textContent='Select the path above to copy'}};for(const id of ['search','category','week','sort'])$(id).addEventListener(id==='search'?'input':'change',render);$('refresh').onclick=refresh;$('clear').onclick=()=>{$('search').value='';$('category').value='';$('week').value='';render()};document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});refresh();
+</script></body></html>
