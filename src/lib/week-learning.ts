@@ -102,19 +102,25 @@ export const WEEK_LEARNING: Record<number, WeekLearning> = {
     },
     13: {
         canDo: [
+            "I can say years and dates (2026, December 10th).",
             "I can ask and answer How long...? with for and since (for 3 years, since 2020).",
+        ],
+        pages: [
+            { section: "prepositions-time", page: 6, label: "On + dates, for and since" },
+            { section: "perfect", page: 15, label: "Present perfect: still true now" },
+        ],
+    },
+    14: {
+        canDo: [
+            "I can compare two things (bigger, more expensive).",
+            "I can say which is the best or the most.",
             "I can ask How much...? and How many...?",
             "I can talk about things I can and can't count.",
         ],
         pages: [
-            { section: "prepositions-time", page: 6, label: "For and since" },
-            { section: "perfect", page: 15, label: "Present perfect: still true now" },
+            { section: "comparisons", page: 29, label: "Comparing: -er, more, the most" },
             { section: "pronouns", page: 4, label: "A/an, plurals, and uncountable nouns" },
         ],
-    },
-    14: {
-        canDo: ["I can compare two things (bigger, more expensive).", "I can say which is the best or the most."],
-        pages: [{ section: "comparisons", page: 29, label: "Comparing: -er, more, the most" }],
     },
     15: {
         canDo: ["I can use the tenses I know in a short story.", "I can choose present, past, or future."],

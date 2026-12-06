@@ -160,18 +160,14 @@
     "pages": [
       {
         "section": "prepositions-time",
-        "focus": "For + duration; since + starting point"
+        "focus": "On + dates; for + duration; since + starting point"
       },
       {
         "section": "perfect",
         "focus": "Present perfect: continuing situations"
-      },
-      {
-        "section": "pronouns",
-        "focus": "A/an, plural nouns, and uncountable nouns"
       }
     ],
-    "recommendation": "Two short guides this week. For/since: match for or since to a timeline and answer How long…? Quantity: Partial match: page 4 supports noun and article choices, but the sheet has no dedicated how much/how many or quantifier page. Use the weekly lesson for those rules."
+    "recommendation": "Dates and for/since. Say dates with order words (December 10th), then match for or since to a timeline and answer How long…?"
   },
   {
     "week": 14,
@@ -179,9 +175,13 @@
       {
         "section": "comparisons",
         "focus": "Comparatives, superlatives, and as…as"
+      },
+      {
+        "section": "pronouns",
+        "focus": "A/an, plural nouns, and uncountable nouns"
       }
     ],
-    "recommendation": "Compare two prices or choices, then choose the best option in a group."
+    "recommendation": "Compare two prices or choices, then choose the best option in a group. Quantity (moved from Week 13): partial match: page 4 supports noun and article choices, but the sheet has no dedicated how much/how many or quantifier page. Use the weekly lesson for those rules."
   },
   {
     "week": 15,
