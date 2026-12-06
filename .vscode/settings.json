@@ -1,15 +1,57 @@
 {
+  "workbench.colorTheme": "Nebula Oni (Favorite)",
+  "workbench.iconTheme": "vscode-icons",
+  "workbench.sideBar.location": "left",
+  "workbench.editor.enablePreview": false,
+  "editor.fontSize": 15,
+  "editor.lineHeight": 24,
+  "editor.minimap.enabled": false,
+  "editor.stickyScroll.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.renderWhitespace": "selection",
+  "editor.wordWrap": "on",
+  "editor.scrollBeyondLastLine": false,
+  "explorer.compactFolders": false,
+  "breadcrumbs.enabled": true,
+  "terminal.integrated.fontSize": 14,
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "prettier.requireConfig": true,
+  "vitest.rootConfig": "vitest.config.ts",
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    }
+  },
   "markdown.preview.colorTheme": "dark",
   "markdown.styles": [
     ".vscode/markdown-preview-dark.css"
   ],
   "files.watcherExclude": {
-    "**/.claude/worktrees/**": true
+    "**/.claude/worktrees/**": true,
+    "**/.next/**": true,
+    "**/node_modules/**": true,
+    "**/coverage/**": true
   },
   "search.exclude": {
-    "**/.claude/worktrees/**": true
+    "**/.claude/worktrees/**": true,
+    "**/.next/**": true,
+    "**/node_modules/**": true,
+    "**/coverage/**": true,
+    "**/package-lock.json": true,
+    "**/src/generated/**": true
   },
   "files.exclude": {
-    "**/.claude/worktrees": true
-  }
+    "**/.claude/worktrees": true,
+    "**/.DS_Store": true,
+    "**/.next": true,
+    "**/node_modules": true,
+    "**/coverage": true,
+    "**/*.tsbuildinfo": true
+  },
+  "python.terminal.useEnvFile": true
 }
