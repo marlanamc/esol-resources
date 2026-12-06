@@ -10,7 +10,7 @@ Operational scripts for seeding, imports, audits, and content generation. Invoke
 | [`import/`](import/) | Game/quiz import & sync (`import:*`, `delete:verb-quizzes`) |
 | [`content/`](content/) | Audio/image generation, vocab curation (`audio:*`, `vocab:images`, `content:*`) |
 | [`vocab/`](vocab/) | Weekly vocab seed, review sync, duplicate checks |
-| [`db/`](db/) | Safe backup/export/package |
+| [`db/`](db/) | Backups, recovery, diagnostics, and database maintenance |
 | [`grammar/`](grammar/) | One-off grammar guide maintenance (release flags, dedupe) |
 | [`quizzes/`](quizzes/) | Quiz backfills, class-objectives sync |
 | [`activities/`](activities/) | Speaking activity backfills, UI metadata |
@@ -20,7 +20,15 @@ Operational scripts for seeding, imports, audits, and content generation. Invoke
 | [`diagnostics/`](diagnostics/) | Ad-hoc diagnostic scripts |
 | [`planning/`](planning/) | Summer wiki build |
 | [`lib/`](lib/) | Shared helpers for scripts |
-| [`data/`](data/) | Static data inputs for scripts |
+| [`data/`](data/) | Classroom objective generation |
+| [`course-map/`](course-map/) | Course-map ordering, releases, and maintenance |
+| [`gamification/`](gamification/) | Reward reconciliation tools |
+| [`number-tower/`](number-tower/) | Number Tower audio generation |
+| [`reference-sheets/`](reference-sheets/) | Grammar reference PDF generation and checks |
+| [`slides/`](slides/) | Classroom recognition slides |
+| [`study-log/`](study-log/) | Study-log import and backfills |
+| [`users/`](users/) | Account and enrollment maintenance |
+| [`word-rescue/`](word-rescue/) | Word Rescue audio, synchronization, and release tools |
 
 ## Root-level scripts
 
@@ -28,11 +36,14 @@ Operational scripts for seeding, imports, audits, and content generation. Invoke
 |------|-----------|
 | `check-env.mjs` | (prebuild) |
 | `check-repo-hygiene.mjs` | `check:repo-hygiene` |
-| `migrate-deploy.mjs` | (build / `db:migrate`) |
+| `migrate-deploy.mjs` | (build; `db:migrate` runs Prisma directly) |
 | `sync-gerund-csv.ts` | `sync:gerund-csv`, `sync:gerund-csv:check` |
 | `sync-pos-frequency-corpus.ts` | `sync:pos-frequency-corpus` |
 | `sync-course-map-order.ts` | `db:sync:course-map-order` |
 | `e2e-seed.ts` | `ci:e2e:setup` |
+| `build-grammar-progression.ts` | `docs:grammar` |
+| `generate-pwa-icons.mjs` | Direct CLI; see usage in file |
+| `grunt_worker.py` | Local Ollama helper; see usage in file |
 
 ## Database seeds (`prisma/`)
 
@@ -56,3 +67,10 @@ The `.ts` implementation is canonical; the duplicate `.js` and `.mjs` versions
 were retired. Omit `--dry-run` only for an intentional import. The shared database
 target guard applies. Existing activities are skipped by title, and failures
 return a nonzero status. This legacy tool is not the current grammar seed workflow.
+
+## Operational scripts versus disposable output
+
+Dated migrations, backfills, and repair scripts are retained as operational
+history. Do not rerun them merely to validate cleanup: they can change accounts,
+student progress, or rewards. Prefer the documented npm alias for recurring work;
+inspect the target and effect before running a one-off tool.

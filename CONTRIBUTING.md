@@ -24,7 +24,7 @@ npm run check:push
 npm run check:repo-hygiene
 ```
 
-The pre-push gate includes type checking, lint, Vitest coverage, and Node tests. Use `npm run test:critical` for a focused iteration on auth, classes, activities, and rewards; it does not replace the full gate.
+The pre-push gate includes repository hygiene, type checking, lint, Vitest coverage, and Node tests. Use `npm run test:critical` for a focused iteration on auth, classes, activities, and rewards; it does not replace the full gate.
 
 For UI or integration changes, also run the appropriate browser tests against an isolated test database. Setup instructions are in the [README](README.md). Report checks that were skipped and why.
 
