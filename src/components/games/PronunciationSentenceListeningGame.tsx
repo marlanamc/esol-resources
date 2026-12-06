@@ -7,7 +7,7 @@ import { ArrowLeft, BookOpen, CheckCircle2, ChevronRight, Ear, Headphones, Mic, 
 import { saveActivityProgress } from '@/lib/activityProgress';
 import { PointsToast } from '@/components/ui/PointsToast';
 import { getPronunciationActivityDescriptor } from '@/lib/pronunciation-activity';
-import { PRONUNCIATION_SENTENCE_LISTENING_SETS } from '@/data/pronunciation-sentence-listening';
+import { PRONUNCIATION_SENTENCE_LISTENING_SETS, sentenceAudioId } from '@/data/pronunciation-sentence-listening';
 import type {
   PronunciationSentenceListeningContent,
   PronunciationSentenceListeningQuestion,
@@ -59,7 +59,7 @@ function highlightWord(transcript: string, word: string | null) {
   return (
     <>
       {transcript.slice(0, idx)}
-      <mark className="rounded bg-teal-100 px-0.5 font-black text-teal-900 not-italic">
+      <mark className="rounded bg-teal-100 dark:bg-teal-400/20 px-0.5 font-black text-teal-900 dark:text-teal-100 not-italic">
         {transcript.slice(idx, idx + word.length)}
       </mark>
       {transcript.slice(idx + word.length)}
@@ -290,7 +290,7 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
 
   if (!content) {
     return (
-      <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+      <div className="rounded-2xl border border-rose-200 dark:border-rose-400/30 bg-rose-50 dark:bg-rose-400/10 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
         Invalid pronunciation activity content.
       </div>
     );
@@ -302,29 +302,29 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
 
       {/* ── MENU ── */}
       {state.phase === 'menu' ? (
-        <section className="rounded-2xl border border-slate-300/60 bg-[radial-gradient(circle_at_top,_rgba(191,219,254,0.65),_rgba(255,255,255,0.96)_40%,_rgba(241,245,249,0.98)_100%)] px-4 py-5 text-slate-950 shadow-lg sm:px-6 sm:py-6">
+        <section className="rounded-2xl border border-slate-300/60 dark:border-slate-100/15 bg-[radial-gradient(circle_at_top,_rgba(191,219,254,0.65),_rgba(255,255,255,0.96)_40%,_rgba(241,245,249,0.98)_100%)] px-4 py-5 text-slate-950 dark:text-slate-50 shadow-lg sm:px-6 sm:py-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <Ear className="h-5 w-5 shrink-0 text-teal-700" aria-hidden />
-                <p className="text-[0.625rem] font-black uppercase tracking-[0.2em] text-slate-600">Sound Workshop</p>
+                <Ear className="h-5 w-5 shrink-0 text-teal-700 dark:text-teal-300" aria-hidden />
+                <p className="text-[0.625rem] font-black uppercase tracking-[0.2em] text-slate-600 dark:text-slate-300">Sound Workshop</p>
               </div>
-              <h2 className="mt-2 text-2xl font-black leading-tight text-slate-950 sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-black leading-tight text-slate-950 dark:text-slate-50 sm:text-3xl">
                 {descriptor.friendlyTitle}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                 {content.instructions ?? descriptor.useThisFor}
               </p>
             </div>
             {availableSets.length > 1 ? (
               <div
-                className="flex shrink-0 items-start gap-2 rounded-xl border border-slate-200/90 bg-white/90 px-3 py-2.5 text-xs text-slate-700 shadow-sm sm:max-w-[220px]"
+                className="flex shrink-0 items-start gap-2 rounded-xl border border-slate-200/90 dark:border-slate-100/10 bg-white/90 dark:bg-[#162b3d]/90 px-3 py-2.5 text-xs text-slate-700 dark:text-slate-200 shadow-sm sm:max-w-[220px]"
                 role="note"
               >
-                <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" aria-hidden />
+                <Headphones className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-300" aria-hidden />
                 <div className="leading-snug">
-                  <p className="font-bold text-slate-900">How it works</p>
-                  <ol className="mt-1.5 list-decimal space-y-0.5 pl-4 text-[0.6875rem] text-slate-600 sm:text-xs">
+                  <p className="font-bold text-slate-900 dark:text-slate-100">How it works</p>
+                  <ol className="mt-1.5 list-decimal space-y-0.5 pl-4 text-[0.6875rem] text-slate-600 dark:text-slate-300 sm:text-xs">
                     <li>Learn how to make the sounds.</li>
                     <li>Hear each sound in a real sentence.</li>
                     <li>Say the sentence yourself.</li>
@@ -335,7 +335,7 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
           </div>
 
           {availableSets.length > 1 ? (
-            <p className="mt-4 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-slate-500">
+            <p className="mt-4 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
               {availableSets.length} sound contrasts — choose one to start
             </p>
           ) : null}
@@ -348,10 +348,10 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
                   type="button"
                   onClick={() => startTrack(entry.key)}
                   aria-label={`${entry.content.meta?.targetLabel ?? entry.content.targetSound}. Track ${index + 1} of ${availableSets.length}.`}
-                  className="group flex w-full flex-col rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-3 text-left shadow-sm transition hover:border-teal-400/80 hover:bg-white hover:shadow-md"
+                  className="group flex w-full flex-col rounded-xl border border-slate-200/90 dark:border-slate-100/10 bg-white/95 dark:bg-[#162b3d]/95 px-3.5 py-3 text-left shadow-sm transition hover:border-teal-400/80 hover:bg-white dark:hover:bg-slate-100/10 hover:shadow-md"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="inline-flex shrink-0 items-center rounded-md bg-teal-50 px-2 py-0.5 text-[0.625rem] font-black uppercase tracking-wider text-teal-800">
+                    <span className="inline-flex shrink-0 items-center rounded-md bg-teal-50 dark:bg-teal-400/10 px-2 py-0.5 text-[0.625rem] font-black uppercase tracking-wider text-teal-800 dark:text-teal-200">
                       {index + 1}
                     </span>
                     <ChevronRight
@@ -359,10 +359,10 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
                       aria-hidden
                     />
                   </div>
-                  <p className="mt-2 text-sm font-bold leading-snug text-slate-900 sm:text-[0.9375rem]">
+                  <p className="mt-2 text-sm font-bold leading-snug text-slate-900 dark:text-slate-100 sm:text-[0.9375rem]">
                     {entry.content.meta?.targetLabel ?? entry.content.targetSound}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                     {entry.content.meta?.targetDescription ?? 'Practice these sounds inside real sentences.'}
                   </p>
                 </button>
@@ -372,7 +372,7 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
             <button
               type="button"
               onClick={() => startTrack()}
-              className="mt-6 inline-flex items-center rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-teal-700"
+              className="mt-6 inline-flex items-center rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white dark:text-slate-50 transition hover:bg-teal-700"
             >
               Start workshop
             </button>
@@ -382,24 +382,24 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
 
       {/* ── LEARN ── */}
       {state.phase === 'learn' && state.soundExplainer ? (
-        <section className="rounded-[32px] border border-slate-200 bg-white px-5 py-6 shadow-xl sm:px-8 sm:py-8">
+        <section className="rounded-[32px] border border-slate-200 dark:border-slate-100/10 bg-white dark:bg-slate-100/5 px-5 py-6 shadow-xl sm:px-8 sm:py-8">
           <button
             type="button"
             onClick={resetToMenu}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-100/10 px-3 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
             Back
           </button>
 
           <div className="mt-5 flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-teal-600" aria-hidden />
-            <p className="text-[0.625rem] font-black uppercase tracking-[0.2em] text-slate-500">Before you listen</p>
+            <BookOpen className="h-5 w-5 text-teal-600 dark:text-teal-300" aria-hidden />
+            <p className="text-[0.625rem] font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Before you listen</p>
           </div>
-          <h2 className="mt-1 text-2xl font-black text-slate-900 sm:text-3xl">
+          <h2 className="mt-1 text-2xl font-black text-slate-900 dark:text-slate-100 sm:text-3xl">
             How to make these sounds
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
             {activeSet?.meta?.targetLabel ?? activeSet?.targetSound}
           </p>
 
@@ -407,27 +407,27 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
             {state.soundExplainer.sounds.map((sound, i) => (
               <div
                 key={i}
-                className="rounded-2xl border border-teal-100 bg-teal-50/60 px-5 py-4"
+                className="rounded-2xl border border-teal-100 dark:border-teal-400/30 bg-teal-50/60 dark:bg-teal-400/10 px-5 py-4"
               >
-                <p className="text-base font-black text-teal-900">{sound.label}</p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-700">{sound.tip}</p>
-                <p className="mt-3 text-xs font-semibold text-slate-500">
+                <p className="text-base font-black text-teal-900 dark:text-teal-100">{sound.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">{sound.tip}</p>
+                <p className="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Examples:{' '}
-                  <span className="font-bold text-slate-700">{sound.examples}</span>
+                  <span className="font-bold text-slate-700 dark:text-slate-200">{sound.examples}</span>
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-5 rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3">
-            <p className="text-xs font-black uppercase tracking-[0.14em] text-amber-700">Common mistake</p>
-            <p className="mt-1 text-sm leading-relaxed text-slate-700">{state.soundExplainer.commonMistake}</p>
+          <div className="mt-5 rounded-2xl border border-amber-100 dark:border-amber-400/30 bg-amber-50 dark:bg-amber-400/10 px-4 py-3">
+            <p className="text-xs font-black uppercase tracking-[0.14em] text-amber-700 dark:text-amber-300">Common mistake</p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-200">{state.soundExplainer.commonMistake}</p>
           </div>
 
           <button
             type="button"
             onClick={startPractice}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-teal-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-teal-500"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-teal-600 px-6 py-3 text-sm font-bold text-white dark:text-slate-50 shadow-sm transition hover:bg-teal-500"
           >
             Start practicing
             <ChevronRight className="h-4 w-4" aria-hidden />
@@ -437,45 +437,45 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
 
       {/* ── PRACTICE ── */}
       {state.phase === 'practice' && currentQuestion && activeSet ? (
-        <section className="rounded-[32px] border border-slate-200 bg-white px-5 py-6 shadow-xl sm:px-8">
+        <section className="rounded-[32px] border border-slate-200 dark:border-slate-100/10 bg-white dark:bg-slate-100/5 px-5 py-6 shadow-xl sm:px-8">
           <div className="flex items-center justify-between gap-4">
             <button
               type="button"
               onClick={resetToMenu}
-              className="inline-flex max-w-[min(100%,16rem)] items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-left text-sm font-semibold leading-snug text-slate-600 sm:max-w-none"
+              className="inline-flex max-w-[min(100%,16rem)] items-center gap-2 rounded-full border border-slate-200 dark:border-slate-100/10 px-3 py-2 text-left text-sm font-semibold leading-snug text-slate-600 dark:text-slate-300 sm:max-w-none"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
               Back to workshop
             </button>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
               Sentence {state.currentIndex + 1} of {state.questions.length}
             </p>
           </div>
 
           {/* Transcript (always shown upfront) */}
-          <div className="mt-6 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-4 sm:px-5">
+          <div className="mt-6 rounded-2xl border border-slate-100 dark:border-slate-100/10 bg-slate-50 dark:bg-slate-100/5 px-4 py-4 sm:px-5">
             <p className="text-[0.625rem] font-black uppercase tracking-[0.16em] text-slate-400">Read this sentence</p>
-            <p className="mt-2 text-lg font-semibold leading-snug text-slate-900 sm:text-xl">
+            <p className="mt-2 text-lg font-semibold leading-snug text-slate-900 dark:text-slate-100 sm:text-xl">
               {highlightWord(currentQuestion.transcript, targetWord)}
             </p>
             {targetWord ? (
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                 Focus on the word{' '}
-                <span className="font-bold text-slate-700">{targetWord}</span>
+                <span className="font-bold text-slate-700 dark:text-slate-200">{targetWord}</span>
               </p>
             ) : null}
           </div>
 
           {/* Play + identify */}
-          <div className="mt-5 rounded-2xl border border-teal-100 bg-teal-50/50 px-4 py-4 sm:px-5">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700">
+          <div className="mt-5 rounded-2xl border border-teal-100 dark:border-teal-400/30 bg-teal-50/50 dark:bg-teal-400/10 px-4 py-4 sm:px-5">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-300">
               {activeSet.meta?.targetLabel ?? activeSet.targetSound}
             </p>
-            <p className="mt-1 text-sm font-medium text-slate-700">
+            <p className="mt-1 text-sm font-medium text-slate-700 dark:text-slate-200">
               {targetWord ? (
                 <>
                   Play the sentence, then choose the sound you hear in{' '}
-                  <span className="font-black text-slate-900">{targetWord}</span>.
+                  <span className="font-black text-slate-900 dark:text-slate-100">{targetWord}</span>.
                 </>
               ) : (
                 currentQuestion.prompt ?? 'Play the sentence, then choose the key sound.'
@@ -484,8 +484,8 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
 
             <button
               type="button"
-              onClick={() => void playAudio(currentQuestion.audioPrompt, currentQuestion.id)}
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-teal-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-teal-500"
+              onClick={() => void playAudio(currentQuestion.audioPrompt, sentenceAudioId(currentQuestion))}
+              className="mt-3 inline-flex items-center gap-2 rounded-full bg-teal-600 px-5 py-2.5 text-sm font-bold text-white dark:text-slate-50 shadow-sm transition hover:bg-teal-500"
             >
               <Volume2 className="h-4 w-4 shrink-0" aria-hidden />
               Play sentence
@@ -498,9 +498,9 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
                     key={`${currentQuestion.id}-${index}`}
                     type="button"
                     onClick={() => handleAnswer(index)}
-                    className="rounded-2xl border border-slate-200 bg-white px-4 py-4 text-left transition hover:border-teal-200 hover:bg-teal-50/50"
+                    className="rounded-2xl border border-slate-200 dark:border-slate-100/25 bg-white dark:bg-slate-100/10 px-4 py-4 text-left transition hover:border-teal-200 dark:hover:border-teal-400/60 hover:bg-teal-50/50 dark:hover:bg-teal-400/10"
                   >
-                    <span className="block text-base font-black text-slate-800 sm:text-lg">{choice.label}</span>
+                    <span className="block text-base font-black text-slate-800 dark:text-slate-100 sm:text-lg">{choice.label}</span>
                   </button>
                 ))}
               </div>
@@ -517,21 +517,21 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
                 className="mt-5 flex flex-col gap-4"
               >
                 {/* Answer feedback */}
-                <div className="rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4">
+                <div className="rounded-3xl border border-slate-200 dark:border-slate-100/10 bg-slate-50 dark:bg-slate-100/5 px-5 py-4">
                   <div className="flex items-start gap-3">
                     {state.selectedAnswer === currentQuestion.correctChoiceIndex ? (
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                     ) : (
-                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
+                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-300" />
                     )}
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                         {state.selectedAnswer === currentQuestion.correctChoiceIndex
                           ? 'Nice catch'
                           : 'Listen for this sound next time'}
                       </p>
                       {correctChoice ? (
-                        <p className="mt-1 text-sm font-semibold text-slate-800">
+                        <p className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100">
                           You heard <span className="font-black">{correctChoice.label}</span>
                           {targetWord ? (
                             <>
@@ -541,25 +541,25 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
                           {correctChoice.cue ? <> — {correctChoice.cue}.</> : '.'}
                         </p>
                       ) : (
-                        <p className="mt-1 text-sm font-semibold text-slate-800">{currentQuestion.revealFocus}</p>
+                        <p className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-100">{currentQuestion.revealFocus}</p>
                       )}
                       {currentQuestion.coachingTip ? (
-                        <p className="mt-2 text-sm text-slate-600">{currentQuestion.coachingTip}</p>
+                        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{currentQuestion.coachingTip}</p>
                       ) : null}
                     </div>
                   </div>
                 </div>
 
                 {/* Say it yourself */}
-                <div className="rounded-3xl border border-teal-200 bg-teal-50 px-5 py-4">
+                <div className="rounded-3xl border border-teal-200 dark:border-teal-400/30 bg-teal-50 dark:bg-teal-400/10 px-5 py-4">
                   <div className="flex items-center gap-2">
-                    <Mic className="h-4 w-4 shrink-0 text-teal-700" aria-hidden />
-                    <p className="text-sm font-bold text-teal-900">Now say it yourself</p>
+                    <Mic className="h-4 w-4 shrink-0 text-teal-700 dark:text-teal-300" aria-hidden />
+                    <p className="text-sm font-bold text-teal-900 dark:text-teal-100">Now say it yourself</p>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                     Read the sentence aloud, focusing on{' '}
                     {targetWord ? (
-                      <span className="font-bold text-slate-900">{targetWord}</span>
+                      <span className="font-bold text-slate-900 dark:text-slate-100">{targetWord}</span>
                     ) : (
                       'the key sound'
                     )}
@@ -568,8 +568,8 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
                   <div className="mt-4 flex flex-wrap gap-3">
                     <button
                       type="button"
-                      onClick={() => void playAudio(currentQuestion.audioPrompt, currentQuestion.id)}
-                      className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-teal-300 hover:text-teal-700"
+                      onClick={() => void playAudio(currentQuestion.audioPrompt, sentenceAudioId(currentQuestion))}
+                      className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-100/20 bg-white dark:bg-slate-100/5 px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200 transition hover:border-teal-300 hover:text-teal-700 dark:hover:text-teal-300"
                     >
                       <Volume2 className="h-4 w-4" aria-hidden />
                       Replay sentence
@@ -577,7 +577,7 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
                     <button
                       type="button"
                       onClick={() => void handleSaidIt()}
-                      className="inline-flex items-center gap-2 rounded-full bg-teal-600 px-5 py-2 text-sm font-bold text-white transition hover:bg-teal-500"
+                      className="inline-flex items-center gap-2 rounded-full bg-teal-600 px-5 py-2 text-sm font-bold text-white dark:text-slate-50 transition hover:bg-teal-500"
                     >
                       <CheckCircle2 className="h-4 w-4" aria-hidden />
                       {state.currentIndex >= state.questions.length - 1 ? 'I said it — finish' : 'I said it ✓'}
@@ -592,15 +592,15 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
 
       {/* ── COMPLETE ── */}
       {state.phase === 'complete' && activeSet ? (
-        <section className="rounded-[32px] border border-slate-200 bg-white px-6 py-8 shadow-xl">
+        <section className="rounded-[32px] border border-slate-200 dark:border-slate-100/10 bg-white dark:bg-slate-100/5 px-6 py-8 shadow-xl">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-6 w-6 text-emerald-500" aria-hidden />
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">Workshop complete</p>
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Workshop complete</p>
           </div>
-          <h2 className="mt-3 text-3xl font-black text-slate-900">
+          <h2 className="mt-3 text-3xl font-black text-slate-900 dark:text-slate-100">
             You practiced {state.questions.length} sentence{state.questions.length !== 1 ? 's' : ''}
           </h2>
-          <p className="mt-2 text-sm leading-7 text-slate-600 sm:text-base">
+          <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300 sm:text-base">
             Keep practicing these sounds in real conversations.{' '}
             {activeSet.meta?.targetDescription
               ? `This track focused on ${activeSet.meta.targetDescription}.`
@@ -618,14 +618,14 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
                   return (
                     <li
                       key={q.id}
-                      className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3"
+                      className="flex items-start gap-3 rounded-xl border border-slate-100 dark:border-slate-100/10 bg-slate-50 dark:bg-slate-100/5 px-4 py-3"
                     >
                       {answerRecord?.correct ? (
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden />
                       ) : (
                         <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden />
                       )}
-                      <p className="text-sm leading-relaxed text-slate-700">
+                      <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-200">
                         {highlightWord(q.transcript, word)}
                       </p>
                     </li>
@@ -639,7 +639,7 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
             <button
               type="button"
               onClick={() => startTrack(state.activeSetKey ?? undefined)}
-              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800"
+              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-bold text-white dark:text-slate-50 transition hover:bg-slate-800"
             >
               <RotateCcw className="h-4 w-4" aria-hidden />
               Replay this track
@@ -647,7 +647,7 @@ export default function PronunciationSentenceListeningGame({ contentStr, activit
             <button
               type="button"
               onClick={resetToMenu}
-              className="inline-flex items-center rounded-full border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex items-center rounded-full border border-slate-200 dark:border-slate-100/10 px-4 py-2.5 text-sm font-bold text-slate-700 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-slate-100/10"
             >
               Choose another track
             </button>

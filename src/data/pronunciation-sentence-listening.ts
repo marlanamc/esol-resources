@@ -774,3 +774,22 @@ export function getAllPronunciationSentencePrompts() {
     }))
   );
 }
+
+// The mixed-review recordings (mix-*.mp3) were made for an older list of
+// sentences and no longer match the mix-* text. Every mixed sentence also
+// appears in a single-contrast set whose recording does match, so play that one.
+const SINGLE_SET_AUDIO_ID_BY_TEXT = new Map<string, string>();
+for (const [key, set] of Object.entries(PRONUNCIATION_SENTENCE_LISTENING_SETS)) {
+  if (key === "mixed-review") continue;
+  for (const question of set.sentences) {
+    if (!SINGLE_SET_AUDIO_ID_BY_TEXT.has(question.audioPrompt)) {
+      SINGLE_SET_AUDIO_ID_BY_TEXT.set(question.audioPrompt, question.id);
+    }
+  }
+}
+
+/** File name (without .mp3) of the recording for a sentence-listening question. */
+export function sentenceAudioId(question: { id: string; audioPrompt: string }): string {
+  if (!question.id.startsWith("mix-")) return question.id;
+  return SINGLE_SET_AUDIO_ID_BY_TEXT.get(question.audioPrompt) ?? question.id;
+}
