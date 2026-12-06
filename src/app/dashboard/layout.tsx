@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/auth";
 import { prisma } from "@/lib/database/prisma";
-import { getWeeklyRankForUser } from "@/lib/gamification/gamification";
-import { getLearnerState, type LearnerMode } from "@/lib/learner-mode";
+import { getStudentDashboardContext } from "@/lib/dashboard-reads";
+import type { LearnerMode } from "@/lib/learner-mode";
 import { BottomNav } from "@/components/ui";
 import { DashboardHeader } from "@/components/dashboard";
 import ServiceWorkerRegistration from "@/components/system/ServiceWorkerRegistration";
@@ -14,43 +14,6 @@ import { isAdminInStudentMode } from "@/lib/admin-student-view";
 import { getEffectiveLearnerMode } from "@/lib/learner-preview";
 import { AccentColorInitializer } from "@/components/dashboard/AccentColorInitializer";
 import { resolveAccentKey } from "@/lib/accent-colors";
-
-async function getStudentDashboardContext(userId: string): Promise<{
-    learnerMode: LearnerMode;
-    leaderboardRank: number | null;
-}> {
-    const [learnerState, latestEnrollment] = await Promise.all([
-        getLearnerState(prisma, userId),
-        prisma.classEnrollment.findFirst({
-            where: { studentId: userId, status: "active" },
-            orderBy: { joinedAt: "desc" },
-            select: { classId: true },
-        }),
-    ]);
-
-    const learnerMode = learnerState.mode;
-
-    if (learnerMode === "independent") {
-        const rank = await getWeeklyRankForUser(userId, { independentOnly: true });
-        return {
-            learnerMode,
-            leaderboardRank: rank !== null && rank <= 3 ? rank : null,
-        };
-    }
-
-    if (!latestEnrollment) {
-        return {
-            learnerMode,
-            leaderboardRank: null,
-        };
-    }
-
-    const rank = await getWeeklyRankForUser(userId, { classId: latestEnrollment.classId });
-    return {
-        learnerMode,
-        leaderboardRank: rank !== null && rank <= 3 ? rank : null,
-    };
-}
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
     const session = await getServerSession(authOptions);

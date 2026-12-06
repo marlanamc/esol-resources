@@ -40,15 +40,13 @@ export function normalizeGuideTitle(title: string): string {
         .toLowerCase();
 }
 
-/**
- * Resolve a single canonical grammar guide activity ID.
- * This prevents writes to duplicate/legacy guide rows that share the same title.
- */
-export async function resolveCanonicalGrammarActivityId(input: {
+type GrammarActivityInput = {
     activityId?: string | null;
     slug?: string | null;
     title?: string | null;
-}): Promise<string | undefined> {
+};
+
+function getCandidateKeys(input: GrammarActivityInput) {
     const { activityId, slug, title } = input;
 
     const candidateIds = Array.from(
@@ -65,6 +63,17 @@ export async function resolveCanonicalGrammarActivityId(input: {
         ].filter(Boolean))
     ) as string[];
 
+    return { candidateIds, candidateTitles };
+}
+
+/**
+ * Resolve a single canonical grammar guide activity ID.
+ * This prevents writes to duplicate/legacy guide rows that share the same title.
+ */
+export async function resolveCanonicalGrammarActivityId(
+    input: GrammarActivityInput
+): Promise<string | undefined> {
+    const { candidateIds, candidateTitles } = getCandidateKeys(input);
     const candidates = await prisma.activity.findMany({
         where: {
             type: "guide",
@@ -89,4 +98,37 @@ export async function resolveCanonicalGrammarActivityId(input: {
 
     const [best] = [...candidates].sort((a, b) => scoreCandidate(b) - scoreCandidate(a));
     return best?.id;
+}
+
+/** Resolve all map guides in one read, retaining each guide's candidate ranking. */
+export async function resolveCanonicalGrammarActivityIdsForSlugs(
+    slugs: string[]
+): Promise<Map<string, string>> {
+    const keysBySlug = new Map([...new Set(slugs)].map(slug => [slug, getCandidateKeys({ slug })]));
+    const result = new Map<string, string>();
+    if (keysBySlug.size === 0) return result;
+
+    const keys = [...keysBySlug.values()];
+    const candidates = await prisma.activity.findMany({
+        where: {
+            type: "guide",
+            category: "grammar",
+            OR: [
+                { id: { in: [...new Set(keys.flatMap(key => key.candidateIds))] } },
+                { title: { in: [...new Set(keys.flatMap(key => key.candidateTitles))] } },
+            ],
+        },
+        select: { id: true, title: true, content: true, isReleased: true },
+        orderBy: [{ updatedAt: "desc" }, { createdAt: "desc" }],
+    });
+
+    for (const [slug, { candidateIds, candidateTitles }] of keysBySlug) {
+        // Filter before scoring: another guide's higher score must never win.
+        // Stable sort preserves the database's recency ordering for equal scores.
+        const [best] = candidates
+            .filter(candidate => candidateIds.includes(candidate.id) || candidateTitles.includes(candidate.title))
+            .sort((a, b) => scoreCandidate(b) - scoreCandidate(a));
+        if (best) result.set(slug, best.id);
+    }
+    return result;
 }

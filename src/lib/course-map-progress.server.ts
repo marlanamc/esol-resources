@@ -1,5 +1,5 @@
 import type { CourseMapUnit } from "@/lib/course-map";
-import { resolveCanonicalGrammarActivityId } from "@/lib/grammar-activity-resolution";
+import { resolveCanonicalGrammarActivityIdsForSlugs } from "@/lib/grammar-activity-resolution";
 import { prisma } from "@/lib/database/prisma";
 import { withPrismaReadRetry } from "@/lib/database/retry";
 import {
@@ -32,14 +32,7 @@ export async function enrichCourseMapUnitsWithGrammarIds(
     units: CourseMapUnit[]
 ): Promise<CourseMapUnit[]> {
     const slugs = collectGrammarReaderSlugs(units);
-    const slugToActivityId = new Map<string, string>();
-
-    await Promise.all(
-        slugs.map(async (slug) => {
-            const activityId = await resolveCanonicalGrammarActivityId({ slug });
-            if (activityId) slugToActivityId.set(slug, activityId);
-        })
-    );
+    const slugToActivityId = await resolveCanonicalGrammarActivityIdsForSlugs(slugs);
 
     return units.map((unit) => ({
         ...unit,

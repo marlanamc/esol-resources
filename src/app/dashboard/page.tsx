@@ -9,7 +9,7 @@ import { after } from "next/server";
 import { prisma } from "@/lib/database/prisma";
 import { withPrismaReadRetry } from "@/lib/database/retry";
 import { timedQuery } from "@/lib/shared/perf-log";
-import { trackLogin, getWeeklyRankForUser } from "@/lib/gamification/gamification";
+import { trackLogin } from "@/lib/gamification/gamification";
 import { logger } from "@/lib/shared/logger";
 import { parseCategoryData } from "@/lib/categoryData";
 import { renderAnnouncementMarkdown } from "@/utils/announcementMarkdown";
@@ -33,7 +33,7 @@ import { buildGlobalFeaturedActivitiesWhere } from "@/lib/featured-assignments";
 import { buildIndependentFeaturedAssignment } from "@/lib/independent-learning";
 import { buildActivityHref } from "@/lib/learner/navigation";
 import { expandClassIdsToSectionGroupIds } from "@/lib/section-group-classes";
-import { getLearnerState } from "@/lib/learner-mode";
+import { getDashboardLearnerState, getDashboardWeeklyRank } from "@/lib/dashboard-reads";
 import { isCatchUpPathEnabled } from "@/lib/catch-up-deadlines";
 import { AdminViewSwitcher } from "@/components/dashboard/AdminViewSwitcher";
 import { isAdminInStudentMode } from "@/lib/admin-student-view";
@@ -120,7 +120,7 @@ export default async function DashboardPage() {
     );
 
     if (userRole === "student") {
-        const learnerState = await withPrismaReadRetry(() => getLearnerState(prisma, userId)).catch(() => null);
+        const learnerState = await getDashboardLearnerState(userId).catch(() => null);
         if (!learnerState) return <main id="main-content" className="p-4 space-y-4"><SectionUnavailable title="Your dashboard" /><HelpfulLinksCard /></main>;
         const learnerMode = learnerState.mode;
 
@@ -479,7 +479,7 @@ export default async function DashboardPage() {
     ].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
     const firstClassId = enrollments[0]?.classId;
-    const studentLeaderboardRank = firstClassId ? await getWeeklyRankForUser(userId, { classId: firstClassId }).catch(() => null) : null;
+    const studentLeaderboardRank = firstClassId ? await getDashboardWeeklyRank(userId, firstClassId).catch(() => null) : null;
     // Accounts without an active class enrollment get no bar.
     const weeklyQuiz = <Suspense fallback={null}><WeeklyQuizSection userId={userId} /></Suspense>;
     const studyWeek = userRole === "student" ? <Suspense fallback={null}><StudyWeekSection userId={userId} /></Suspense> : null;
