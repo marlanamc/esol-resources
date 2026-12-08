@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Price Game: Mini Lessons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Follow-along sheet for the Price Game mini lessons. Matches the phrase bank sheets. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif; color: #000; background: #fff; font-size: 14px; line-height: 1.35; }
+  .page { width: 8.5in; height: 11in; padding: 0.35in 0.45in; display: flex; flex-direction: column; overflow: hidden; page-break-after: always; break-after: page; }
+  @media screen { body { background: #e6e6e6; padding: 24px 0; } .page { background: #fff; margin: 0 auto 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.25); } }
+  @media print { @page { size: letter portrait; margin: 0; } }
+
+  h1 { font-size: 22px; }
+  h2 { font-size: 18px; margin-bottom: 3px; }
+  h2 .small { font-weight: normal; font-size: 14px; }
+  h3 { font-size: 14px; margin-bottom: 3px; }
+  .name-row { display: flex; gap: 18px; align-items: flex-end; font-size: 18px; font-weight: bold; margin-bottom: 4px; }
+  .name-row .fill { flex: 1; border-bottom: 2px solid #000; height: 26px; }
+  .name-row .fill.date { flex: none; width: 1.3in; }
+  .title-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 8px; }
+  .title-row .sub { font-size: 14px; font-style: italic; }
+
+  .box { border: 2px solid #000; padding: 4px 10px 6px; margin-bottom: 6px; }
+  .box.game { border-style: dashed; }
+  .tag { display: inline-block; background: #000; color: #fff; font-size: 11px; font-weight: bold; padding: 1px 7px; margin-right: 6px; vertical-align: 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .rule { border: 1.5px solid #000; padding: 5px 9px; }
+  .rule p { margin-bottom: 2px; }
+  .no { margin-top: 3px; }
+  .no s { text-decoration-thickness: 2px; }
+  .ul { display: inline-block; border-bottom: 1.5px solid #000; min-width: 1in; height: 16px; vertical-align: -3px; }
+  .ul.s { min-width: .45in; }
+  .ul.l { min-width: 1.8in; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1.5px solid #000; padding: 3px 7px; text-align: left; vertical-align: middle; }
+  th { font-size: 14px; }
+  td { height: 24px; }
+  td.big { font-size: 18px; font-weight: bold; white-space: nowrap; width: 1in; }
+  td .ex, .ex { font-style: italic; }
+  table.grid td, table.grid th { text-align: center; font-size: 13px; padding: 3px 4px; }
+  table.grid td.lab, table.grid th.lab { text-align: left; font-weight: bold; width: 1.05in; }
+
+  .lines { list-style: none; columns: 2; column-gap: 14px; }
+  .lines li { margin-bottom: 2px; break-inside: avoid; }
+  .cb { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; vertical-align: -2px; margin-right: 6px; }
+
+  .fix { display: flex; flex-direction: column; gap: 2px; margin-top: 5px; }
+  .fix .wrong { font-size: 14px; }
+  .write-row { display: flex; align-items: flex-end; gap: 8px; height: 29px; }
+  .write-row .lab { flex: none; font-weight: bold; }
+  .write-row .fill { flex: 1; border-bottom: 1.5px solid #000; height: 24px; display: flex; align-items: flex-end; padding-bottom: 2px; }
+  .write-row .fill.example { font-style: italic; }
+
+  .hl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .hl > div { border: 1.5px solid #000; padding: 2px 7px; line-height: 1.25; }
+  .hl b { white-space: nowrap; }
+  .hl .choice { font-size: 13px; }
+
+  .sort { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .sort > div { border: 1.5px solid #000; padding: 4px 9px; }
+  .sort .slot { border-bottom: 1.5px solid #000; height: 23px; }
+  .bankw { border: 1.5px dashed #000; padding: 4px 9px; text-align: center; word-spacing: 4px; }
+  .bankw span { margin: 0 9px; white-space: nowrap; }
+
+  .check { border: 1.5px dashed #000; padding: 5px 9px; margin-top: auto; }
+  .check span { margin-right: 14px; white-space: nowrap; }
+  .key-note { font-size: 11px; font-style: italic; margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ============ FRONT ============ -->
+<section class="page">
+  <div class="name-row">Name: <span class="fill"></span> Date: <span class="fill date"></span></div>
+  <div class="title-row"><h1>The Price Game: Mini Lessons</h1><span class="sub">Follow along. Write on this page.</span></div>
+
+  <div class="box">
+    <h2><span class="tag">MINI LESSON 1</span>Prices <span class="small">How do we say a price?</span></h2>
+    <div class="two">
+      <table>
+        <tr><th>You see</th><th>You say</th></tr>
+        <tr><td class="big">$8.50</td><td class="ex">eight fifty</td></tr>
+        <tr><td class="big">$8.05</td><td>eight <span class="ul s"></span> five <span style="font-size:11px;display:block">or eight dollars and five cents</span></td></tr>
+        <tr><td class="big">$14.99</td><td></td></tr>
+        <tr><td class="big">$799</td><td></td></tr>
+        <tr><td class="big">$23,000</td><td class="ex">twenty-three thousand dollars</td></tr>
+        <tr><td class="big">$650,000</td><td>six hundred fifty <span class="ul"></span> dollars</td></tr>
+      </table>
+      <div>
+        <div class="rule">
+          <h3>The rule</h3>
+          <p>The dot <b>.</b> splits dollars and cents. Say <span class="ul s"></span> numbers.</p>
+          <p>The comma <b>,</b> means <span class="ul"></span>.</p>
+          <p class="no">&#10007; Don&rsquo;t say: <s>eight point fifty</s></p>
+        </div>
+        <h3 style="margin-top:6px">Read to your group <span style="font-weight:normal">(one line each)</span></h3>
+        <ul class="lines" style="columns:1">
+          <li><span class="cb"></span>A coffee is $3.25.</li>
+          <li><span class="cb"></span>Eggs are $4.09.</li>
+          <li><span class="cb"></span>A pizza is $18.75.</li>
+          <li><span class="cb"></span>A TV is $1,450.</li>
+          <li><span class="cb"></span>A car is $23,000.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fix">
+      <div class="wrong"><b>Fix the mistake:</b> $75,000 = &ldquo;seventy-five dollars&rdquo;</div>
+      <div class="write-row"><span class="lab">$75,000 =</span><span class="fill"></span></div>
+    </div>
+  </div>
+
+  <div class="box game">
+    <h2>Round 1: Closest Bid <span class="small">Captain: &ldquo;We think it costs $___.&rdquo;</span></h2>
+    <table class="grid">
+      <tr><th class="lab"></th><th>Eggs<br>(12)</th><th>Pizza</th><th>Winter coat</th><th>Big TV</th><th>Bike<br>(bonus)</th><th>Roses<br>(bonus)</th></tr>
+      <tr><td class="lab">We think&hellip;</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr>
+      <tr><td class="lab">Real price</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h2><span class="tag">MINI LESSON 2</span>Cheaper / more expensive <span class="small">How do we compare prices?</span></h2>
+    <div class="two">
+      <div>
+        <div class="rule" style="margin-bottom:6px">
+          <h3>Short word: add <u>-er</u></h3>
+          <p style="font-size:16px">cheap &rarr; cheap<span class="ul s"></span> than</p>
+        </div>
+        <div class="rule">
+          <h3>Long word: add <u>more</u></h3>
+          <p style="font-size:16px">expensive &rarr; <span class="ul"></span> expensive than</p>
+        </div>
+        <p class="no">&#10007; Don&rsquo;t say: <s>more cheaper</s> &nbsp; <s>cheaper that</s></p>
+      </div>
+      <div>
+        <h3>Examples</h3>
+        <p>Coffee is <b>cheaper than</b> $5.</p>
+        <p>Rent is <b>more expensive than</b> $1,900.</p>
+        <p>A T pass is <b>cheaper than</b> $120.</p>
+        <h3 style="margin-top:6px">Read to your group <span style="font-weight:normal">(one line each)</span></h3>
+        <ul class="lines" style="columns:1">
+          <li><span class="cb"></span>Milk is more expensive than $2.50.</li>
+          <li><span class="cb"></span>Bananas are cheaper than $4.</li>
+          <li><span class="cb"></span>A haircut is more expensive than $15.</li>
+          <li><span class="cb"></span>Rice is cheaper than $40.</li>
+          <li><span class="cb"></span>A house is more expensive than a car.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fix">
+      <div class="wrong"><b>Fix the mistake:</b> A big TV is expensiver than a bicycle.</div>
+      <div class="write-row"><span class="fill"></span></div>
+    </div>
+  </div>
+
+  <div class="box game" style="margin-bottom:0">
+    <h2>Round 2: Higher or Lower <span class="small">Read the price. Then circle your answer.</span></h2>
+    <div class="hl">
+      <div><b>Coffee</b>&hellip; than $5.00<div class="choice">cheaper / more expensive</div></div>
+      <div><b>Milk</b>&hellip; than $2.50<div class="choice">cheaper / more expensive</div></div>
+      <div><b>Movie</b>&hellip; than $11<div class="choice">cheaper / more expensive</div></div>
+      <div><b>T pass</b>&hellip; than $120<div class="choice">cheaper / more expensive</div></div>
+      <div><b>iPhone</b>&hellip; than $1,200<div class="choice">cheaper / more expensive</div></div>
+      <div><b>Rent</b>&hellip; than $1,900<div class="choice">cheaper / more expensive</div></div>
+      <div><b>Corolla</b>&hellip; than $35,000<div class="choice">cheaper / more expensive</div></div>
+      <div><b>House</b>&hellip; than $400,000<div class="choice">cheaper / more expensive</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACK ============ -->
+<section class="page">
+  <div class="title-row"><h1>The Price Game: Mini Lessons</h1><span class="sub">Side 2</span></div>
+
+  <div class="box">
+    <h2><span class="tag">MINI LESSON 3</span>For / since <span class="small">How long?</span></h2>
+    <div class="two">
+      <div class="rule">
+        <h3><u>since</u> + the start</h3>
+        <p>since 2019 &nbsp;&middot;&nbsp; since Monday &nbsp;&middot;&nbsp; since I was 20</p>
+        <h3 style="margin-top:4px"><u>for</u> + how long</h3>
+        <p>for seven years &nbsp;&middot;&nbsp; for two weeks &nbsp;&middot;&nbsp; for a long time</p>
+      </div>
+      <div class="rule">
+        <h3>have / has + V3</h3>
+        <p>The subway fare <b>has been</b> $2.40 <b>since</b> 2019.</p>
+        <p>The subway fare <b>has been</b> $2.40 <b>for</b> seven years.</p>
+        <p class="no">&#10007; Don&rsquo;t say: <s>I live here since 2019.</s></p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:7px">Sort the words. Write them in the right box.</h3>
+    <div class="bankw"><span>last summer</span><span>ten minutes</span><span>January 1st</span><span>six months</span><span>I was a child</span><span>three days</span></div>
+    <div class="sort">
+      <div><h3>since</h3><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+      <div><h3>for</h3><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+    </div>
+
+    <h3 style="margin-top:8px">Make it true for you. Then read it to your group.</h3>
+    <div class="write-row"><span class="lab">1.</span><span class="fill">I have lived in Boston <b>&nbsp;since&nbsp;</b></span></div>
+    <div class="write-row"><span class="lab">2.</span><span class="fill">I have lived in Boston <b>&nbsp;for&nbsp;</b></span></div>
+    <div class="write-row"><span class="lab">3.</span><span class="fill">I have had my phone <b>&nbsp;for&nbsp;</b></span></div>
+    <div class="write-row"><span class="lab">4.</span><span class="fill">I have studied English <b>&nbsp;since&nbsp;</b></span></div>
+    <div class="write-row"><span class="lab">5.</span><span class="fill">I have known my best friend <b>&nbsp;for&nbsp;</b></span></div>
+
+    <div class="fix">
+      <div class="wrong"><b>Fix the mistake:</b> I have lived here since three years.</div>
+      <div class="write-row"><span class="fill"></span></div>
+    </div>
+  </div>
+
+  <div class="box game">
+    <h2>Round 3: Time Machine <span class="small">When did the price change? Guess the year.</span></h2>
+    <table class="grid">
+      <tr><th class="lab"></th><th>Subway ride<br>$2.25 &rarr; $2.40</th><th>MA minimum wage<br>$14.25 &rarr; $15.00</th><th>U.S. minimum wage<br>$6.55 &rarr; $7.25</th></tr>
+      <tr><td class="lab">Our guess</td><td></td><td></td><td></td></tr>
+      <tr><td class="lab">Real year</td><td></td><td></td><td></td></tr>
+    </table>
+    <h3 style="margin-top:6px">Write two sentences with your team.</h3>
+    <div class="write-row"><span class="fill">The subway fare has been $2.40 <b>&nbsp;since&nbsp;</b></span></div>
+    <div class="write-row"><span class="fill">The subway fare has been $2.40 <b>&nbsp;for&nbsp;</b></span></div>
+  </div>
+
+  <div class="box game">
+    <h2>Round 5: The $100 Showcase <span class="small">Buy gifts for your family.</span></h2>
+    <div class="write-row"><span class="fill">We bought</span></div>
+    <div class="write-row"><span class="fill">Together they cost $<span class="ul s" style="border:0"></span></span><span class="fill">We have $<span class="ul s" style="border:0"></span></span><span class="lab">left.</span></div>
+  </div>
+
+  <div class="check">
+    <b>Check:</b>
+    <span><span class="cb"></span>I can say prices.</span>
+    <span><span class="cb"></span>I can compare prices.</span>
+    <span><span class="cb"></span>I can use since and for.</span>
+  </div>
+</section>
+
+</body>
+</html>
