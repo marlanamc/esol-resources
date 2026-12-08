@@ -285,7 +285,10 @@
   table.roll td.die span { display: block; font-size: 13px; font-weight: bold; margin-top: 4px; line-height: 1.2; }
   .guess { border: 2px dashed #000; padding: 8px 12px; margin-top: auto; }
   .guess h2 { font-size: 20px; }
-  .guess ol.items li { font-size: 16px; }
+  .fukey { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 14px; }
+  .fukey div { font-size: 16px; line-height: 1.3; }
+  .fukey b { display: block; font-size: 18px; }
+  .fukey span { font-style: italic; }
 </style>
 </head>
 <body>
@@ -385,8 +388,8 @@
   </div>
   <div class="task">
     <h2>B. Say it. They answer.</h2>
-    <p class="how">Go around the group. <b>One person</b> picks sentence <b>a</b> or <b>b</b> and says it. Don&rsquo;t point! <b>Everyone else</b> says the answer that matches. Wrong answer? Say it again, slowly. Then the next person picks a sentence.</p>
-    <table class="respond"><tr><th></th><th>One person says&hellip;</th><th>The group answers&hellip;</th></tr><tr><td class="n">1</td><td><b>a.</b> I want to <b>leave</b> here.<br><b>b.</b> I want to <b>live</b> here.</td><td><b>a.</b> Why? What&rsquo;s wrong?<br><b>b.</b> Me too! It&rsquo;s a nice street.</td></tr><tr><td class="n">2</td><td><b>a.</b> Can you <b>fill</b> it?<br><b>b.</b> Can you <b>feel</b> it?</td><td><b>a.</b> Sure. With water?<br><b>b.</b> Yes. It&rsquo;s very soft.</td></tr><tr><td class="n">3</td><td><b>a.</b> Don&rsquo;t <b>slip</b>!<br><b>b.</b> Don&rsquo;t <b>sleep</b>!</td><td><b>a.</b> Thanks. The floor is wet.<br><b>b.</b> Sorry, I&rsquo;m so tired.</td></tr><tr><td class="n">4</td><td><b>a.</b> I&rsquo;m going to the <b>vet</b>.<br><b>b.</b> I&rsquo;m going to <b>bet</b>.</td><td><b>a.</b> Oh no! Is your cat sick?<br><b>b.</b> Be careful with your money!</td></tr><tr><td class="n">5</td><td><b>a.</b> Did you see the <b>boat</b>?<br><b>b.</b> Did you see the <b>vote</b>?</td><td><b>a.</b> Yes, a big one on the water.<br><b>b.</b> Yes. Ana won!</td></tr></table>
+    <p class="how">Go around the group. <b>One person</b> picks sentence <b>a</b> or <b>b</b> and says it. Don&rsquo;t point! The <b>person on your right</b> says the answer that matches. Wrong answer? Say it again, slowly. Then that person picks the next sentence.</p>
+    <table class="respond"><tr><th></th><th>One person says&hellip;</th><th>The person on the right answers&hellip;</th></tr><tr><td class="n">1</td><td><b>a.</b> I want to <b>leave</b> here.<br><b>b.</b> I want to <b>live</b> here.</td><td><b>a.</b> Why? What&rsquo;s wrong?<br><b>b.</b> Me too! It&rsquo;s a nice street.</td></tr><tr><td class="n">2</td><td><b>a.</b> Can you <b>fill</b> it?<br><b>b.</b> Can you <b>feel</b> it?</td><td><b>a.</b> Sure. With water?<br><b>b.</b> Yes. It&rsquo;s very soft.</td></tr><tr><td class="n">3</td><td><b>a.</b> Don&rsquo;t <b>slip</b>!<br><b>b.</b> Don&rsquo;t <b>sleep</b>!</td><td><b>a.</b> Thanks. The floor is wet.<br><b>b.</b> Sorry, I&rsquo;m so tired.</td></tr><tr><td class="n">4</td><td><b>a.</b> I&rsquo;m going to the <b>vet</b>.<br><b>b.</b> I&rsquo;m going to <b>bet</b>.</td><td><b>a.</b> Oh no! Is your cat sick?<br><b>b.</b> Be careful with your money!</td></tr><tr><td class="n">5</td><td><b>a.</b> Did you see the <b>boat</b>?<br><b>b.</b> Did you see the <b>vote</b>?</td><td><b>a.</b> Yes, a big one on the water.<br><b>b.</b> Yes. Ana won!</td></tr></table>
   </div>
 </section>
 <section class="page "><div class="keytag">ANSWER KEY</div>
@@ -448,12 +451,9 @@
   <p class="how"><b>Roll</b> &rarr; find your row &rarr; pick a question &rarr; <b>&#10007;</b> it. Answer with a <b>number</b>.</p>
   <table class="roll"><tr><td class="die">&#9856;<span>Years</span></td><td>What year did you get your first cell phone?</td><td>What year did you start English class?</td><td>What is an important year in your life? Why?</td><td>What year was the oldest person in your family born? (Guess!)</td></tr><tr><td class="die">&#9857;<span>Prices</span></td><td>How much is a gallon of milk at your store?</td><td>How much is a haircut near you?</td><td>What is the most expensive thing you bought this year? How much was it?</td><td>How much is a bus or train ride here? Is it cheap?</td></tr><tr><td class="die">&#9858;<span>Time + how many</span></td><td>What time does your work day end?</td><td>How many languages can you speak?</td><td>How long does it take you to get to class?</td><td>How many hours do you sleep on a work night?</td></tr><tr><td class="die">&#9859;<span>Have you ever&hellip;?</span></td><td>Have you ever bought something for more than $500? What was it?</td><td>Have you ever sold something online? How much did you get?</td><td>Have you ever won money or a prize? How much?</td><td>Have you ever paid too much for something? How much?</td></tr><tr><td class="die">&#9860;<span>Just / already / yet</span></td><td>What have you already bought for winter? How much did it cost?</td><td>What have you just bought this week? How much was it?</td><td>How many hours have you already worked this week?</td><td>Have you paid all your bills yet this month? How many bills do you have?</td></tr><tr><td class="die">&#9861;<span>Big numbers + fun</span></td><td>Is there a lucky number in your country? What is it?</td><td>About how many people live in your hometown?</td><td>How old is the oldest person in your family?</td><td><b>Your choice!</b> Ask any question with a number.</td></tr></table>
   <div class="task guess">
-    <h2>Finished? Play &ldquo;Guess my number&rdquo;</h2>
-    <ol class="items play" style="list-style:none;">
-      <li><b class="n">1.</b> Write a <b>true</b> number about you on a paper. Don&rsquo;t show it! <span class="small">(the year your child was born &middot; your bus fare &middot; your shoe size)</span></li>
-      <li><b class="n">2.</b> Tell the group what it is: &ldquo;It&rsquo;s <b>the year I got my first job</b>.&rdquo;</li>
-      <li><b class="n">3.</b> They guess: &ldquo;Is it <b>two thousand five</b>?&rdquo; You say only <b>&ldquo;Higher&rdquo;</b> or <b>&ldquo;Lower.&rdquo;</b></li>
-    </ol>
+    <h2>Follow-up question key</h2>
+    <p class="how">After the answer, ask <b>one more question</b>. Start with a question word:</p>
+    <div class="fukey"><div><b>When?</b><span>When did you buy it?</span></div><div><b>Where?</b><span>Where did you buy it?</span></div><div><b>Really? Why?</b><span>Really? Why did you sell it?</span></div><div><b>How much?</b><span>How much was the ticket?</span></div><div><b>How many?</b><span>How many people were there?</span></div><div><b>What year?</b><span>What year was that?</span></div></div>
   </div>
 </section>
 <section class="page rw"><div class="keytag">ANSWER KEY</div>
