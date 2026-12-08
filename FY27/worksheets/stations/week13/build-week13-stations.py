@@ -176,8 +176,8 @@ def speak(p, key):
   </div>
   <div class="task">
     <h2>B. Say it. They answer.</h2>
-    <p class="how">Go around the group. <b>One person</b> picks sentence <b>a</b> or <b>b</b> and says it. Don&rsquo;t point! <b>Everyone else</b> says the answer that matches. Wrong answer? Say it again, slowly. Then the next person picks a sentence.</p>
-    <table class="respond"><tr><th></th><th>One person says&hellip;</th><th>The group answers&hellip;</th></tr>{resp}</table>
+    <p class="how">Go around the group. <b>One person</b> picks sentence <b>a</b> or <b>b</b> and says it. Don&rsquo;t point! The <b>person on your right</b> says the answer that matches. Wrong answer? Say it again, slowly. Then that person picks the next sentence.</p>
+    <table class="respond"><tr><th></th><th>One person says&hellip;</th><th>The person on the right answers&hellip;</th></tr>{resp}</table>
   </div>"""
     cells = "".join("<div></div>" for _ in range(9))
     shop = "".join(f'<tr><td class="n">{i}</td>{p.td(it)}{p.td(f"${pr}")}</tr>' for i, (it, pr) in enumerate(SHOP, 1))
@@ -238,6 +238,13 @@ TOPICS = [
                            "<b>Your choice!</b> Ask any question with a number."]),
 ]
 FOLLOW = ["When?", "How much?", "How many?", "What year?", "Really? Why?", "Where?"]
+# Page 7 reminder box: each follow-up word with one example question.
+FOLLOW_KEY = [("When?", "When did you buy it?"),
+              ("Where?", "Where did you buy it?"),
+              ("Really? Why?", "Really? Why did you sell it?"),
+              ("How much?", "How much was the ticket?"),
+              ("How many?", "How many people were there?"),
+              ("What year?", "What year was that?")]
 
 
 # Station 3 answer ideas: one table copy (print 1-2). Same order as TOPICS. (sample answer, the number in words)
@@ -337,12 +344,9 @@ def game(p, key):
     page6 = f"""  <p class="how"><b>Roll</b> &rarr; find your row &rarr; pick a question &rarr; <b>&#10007;</b> it. Answer with a <b>number</b>.</p>
   <table class="roll">{rows}</table>
   <div class="task guess">
-    <h2>Finished? Play &ldquo;Guess my number&rdquo;</h2>
-    <ol class="items play" style="list-style:none;">
-      <li><b class="n">1.</b> Write a <b>true</b> number about you on a paper. Don&rsquo;t show it! <span class="small">(the year your child was born &middot; your bus fare &middot; your shoe size)</span></li>
-      <li><b class="n">2.</b> Tell the group what it is: &ldquo;It&rsquo;s <b>the year I got my first job</b>.&rdquo;</li>
-      <li><b class="n">3.</b> They guess: &ldquo;Is it <b>two thousand five</b>?&rdquo; You say only <b>&ldquo;Higher&rdquo;</b> or <b>&ldquo;Lower.&rdquo;</b></li>
-    </ol>
+    <h2>Follow-up question key</h2>
+    <p class="how">After the answer, ask <b>one more question</b>. Start with a question word:</p>
+    <div class="fukey">{"".join(f"<div><b>{w}</b><span>{ex}</span></div>" for w, ex in FOLLOW_KEY)}</div>
   </div>"""
     sub = "Roll &amp; Talk &middot; with your group &middot; no writing!"
     return (L.page("g3", "STATION 3: GAME", sub, 6, page5, key)
@@ -398,7 +402,10 @@ G_CSS = """
   table.roll td.die span { display: block; font-size: 13px; font-weight: bold; margin-top: 4px; line-height: 1.2; }
   .guess { border: 2px dashed #000; padding: 8px 12px; margin-top: auto; }
   .guess h2 { font-size: 20px; }
-  .guess ol.items li { font-size: 16px; }
+  .fukey { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 14px; }
+  .fukey div { font-size: 16px; line-height: 1.3; }
+  .fukey b { display: block; font-size: 18px; }
+  .fukey span { font-style: italic; }
 """
 
 
@@ -634,7 +641,7 @@ def leader_guide():
   <table class="timeline">
     <tr><td>3 min</td><td><b>Warm up.</b> <i>very cheap / berry chip</i>. Exaggerate both.</td></tr>
     <tr><td>4 min</td><td><b>A. Listen and circle.</b> Say each word twice, naturally. Then check.</td></tr>
-    <tr><td>5 min</td><td><b>B. Say it, they answer.</b> Go around the group. Model #1 both ways first. If the group&rsquo;s reply doesn&rsquo;t match, the speaker tries again.</td></tr>
+    <tr><td>5 min</td><td><b>B. Say it, they answer.</b> Go around the group: the person on the speaker&rsquo;s right answers, then picks the next sentence. Model #1 both ways first. If the reply doesn&rsquo;t match, the speaker tries again, slowly.</td></tr>
     <tr><td>5 min</td><td><b>C. Bingo.</b> Call the 12 words in any order (tick them off). Winner reads their line back.</td></tr>
     <tr><td>5 min</td><td><b>D. Shopping list.</b> Read each line twice. Check prices, then add up together.</td></tr>
     <tr><td>3 min</td><td><b>E. Tongue twisters.</b> End on a laugh.</td></tr>
@@ -679,7 +686,7 @@ def leader_guide():
   </div>
   <div class="box">
     <h2>Station 3: GAME, Roll &amp; Talk (pages 6&ndash;7)</h2>
-    <p>Pure conversation, no writing. Roll one die &rarr; that row on page 7 &rarr; pick a question. Every answer needs a <b>number</b>; someone asks one follow-up. The group gives the points. Learners can make up a number or say &ldquo;Pass.&rdquo; Rows: &#9856; years + dates &middot; &#9857; prices &middot; &#9858; time + how many &middot; &#9859; have you ever &middot; &#9860; just / already / yet &middot; &#9861; big numbers + fun. Early finishers: <i>Guess my number</i> (higher / lower) at the bottom of page 7.</p>
+    <p>Pure conversation, no writing. Roll one die &rarr; that row on page 7 &rarr; pick a question. Every answer needs a <b>number</b>; someone asks one follow-up. The group gives the points. Learners can make up a number or say &ldquo;Pass.&rdquo; Rows: &#9856; years + dates &middot; &#9857; prices &middot; &#9858; time + how many &middot; &#9859; have you ever &middot; &#9860; just / already / yet &middot; &#9861; big numbers + fun. The bottom of page 7 has a follow-up question key: point to it when a learner gets stuck on step 3.</p>
     <p><b>Listen for:</b> years (<i>nineteen ninety-eight</i>, not <s>one thousand nine hundred&hellip;</s>) &middot; 13 / 30 stress &middot; <s>hundreds</s> / <s>thousands</s> &middot; <i>Have you ever <s>buy</s> &rarr; bought</i> &middot; <i>I&rsquo;ve already <s>buy</s> &rarr; bought</i>. Recast, don&rsquo;t stop the game.</p>
   </div>
   <div class="box">
