@@ -50,7 +50,7 @@ REPL = [
     ('<span class="lab">$75,000 =</span><span class="fill"></span>',
      f'<span class="lab">$75,000 =</span><span class="fill">{a("seventy-five thousand dollars")}</span>', 1),
     ('<td class="lab">Real price</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td>',
-     '<td class="lab">Real price</td>' + "".join(f"<td>{a(p)}</td>" for p in ["$16.40", "$65", "$249", "$380", "$499.99", "$29,990"]), 1),
+     '<td class="lab">Real price</td>' + "".join(f"<td>{a(p)}</td>" for p in ["$12.99", "$65", "$249", "$380", "$499.99", "$29,990"]), 1),
     ('<td class="lab">We think&hellip;</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td>',
      '<td class="lab">We think&hellip;</td><td colspan="6"><i>Team answers. Closest without going over wins.</i></td>', 1),
     # Lesson 2
@@ -67,12 +67,19 @@ REPL = [
      '<td class="lab">Real year</td>' + "".join(f"<td>{a(y)}</td>" for y in ["2019", "2023", "2009"]), 1),
     ('$2.40 <b>&nbsp;since&nbsp;</b></span>', f'$2.40 <b>&nbsp;since&nbsp;</b>{a("2019.")}</span>', 1),
     ('$2.40 <b>&nbsp;for&nbsp;</b></span>', f'$2.40 <b>&nbsp;for&nbsp;</b>{a("seven years.")}</span>', 1),
-    # Showcase (example answer)
-    ('<span class="small">Buy gifts for your family.</span>',
-     '<span class="small">Answers will vary. Example:</span>', 1),
-    ('<span class="fill">We bought</span>', f'<span class="fill">We bought&nbsp;{a("winter gloves, a warm scarf, and a chocolate cake.")}</span>', 1),
-    ('Together they cost $<span class="ul s" style="border:0"></span>', f'Together they cost ${a("58.49")}', 1),
-    ('We have $<span class="ul s" style="border:0"></span>', f'We have ${a("41.51")}', 1),
+    # Showcase (example answer: the cheapest way to make everyone happy)
+    ('<span class="small">Budget: <b>$150</b>. Make everyone happy!</span>',
+     '<span class="small">Answers will vary. Example (everyone is happy):</span>', 1),
+    ('<span>3 roast chickens + rice $35.00</span></td><td class="pr">$</td>',
+     f'<span class="circ">3 roast chickens + rice $35.00</span></td><td class="pr">{a("$35.00")}</td>', 1),
+    ('<span>warm slippers $19.99</span>', '<span class="circ">warm slippers $19.99</span>', 1),
+    ('<span>body lotion, a similar smell $16.95</span>', '<span class="circ">body lotion, a similar smell $16.95</span>', 1),
+    ('<span>gaming headphones $39.99</span>', '<span class="circ">gaming headphones $39.99</span>', 1),
+    ('<span>soccer ball $21.49</span>', '<span class="circ">soccer ball $21.49</span>', 1),
+    ('Together they cost $<span class="ul s" style="border:0"></span>', f'Together they cost ${a("133.42")}', 1),
+    ('We have $<span class="ul s" style="border:0"></span>', f'We have ${a("16.58")}', 1),
+    ('<div class="write-row"><span class="lab">Why?</span><span class="fill">We bought</span><span class="lab">for</span><span class="fill"></span><span class="lab">because</span><span class="fill"></span></div>\n    <div class="write-row"><span class="lab">Why?</span><span class="fill">We bought</span><span class="lab">for</span><span class="fill"></span><span class="lab">because</span><span class="fill"></span></div>',
+     f'<div class="write-row"><span class="lab">Why?</span><span class="fill">{a("We bought body lotion for my sister because the perfume is too expensive.")}</span></div>\n    <div class="write-row"><span class="lab">Why?</span><span class="fill">{a("We bought roast chickens for dinner because they are cheaper than the pizzas.")}</span></div>', 1),
 ]
 for old, new, n in REPL:
     found = html.count(old)
@@ -91,12 +98,18 @@ for wrong, right in FIXES:
 
 # Round 2: circle the right word, add the real price (game order)
 R2 = [("cheaper", "about $3"), ("more expensive", "$8.99"), ("more expensive", "about $17"),
-      ("cheaper", "$90"), ("cheaper", "$899"), ("more expensive", "$139"),
+      ("cheaper", "$90"), ("more expensive", "$1,199"), ("more expensive", "$139"),
       ("cheaper", "$24,620"), ("more expensive", "about $650,000")]
 choice = '<div class="choice">cheaper / more expensive</div>'
 assert html.count(choice) == len(R2)
 for word, real in R2:
     html = html.replace(choice, f'<div class="choice">{circ(word, real)}</div>', 1)
+
+# Showcase prices for Mom, sister, nephew, niece (table order)
+for price in ["$19.99", "$16.95", "$39.99", "$21.49"]:
+    assert '<td class="pr">$</td>' in html
+    html = html.replace('<td class="pr">$</td>', f'<td class="pr">{a(price)}</td>', 1)
+assert '<td class="pr">$</td>' not in html
 
 assert 'class="ul' not in html, "a blank was left unfilled"
 OUT.write_text(html)
