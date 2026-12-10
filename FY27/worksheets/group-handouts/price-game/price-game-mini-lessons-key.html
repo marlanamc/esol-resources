@@ -69,6 +69,19 @@
 
   .check { border: 1.5px dashed #000; padding: 5px 9px; margin-top: auto; }
   .check span { margin-right: 14px; white-space: nowrap; }
+  table.shop { table-layout: fixed; }
+  table.shop td { font-size: 12px; padding: 1px 5px; height: 20px; }
+  .side2 .write-row { height: 26px; }
+  .side2 .box { margin-bottom: 4px; }
+  .side2 .sort .slot { height: 20px; }
+  .side2 .check { padding: 3px 9px; }
+  table.shop td.who { font-weight: bold; white-space: nowrap; width: 2.4in; }
+  table.shop td.who small, table.shop td.who i { font-weight: normal; }
+  table.shop td.opts span { white-space: nowrap; margin-right: 10px; }
+  table.shop td.opts span:last-child { margin-right: 0; }
+  table.shop .circ { padding: 0 3px; border-width: 1.5px; }
+  table.shop td.pr { width: .7in; font-weight: bold; }
+  table.shop td.tot { text-align: right; border: 0; }
   .key-note { font-size: 11px; font-style: italic; margin-top: 3px; }
   .ans { font-weight: bold; font-style: italic; }
   .circ { border: 2px solid #000; border-radius: 99px; padding: 0 6px; font-weight: bold; }
@@ -119,9 +132,9 @@
   <div class="box game">
     <h2>Round 1: Closest Bid <span class="small">Captain: &ldquo;We think it costs $___.&rdquo;</span></h2>
     <table class="grid">
-      <tr><th class="lab"></th><th>20 stamps</th><th>Costco<br>(1 year)</th><th>AirPods<br>Pro 3</th><th>North Face<br>jacket</th><th>Switch 2<br>(bonus)</th><th>2027 Accord<br>(bonus)</th></tr>
+      <tr><th class="lab"></th><th>Spotify<br>(1 month)</th><th>Costco<br>(1 year)</th><th>AirPods<br>Pro 3</th><th>North Face<br>jacket</th><th>Switch 2<br>(bonus)</th><th>2027 Accord<br>(bonus)</th></tr>
       <tr><td class="lab">We think&hellip;</td><td colspan="6"><i>Team answers. Closest without going over wins.</i></td></tr>
-      <tr><td class="lab">Real price</td><td><span class="ans">$16.40</span></td><td><span class="ans">$65</span></td><td><span class="ans">$249</span></td><td><span class="ans">$380</span></td><td><span class="ans">$499.99</span></td><td><span class="ans">$29,990</span></td></tr>
+      <tr><td class="lab">Real price</td><td><span class="ans">$12.99</span></td><td><span class="ans">$65</span></td><td><span class="ans">$249</span></td><td><span class="ans">$380</span></td><td><span class="ans">$499.99</span></td><td><span class="ans">$29,990</span></td></tr>
     </table>
   </div>
 
@@ -147,7 +160,7 @@
         <h3 style="margin-top:6px">Read to your group <span style="font-weight:normal">(one line each)</span></h3>
         <ul class="lines" style="columns:1">
           <li><span class="cb"></span>Netflix is more expensive than $5.</li>
-          <li><span class="cb"></span>An iPhone is cheaper than $1,200.</li>
+          <li><span class="cb"></span>An iPhone 18 Pro is more expensive than $1,000.</li>
           <li><span class="cb"></span>A movie ticket is more expensive than $11.</li>
           <li><span class="cb"></span>A Corolla is cheaper than $35,000.</li>
           <li><span class="cb"></span>A house is more expensive than a car.</li>
@@ -167,7 +180,7 @@
       <div><b>Netflix</b>&hellip; than $5<div class="choice"><span class="circ">more expensive</span> <span class="ans">$8.99</span></div></div>
       <div><b>Movie</b>&hellip; than $11<div class="choice"><span class="circ">more expensive</span> <span class="ans">~$17</span></div></div>
       <div><b>T pass</b>&hellip; than $120<div class="choice"><span class="circ">cheaper</span> <span class="ans">$90</span></div></div>
-      <div><b>iPhone</b>&hellip; than $1,200<div class="choice"><span class="circ">cheaper</span> <span class="ans">$899</span></div></div>
+      <div><b>iPhone</b>&hellip; than $1,000<div class="choice"><span class="circ">more expensive</span> <span class="ans">$1,199</span></div></div>
       <div><b>Amazon Prime</b>&hellip; than $99<div class="choice"><span class="circ">more expensive</span> <span class="ans">$139</span></div></div>
       <div><b>Corolla</b>&hellip; than $35,000<div class="choice"><span class="circ">cheaper</span> <span class="ans">$24,620</span></div></div>
       <div><b>House</b>&hellip; than $400,000<div class="choice"><span class="circ">more expensive</span> <span class="ans">~$650,000</span></div></div>
@@ -176,7 +189,7 @@
 </section>
 
 <!-- ============ BACK ============ -->
-<section class="page">
+<section class="page side2">
   <div class="title-row"><h1>The Price Game: Mini Lessons &middot; ANSWER KEY</h1><span class="sub">Side 2</span></div>
 
   <div class="box">
@@ -229,9 +242,17 @@
   </div>
 
   <div class="box game">
-    <h2>Round 5: The $100 Showcase <span class="small">Answers will vary. Example:</span></h2>
-    <div class="write-row"><span class="fill">We bought&nbsp;<span class="ans">winter gloves, a warm scarf, and a chocolate cake.</span></span></div>
-    <div class="write-row"><span class="fill">Together they cost $<span class="ans">58.49</span></span><span class="fill">We have $<span class="ans">41.51</span></span><span class="lab">left.</span></div>
+    <h2>Round 5: Holiday Party Showcase <span class="small">Answers will vary. Example (everyone is happy):</span></h2>
+    <table class="shop">
+      <tr><td class="who">Dinner <small>(10 people)</small>: <i>&ldquo;Everyone is hungry!&rdquo;</i></td><td class="opts"><span>4 large pizzas $60.00</span><span class="circ">3 roast chickens + rice $35.00</span></td><td class="pr"><span class="ans">$35.00</span></td></tr>
+      <tr><td class="who">Mom: <i>&ldquo;I&rsquo;m always cold!&rdquo;</i></td><td class="opts"><span>North Face jacket $380.00</span><span class="circ">warm slippers $19.99</span><span>coffee mug $8.49</span></td><td class="pr"><span class="ans">$19.99</span></td></tr>
+      <tr><td class="who">Sister: <i>&ldquo;I really want perfume!&rdquo;</i></td><td class="opts"><span>Chanel perfume $150.00</span><span class="circ">body lotion, a similar smell $16.95</span></td><td class="pr"><span class="ans">$16.95</span></td></tr>
+      <tr><td class="who">Nephew <small>(12)</small>: <i>&ldquo;I love video games!&rdquo;</i></td><td class="opts"><span>Switch 2 $499.99</span><span class="circ">gaming headphones $39.99</span><span>3 pairs of socks $9.99</span></td><td class="pr"><span class="ans">$39.99</span></td></tr>
+      <tr><td class="who">Niece <small>(6)</small>: <i>&ldquo;I love soccer!&rdquo;</i></td><td class="opts"><span class="circ">soccer ball $21.49</span><span>teddy bear $15.75</span></td><td class="pr"><span class="ans">$21.49</span></td></tr>
+      <tr><td colspan="3" class="tot">Together they cost $<span class="ans">133.42</span> &nbsp;&middot;&nbsp; We have $<span class="ans">16.58</span> left.</td></tr>
+    </table>
+    <div class="write-row"><span class="lab">Why?</span><span class="fill"><span class="ans">We bought body lotion for my sister because the perfume is too expensive.</span></span></div>
+    <div class="write-row"><span class="lab">Why?</span><span class="fill"><span class="ans">We bought roast chickens for dinner because they are cheaper than the pizzas.</span></span></div>
   </div>
 
   <div class="check">
