@@ -50,7 +50,7 @@ REPL = [
     ('<span class="lab">$75,000 =</span><span class="fill"></span>',
      f'<span class="lab">$75,000 =</span><span class="fill">{a("seventy-five thousand dollars")}</span>', 1),
     ('<td class="lab">Real price</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td>',
-     '<td class="lab">Real price</td>' + "".join(f"<td>{a(p)}</td>" for p in ["$4", "$18", "$50", "$450", "$200", "$30"]), 1),
+     '<td class="lab">Real price</td>' + "".join(f"<td>{a(p)}</td>" for p in ["$16.40", "$65", "$249", "$380", "$499.99", "$28,395"]), 1),
     ('<td class="lab">We think&hellip;</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td>',
      '<td class="lab">We think&hellip;</td><td colspan="6"><i>Team answers. Closest without going over wins.</i></td>', 1),
     # Lesson 2
