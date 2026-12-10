@@ -50,7 +50,7 @@ REPL = [
     ('<span class="lab">$75,000 =</span><span class="fill"></span>',
      f'<span class="lab">$75,000 =</span><span class="fill">{a("seventy-five thousand dollars")}</span>', 1),
     ('<td class="lab">Real price</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td>',
-     '<td class="lab">Real price</td>' + "".join(f"<td>{a(p)}</td>" for p in ["$16.40", "$65", "$249", "$380", "$499.99", "$28,695"]), 1),
+     '<td class="lab">Real price</td>' + "".join(f"<td>{a(p)}</td>" for p in ["$16.40", "$65", "$249", "$380", "$499.99", "$29,990"]), 1),
     ('<td class="lab">We think&hellip;</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td>',
      '<td class="lab">We think&hellip;</td><td colspan="6"><i>Team answers. Closest without going over wins.</i></td>', 1),
     # Lesson 2
@@ -90,9 +90,9 @@ for wrong, right in FIXES:
     assert k == 1, wrong
 
 # Round 2: circle the right word, add the real price (game order)
-R2 = [("cheaper", "about $3"), ("more expensive", "about $4.50"), ("more expensive", "about $17"),
-      ("cheaper", "$90"), ("cheaper", "$799"), ("more expensive", "about $3,000"),
-      ("cheaper", "about $23,000"), ("more expensive", "about $650,000")]
+R2 = [("cheaper", "about $3"), ("more expensive", "$8.99"), ("more expensive", "about $17"),
+      ("cheaper", "$90"), ("cheaper", "$899"), ("more expensive", "$139"),
+      ("cheaper", "$24,620"), ("more expensive", "about $650,000")]
 choice = '<div class="choice">cheaper / more expensive</div>'
 assert html.count(choice) == len(R2)
 for word, real in R2:
