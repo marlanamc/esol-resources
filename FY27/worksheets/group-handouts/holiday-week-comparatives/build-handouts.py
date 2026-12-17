@@ -2,10 +2,10 @@
 """Holiday-week comparatives + superlatives handouts (the two classes after the party).
 
 Writes, next to this script:
-  best-buy-sheet.html/.pdf        Day 1: 1 page, one per student (coats + phone plans)
+  best-buy-sheet.html/.pdf        Tue 12/22: 1 page, one per student (coats + phone plans)
   sell-it-cards.html/.pdf         Day 2: page 1 = 12 product cards (cut apart),
                                   page 2 = pitch planner, 2 per page (cut in half, one per pair)
-  shopping-challenge.html/.pdf    Day 2 plan B: 1 sheet, print double-sided ($300, brand-name gifts, line icons)
+  shopping-challenge.html/.pdf    Thu 12/17: 1 sheet, print double-sided ($300, brand-name gifts, line icons)
                                   (side 1 = gift catalog, side 2 = shopping list + sentences)
   riddle-bingo.html/.pdf               Extra time: pages 1-8 = 16 boards (2 per page, cut in half),
                                   pages 9-11 = 36 riddle cards for students to read (number + riddle, no answer)
