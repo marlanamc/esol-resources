@@ -8,7 +8,7 @@ Run build-handouts.py first (and re-render the warm-up PDFs if they changed). Wr
       sheet 3  Best Buy (back is blank)
   (Tue 12/22 warm-up, shopping-challenge.pdf and the Sell It! planner are printed separately.)
   holiday-week-teacher-print.pdf   print ONE copy, single-sided:
-      Sell It! product cards (cut apart), Riddle Bingo boards x10 (cut in half),
+      Sell It! product cards (cut apart), Riddle Bingo boards x16 (cut in half),
       Riddle Bingo riddle cards (cut apart), Riddle Bingo teacher checklist
 """
 from pathlib import Path

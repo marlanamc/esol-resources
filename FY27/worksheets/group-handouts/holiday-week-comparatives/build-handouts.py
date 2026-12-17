@@ -7,8 +7,8 @@ Writes, next to this script:
                                   page 2 = pitch planner, 2 per page (cut in half, one per pair)
   shopping-challenge.html/.pdf    Day 2 plan B: 1 sheet, print double-sided ($300, brand-name gifts, line icons)
                                   (side 1 = gift catalog, side 2 = shopping list + sentences)
-  riddle-bingo.html/.pdf               Extra time: pages 1-5 = 10 boards (2 per page, cut in half),
-                                  pages 6-8 = 36 riddle cards for students to read (number + riddle, no answer)
+  riddle-bingo.html/.pdf               Extra time: pages 1-8 = 16 boards (2 per page, cut in half),
+                                  pages 9-11 = 36 riddle cards for students to read (number + riddle, no answer)
   riddle-bingo-teacher-checklist.html/.pdf  1 page: card number -> answer, check boxes for 3 games
 
 Needs Google Chrome (for the PDFs) and pdfinfo.
@@ -347,10 +347,11 @@ LOT = [  # (emoji, name, riddle: a comparative, then a clue)
     ("🎅", "Santa", "He’s busier on December 24 than any mail carrier. He comes in through the chimney, not the door."),
     ("🎆", "The Fireworks", "They’re louder than a party and brighter than the stars. You see the most of them at midnight on December 31."),
 ]
+NBOARDS = 16
 rng = random.Random(1217)
 boards = []
-while len(boards) < 10 or len(set().union(*boards)) < len(LOT):
-    if len(boards) == 10:
+while len(boards) < NBOARDS or len(set().union(*boards)) < len(LOT):
+    if len(boards) == NBOARDS:
         boards = []
     b = rng.sample(range(len(LOT)), 16)
     if all(len(set(b) & set(o)) < 12 for o in boards):
@@ -364,7 +365,7 @@ def board(n, idx):
 
 
 pages = "".join(f'<div class="page bpage">{board(i + 1, boards[i])}{board(i + 2, boards[i + 1])}</div>'
-                for i in range(0, 10, 2))
+                for i in range(0, NBOARDS, 2))
 # Riddle cards: number + riddle only, so a student can read them without giving away the answer.
 cl = [f'<div class="call cut"><span class="cno">Card {i}</span><p>“{r}”</p></div>' for i, (e, n, r) in enumerate(LOT, 1)]
 how = """<div class="box dash" style="font-size:15px"><b>How to play:</b> Cut and shuffle the cards. A student reads each
@@ -375,7 +376,7 @@ cpages = (f'<div class="page cpage"><div class="title-row"><h1>Riddle Bingo: Rid
           f'<div class="calls">{"".join(cl[:12])}</div></div>'
           + "".join(f'<div class="page cpage"><div class="calls">{"".join(cl[k:k + 12])}</div></div>'
                     for k in range(12, len(cl), 12)))
-write("riddle-bingo", "Riddle Bingo: Boards and Riddle Cards", pages + cpages, expect=8, extra="""
+write("riddle-bingo", "Riddle Bingo: Boards and Riddle Cards", pages + cpages, expect=11, extra="""
   .bpage { gap: 0.3in; padding: 0.3in 0.6in; }
   .tabla { flex: 1; border: 3px solid #000; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
   .tabla .th { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; }
