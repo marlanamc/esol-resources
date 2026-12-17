@@ -5,7 +5,7 @@ Writes, next to this script:
   best-buy-sheet.html/.pdf        Day 1: 1 page, one per student (coats + phone plans)
   sell-it-cards.html/.pdf         Day 2: page 1 = 12 product cards (cut apart),
                                   page 2 = pitch planner, 2 per page (cut in half, one per pair)
-  shopping-challenge.html/.pdf    Day 2 plan B: 1 sheet, print double-sided
+  shopping-challenge.html/.pdf    Day 2 plan B: 1 sheet, print double-sided ($300, brand-name gifts, line icons)
                                   (side 1 = gift catalog, side 2 = shopping list + sentences)
   loteria.html/.pdf               Extra time: pages 1-5 = 10 boards (2 per page, cut in half),
                                   pages 6-8 = 36 riddle cards for students to read (number + riddle, no answer)
@@ -13,6 +13,7 @@ Writes, next to this script:
 
 Needs Google Chrome (for the PDFs) and pdfinfo.
 """
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -217,25 +218,44 @@ write("sell-it-cards", "Sell It! Product Cards", sell, expect=2, extra="""
 """)
 
 # ---------------------------------------------------------------- 3. shopping challenge
-GIFTS = [
-    ("🧣", "Winter scarf", 15), ("🧢", "Winter hat", 12), ("🧤", "Gloves", 9), ("🧦", "Socks (6 pairs)", 7),
-    ("🥿", "Slippers", 19), ("☕", "Coffee mug", 8), ("🍫", "Box of chocolates", 10), ("🕯️", "Candle", 11),
-    ("🧴", "Hand lotion", 9), ("🌸", "Perfume", 35), ("🎧", "Headphones", 25), ("🔌", "Phone charger", 18),
-    ("🧸", "Teddy bear", 14), ("🚗", "Toy car", 6), ("🧩", "Puzzle", 16), ("⚽", "Soccer ball", 20),
-    ("🖼️", "Picture frame", 13), ("🎒", "Backpack", 30), ("⌚", "Watch", 45), ("🎁", "Gift card", 25),
+# Line icons from the app's own lucide-react package (ISC licence), drawn as inline SVG.
+LUCIDE = HERE.parents[3] / "node_modules/lucide-react/dist/esm/icons"
+
+
+def icon(name, size=40):
+    src = (LUCIDE / f"{name}.js").read_text()
+    node = json.loads(re.sub(r"(\w+):", r'"\1":', src.split("const __iconNode = ")[1].split(";\n")[0]))
+    inner = "".join("<" + tag + "".join(f' {k}="{v}"' for k, v in attrs.items() if k != "key") + "/>" for tag, attrs in node)
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{inner}</svg>')
+
+
+BUDGET = 300
+GIFTS = [  # (lucide icon, brand, gift, price). Prices are close to real store prices, not exact.
+    ("palette", "Lancôme", "Makeup gift set", 85), ("spray-can", "Chanel", "Perfume", 150),
+    ("handbag", "Michael Kors", "Handbag", 198), ("gem", "Pandora", "Bracelet", 75),
+    ("headphones", "Apple", "AirPods", 129), ("watch", "Apple", "Apple Watch SE", 249),
+    ("footprints", "Nike", "Air Force 1 sneakers", 115), ("shirt", "The North Face", "Fleece jacket", 99),
+    ("glasses", "Ray-Ban", "Sunglasses", 170), ("droplets", "Bath &amp; Body Works", "Lotion gift set", 35),
+    ("flame", "Yankee Candle", "Large candle", 32), ("coffee", "Keurig", "Coffee maker", 89),
+    ("cooking-pot", "Ninja", "Air fryer", 99), ("speaker", "JBL", "Bluetooth speaker", 99),
+    ("tablet", "Samsung", "Galaxy tablet", 159), ("gamepad-2", "Nintendo", "Switch game", 60),
+    ("puzzle", "LEGO", "Building set", 50), ("bike", "Schwinn", "Kids’ bike", 130),
+    ("ticket", "AMC", "Movie tickets for 2", 40), ("gift", "Amazon", "Gift card", 50),
 ]
-items = "".join(f'<div class="gift"><span class="emo">{e}</span><span class="gn">{n}</span><span class="gp">${p}</span></div>'
-                for e, n, p in GIFTS)
+items = "".join(f'<div class="gift"><span class="ic">{icon(ic)}</span><span class="br">{br}</span>'
+                f'<span class="gn">{n}</span><span class="gp">${p}</span></div>' for ic, br, n, p in GIFTS)
 side1 = f"""<div class="page">
-<div class="title-row"><h1>Holiday Shopping Challenge</h1><span class="sub">You have <b>$50</b>. Buy gifts for <b>3 people</b>.</span></div>
+<div class="title-row"><h1>Holiday Shopping Challenge</h1><span class="sub">You have <b>${BUDGET}</b>. Buy gifts for <b>3 people</b>.</span></div>
 <div class="gifts">{items}</div>
 <div class="box dash" style="font-size:17px">
-<b>Rules:</b> &nbsp;1. Pick 3 people in your life. &nbsp;2. Buy one gift for each person. &nbsp;3. Spend <b>$50 or less</b>!
+<b>Rules:</b> &nbsp;1. Pick 3 people in your life. &nbsp;2. Buy one gift for each person. &nbsp;3. Spend <b>${BUDGET} or less</b>!
+<span style="font-size:13px;font-style:italic;float:right;margin-top:3px">Prices are close, not exact.</span>
 </div>
 </div>"""
 plan_rows = "".join(f"<tr><td>{i}</td><td></td><td></td><td>$</td></tr>" for i in (1, 2, 3))
 side2 = f"""<div class="page">
-<div class="title-row"><h1>My Shopping List</h1><span class="sub">Total: $50 or less</span></div>
+<div class="title-row"><h1>My Shopping List</h1><span class="sub">Total: ${BUDGET} or less</span></div>
 {name_row()}
 <table class="plan">
 <tr><th style="width:.4in"></th><th style="width:2.8in">Who? <span style="font-weight:normal">(my mom, my son...)</span></th><th>Gift</th><th style="width:1.1in">Price</th></tr>
@@ -250,23 +270,25 @@ side2 = f"""<div class="page">
 {line("4.", "The most expensive gift was the", "_", ".")}
 {line("5.", "The cheapest gift was the", "_", ".")}
 {line("6.", "I think the best gift is the", "_s", "because", "_", ".")}
-<p class="ex" style="font-size:14px;margin-left:22px">Example: I think the best gift is the slippers because my mom's feet are always cold.</p>
+<p class="ex" style="font-size:14px;margin-left:22px">Example: I think the best gift is the air fryer because my mom cooks every day.</p>
 </div>
 <div class="box dash">
 <h2>Talk with a partner</h2>
 <p>• What is <b>the best</b> gift you ever got?</p>
 <p>• Which store is <b>the cheapest</b> for gifts? Which store is <b>the most expensive</b>?</p>
 <p>• Which is <b>better</b>: a gift or a gift card? Why?</p>
+<p>• Is a brand name <b>better than</b> a store brand? Is it worth more money?</p>
 </div>
 </div>"""
 write("shopping-challenge", "Holiday Shopping Challenge", side1 + side2, expect=2, extra="""
   .gifts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; }
-  .gift { border: 2px solid #000; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
-  .gift .emo { font-size: 50px; line-height: 1.1; }
-  .gift .gn { font-size: 18px; font-weight: bold; line-height: 1.15; }
-  .gift .gp { font-size: 24px; font-weight: bold; }
-  .box .write-row { height: 46px; }
-  table.plan td { height: 52px; font-size: 18px; text-align: left; }
+  .gift { border: 1.5px solid #000; border-radius: 8px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; }
+  .gift .ic { display: flex; align-items: center; justify-content: center; width: 62px; height: 62px; border-radius: 999px; background: #f1efe9; margin-bottom: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gift .br { font-size: 12px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; }
+  .gift .gn { font-size: 16px; line-height: 1.15; }
+  .gift .gp { font-size: 24px; font-weight: bold; margin-top: 2px; }
+  .box .write-row { height: 44px; }
+  table.plan td { height: 50px; font-size: 18px; text-align: left; }
   table.plan th { font-size: 17px; }
   .box p { font-size: 17px; margin: 3px 0; }
 """)

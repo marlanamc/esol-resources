@@ -7,7 +7,7 @@ Day 2: warm-up, Sell It! pitches + awards, plan B Holiday Shopping Challenge, Lo
 
 Usage: build-deck.py OUT_DIR
 Writes OUT_DIR/project/{deck.json,deck.css,slides/*.html} for the claude.ai Slides artifact.
-Handouts: build-handouts.py (taste-test-sheet, sell-it-cards, shopping-challenge).
+Handouts: build-handouts.py (best-buy-sheet, sell-it-cards, shopping-challenge, loteria, loteria-teacher-checklist).
 """
 import importlib.util
 import json
@@ -415,7 +415,7 @@ slide("awards", head("VOTE!", "And the winner is...") + '<div class="grid4">' + 
       cls="alt")
 
 slide("shopping", head("SMALL CLASS? PLAY THIS", "Holiday Shopping Challenge") + steps([
-    "You have <b>$50</b>.",
+    "You have <b>$300</b>.",
     "Buy one gift for <b>3 people</b> in your life.",
     "Tell the class: <span class=\"k\">I bought ___ for my ___. It was cheaper than ___.</span>",
 ]) + '<p class="say">The most expensive gift was the ___. The best gift is the ___.</p>',
