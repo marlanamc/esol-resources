@@ -2,17 +2,33 @@
 """Holiday-week class deck (the two classes after the party): comparatives + superlatives.
 
 Day 1: rule review, This or That (8 pairs + a superlative round), Blind Taste Test.
-Day 2: warm-up, Sell It! pitches + awards, plan B Holiday Shopping Challenge, Lotería (extra time), Price Game, goodbye.
+Day 2: warm-up, Sell It! pitches + awards, plan B Holiday Shopping Challenge, Lotería (extra time), goodbye.
+       Numbers review after the warm-up: read a price in order, always say "hundred", "dollars and" at the point.
 
 Usage: build-deck.py OUT_DIR
 Writes OUT_DIR/project/{deck.json,deck.css,slides/*.html} for the claude.ai Slides artifact.
 Handouts: build-handouts.py (taste-test-sheet, sell-it-cards, shopping-challenge).
 """
+import importlib.util
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1])
+_spec = importlib.util.spec_from_file_location(
+    "bn", Path(__file__).resolve().parent.parent / "week12-numbers/build-numbers.py")
+bn = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bn)
+
+
+def price_words(price):
+    """'3,425.99' -> 'three thousand four hundred twenty-five dollars and ninety-nine cents' (no 'and' inside)."""
+    d, _, c = price.replace("$", "").replace(",", "").partition(".")
+    out = bn.words(int(d)) + " dollars"
+    if c and int(c):
+        out += " and " + bn.words(int(c)) + " cents"
+    return out
+
 (ROOT / "project/slides").mkdir(parents=True, exist_ok=True)
 
 CSS = """:root {
@@ -88,6 +104,28 @@ p { font-size: 40px; line-height: 1.35; }
 .pitch p { font-size: 48px; }
 .cue { background: var(--orange); color: var(--ink); border-radius: 20px; padding: 16px 32px; font-size: 44px; font-weight: 700; align-self: flex-start; }
 
+.chunks { display: flex; gap: 20px; align-items: stretch; }
+.chunk { background: var(--paper2); border-radius: 24px; padding: 36px 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; flex: 1; }
+.alt .chunk { background: var(--paper); }
+.chunk .dg { font-size: 128px; font-weight: 700; line-height: 1.1; }
+.chunk .wd { font-size: 48px; font-weight: 600; text-align: center; }
+.chunk .lab { font-size: 28px; color: var(--ink-soft); font-weight: 600; }
+.bigprice { font-size: 160px; font-weight: 700; line-height: 1.0; }
+.ab2 { display: flex; flex-direction: column; gap: 36px; }
+.abq { display: flex; align-items: center; gap: 28px; }
+.abq .pr { flex: none; width: 380px; font-size: 64px; font-weight: 700; }
+.abq .ch { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.abq .ok.fragment { flex: none; font-size: 52px; }
+.ab2.tight { gap: 24px; }
+.ab2.tight .ch p { font-size: 38px; }
+.abq .ch p { font-size: 44px; }
+.xx { color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 3px; }
+.ok { color: var(--blue); font-weight: 700; }
+.wu.long .q { flex: none; width: 330px; font-size: 52px; font-weight: 700; }
+.wu.long .a { font-size: 38px; flex: 1; }
+.dict { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.dict .card .term { font-size: 40px; }
+.dict .card p.pp { font-size: 52px; font-weight: 700; }
 .fragment { opacity: 0; }
 .fragment.visible { opacity: 1; transition: opacity 300ms ease; }
 .fragment.slot { opacity: 1; color: transparent; background-color: #ddd0b5; border-radius: 12px; }
@@ -234,7 +272,7 @@ slide("d2-cover", """<p class="eyebrow rise" style="--i:0">HOLIDAY WEEK · DAY 2
 <p class="sub rise" style="--i:2">Make a commercial. Sell a product to the class.</p>
 <p class="sub rise" style="--i:3">Who is the best salesperson?</p>""",
       "Handouts: sell-it-cards.pdf (cut the 12 cards apart; cut the planners in half, one per pair). "
-      "Very small class? Skip to the Shopping Challenge slide (shopping-challenge.pdf). End with the Price Game.",
+      "Today: warm-up, a numbers review (prices), then Sell It! Very small class? Skip to the Shopping Challenge slide (shopping-challenge.pdf).",
       cls="dark", trans="fade")
 
 WU = [("A Honda is", "than a BMW.", "cheap", "cheaper"),
@@ -246,6 +284,61 @@ slide("warmup", head("WARM-UP", "Write the right word.") + '<div class="wu">' + 
     f'<div class="row"><p class="n">{i}</p><p class="q">{a} ______ {b} <span class="hint">({w})</span></p>'
     f'<p class="a slot fragment">{ans}</p></div>' for i, (a, b, w, ans) in enumerate(WU, 1)) + "</div>",
       "Students say the answer, then click. Number 5 is a superlative: busy, busier, the busiest (y to i).")
+
+# ------------------------------------------------------------------ numbers review
+slide("nr-order", head("NUMBERS REVIEW", "Read a price in order: left ➜ right") + """
+<p class="bigprice">$3,425.99</p>
+<div class="chunks">
+<div class="chunk"><p class="dg">3,</p><p class="wd slot fragment">three thousand</p></div>
+<div class="chunk"><p class="dg">425</p><p class="wd slot fragment">four <b>hundred</b> twenty-five</p></div>
+<div class="chunk"><p class="dg">.</p><p class="wd slot fragment">dollars and</p></div>
+<div class="chunk"><p class="dg">99</p><p class="wd slot fragment">ninety-nine cents</p></div>
+</div>""",
+      "One click per piece. Before each click, the class says that piece. Point at the comma: say 'thousand' there. "
+      "Then read the whole thing together, twice. The point (.) is where you say 'dollars and'.")
+
+slide("nr-hundred", head("DON’T FORGET · 3 NUMBERS BEFORE THE POINT", "Always say “hundred.”") + """
+<div class="ab2">
+<div class="abq"><p class="pr">$425</p><div class="ch"><p class="xx">four twenty-five</p><p class="ok fragment">four <u>hundred</u> twenty-five dollars</p></div></div>
+<div class="abq"><p class="pr">$1,350</p><div class="ch"><p class="xx">one thousand three fifty</p><p class="ok fragment">one thousand three <u>hundred</u> fifty dollars</p></div></div>
+<div class="abq"><p class="pr">$15,300</p><div class="ch"><p class="xx">fifteen thousand three</p><p class="ok fragment">fifteen thousand three <u>hundred</u> dollars</p></div></div>
+</div>
+<p class="fragment">No “hundred” = a different number! <span class="k">three</span> = $3, <span class="k">three hundred</span> = $300</p>""",
+      "Cashiers sometimes say 'four twenty-five' for $4.25, which is why this is confusing. "
+      "Today we say the full price: every 3-digit group gets 'hundred'. Ask: what number did 'fifteen thousand three' make? ($15,003.)",
+      cls="alt")
+
+AB = [("$350.25", "three hundred fifty dollars and twenty-five cents", "three fifty and twenty-five", 1),
+      ("$2,400", "two thousand four hundred dollars", "two thousand and four dollars", 0),
+      ("$1,075.50", "one thousand seventy-five dollars and fifty cents", "one thousand seven hundred five and fifty", 1),
+      ("$12,600", "twelve thousand six hundred dollars", "twelve thousand six dollars", 0)]
+ab_rows = ""
+for pr, right, wrong, right_second in AB:
+    a, b = (wrong, right) if right_second else (right, wrong)
+    ab_rows += (f'<div class="abq"><p class="pr">{pr}</p><div class="ch">'
+                f'<p><b>A</b> &nbsp;{a}</p><p><b>B</b> &nbsp;{b}</p></div>'
+                f'<p class="ok fragment">✓ {"B" if right_second else "A"}</p></div>')
+slide("nr-ab", head("NUMBERS REVIEW", "A or B? Which one is right?") + f'<div class="ab2 tight">{ab_rows}</div>',
+      "Fingers up: 1 for A, 2 for B. Then click for the answer. If many people miss one, go back to the last two slides.")
+
+PRACTICE = ["$245", "$1,310.75", "$3,099.50", "$8,405.20", "$650.15", "$12,999.99"]
+slide("nr-practice", head("YOUR TURN", "Say it. Then click.") + '<div class="wu long">' + "".join(
+    f'<div class="row"><p class="n">{i}</p><p class="q">{pr}</p><p class="a slot fragment">{price_words(pr)}</p></div>'
+    for i, pr in enumerate(PRACTICE, 1)) + "</div>",
+      "Choral first, then call on individuals. Listen for 'hundred' and 'dollars and'. #3 has no hundreds digit: 'three thousand ninety-nine'. "
+      "#4 has a zero in the middle: 'eight thousand four hundred five'.",
+      cls="alt")
+
+DA = ["$189.99", "$2,450", "$615.30", "$7,020.50"]
+DB = ["$349.95", "$1,180", "$905.60", "$4,300.25"]
+slide("nr-dictation", head("PARTNERS", "Price dictation") + """<div class="dict">
+<div class="card"><p class="term">Partner A reads:</p>""" + "".join(f'<p class="pp">{x}</p>' for x in DA) + """</div>
+<div class="card"><p class="term">Partner B reads:</p>""" + "".join(f'<p class="pp">{x}</p>' for x in DB) + """</div>
+</div>
+<p class="say">Read it. Your partner writes it. Then check!</p>""",
+      "Partner B covers the slide or turns around while A reads, then switch. "
+      "Answers to check: " + "; ".join(f"{x} = {price_words(x)}" for x in DA + DB) + ". "
+      "Then into Sell It! Every pitch ends with a price: listen for 'hundred' and 'dollars and'.")
 
 slide("sell-how", head("HOW TO PLAY", "Sell it!") + steps([
     "Work with a partner. Take a <b>product card</b>.",
@@ -261,10 +354,10 @@ slide("sell-model", head("EXAMPLE", "The Snow Shovel 3000") + """<div class="pit
 <p class="fragment">It is <span class="k">faster than</span> a normal shovel.</p>
 <p class="fragment">It is <span class="k">lighter than</span> a big shovel.</p>
 <p class="fragment">It is <span class="k">the best</span> shovel in Boston!</p>
-<p class="fragment">Only <b>$29.99</b>! Buy it today!</p>
+<p class="fragment">Only <b>$129.99</b>! Buy it today!</p>
 </div>""",
       "Do this one yourself like a real TV commercial: big voice, big smile, hold up an imaginary shovel. "
-      "The sillier, the better. Then ask: Did I use 'than'? Where? What's the superlative?",
+      "The sillier, the better. Say the price slowly: one hundred twenty-nine dollars and ninety-nine cents. Then ask: Did I use 'than'? Where? What's the superlative?",
       cls="alt")
 
 slide("sell-frames", head("YOUR COMMERCIAL", "Use these sentences.") + """<div class="lines">
@@ -304,13 +397,6 @@ slide("loteria", head("EXTRA TIME?", "Lotería!") + steps([
       "Bring dried beans or use paper scraps. After each game, the winner becomes the reader.",
       cls="alt")
 
-slide("price-game", """<p class="eyebrow rise" style="--i:0">ONE MORE TIME</p>
-<h1 class="rise" style="--i:1">The Price Game</h1>
-<p class="sub rise" style="--i:2">How much does it cost? Is it cheaper or more expensive?</p>
-<div class="cue rise" style="--i:3;margin-top:24px"><a href="https://esol-level-3.vercel.app/activities/games/price-game/" style="color:inherit">Open the Price Game ➜</a></div>""",
-      "Click the orange button to open the game. They already know how to play. Push for 'more expensive than' when they guess.",
-      cls="dark", trans="fade")
-
 slide("goodbye", """<p class="eyebrow rise" style="--i:0">HAPPY HOLIDAYS! 🎉</p>
 <h2 class="rise" style="--i:1">See you on Tuesday, January 5!</h2>
 <p class="sub rise" style="--i:2">Do your winter break packet.</p>
@@ -330,8 +416,9 @@ deck = {
         "s1": {"description": "Day 1: comparative and superlative review.", "start": "cover"},
         "s2": {"description": "Day 1: This or That? Eight pairs and a superlative round.", "start": "tot-how"},
         "s3": {"description": "Day 1: Blind Taste Test.", "start": "taste"},
-        "s4": {"description": "Day 2: warm-up and Sell It! pitches.", "start": "d2-cover"},
-        "s5": {"description": "Day 2: Shopping Challenge, Lotería, Price Game, goodbye.", "start": "shopping"},
+        "s4": {"description": "Day 2: warm-up and numbers review (prices).", "start": "d2-cover"},
+        "s5": {"description": "Day 2: Sell It! pitches and awards.", "start": "sell-how"},
+        "s6": {"description": "Day 2: Shopping Challenge, Lotería, goodbye.", "start": "shopping"},
     },
     "faces": {"lexend": {"family": "Lexend", "href": "https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap"}},
     "designSystems": [],

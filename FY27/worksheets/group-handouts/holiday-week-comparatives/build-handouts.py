@@ -152,10 +152,10 @@ PRODUCTS = [  # (emoji, name, what it does, price)
     ("☂️", "Umbrella Hat", "An umbrella you wear on your head. No hands!", "$12.99"),
     ("☕", "Self-Stirring Mug", "Push the button. The mug mixes your coffee.", "$19.99"),
     ("🍕", "Pizza Scissors", "Cut pizza with scissors. Easy and fast.", "$14.99"),
-    ("🧥", "Sleeping Bag Coat", "A very long, very warm coat. You can sleep in it.", "$89.00"),
-    ("🎒", "Charging Backpack", "A backpack with a battery. It charges your phone.", "$49.99"),
+    ("🧥", "Sleeping Bag Coat", "A very long, very warm coat. You can sleep in it.", "$189.00"),
+    ("🎒", "Charging Backpack", "A backpack with a battery. It charges your phone.", "$149.99"),
     ("🍌", "Banana Box", "A yellow box for one banana. No more brown bananas!", "$6.99"),
-    ("🐶", "Pet Camera", "Watch your dog from work. Give it a treat with your phone.", "$59.00"),
+    ("🐶", "Pet Camera", "Watch your dog from work. Give it a treat with your phone.", "$259.00"),
     ("🥿", "Light-Up Slippers", "Slippers with lights. Walk at night and see the floor.", "$24.99"),
     ("❄️", "Ice Scraper Mitten", "A mitten and an ice scraper together. Clean your car fast.", "$9.99"),
     ("🎧", "Music Hat", "A warm winter hat with headphones inside.", "$19.99"),
@@ -179,7 +179,7 @@ def planner():
 {line("4.", "It is the", "_s", "_", "in the world!")}
 {line("5.", "Only $", "_xs", "! Buy it today!")}
 <p style="font-size:14px"><b>Example:</b> <i>This is the Snow Shovel 3000. It is faster than a normal shovel. It is lighter than a big shovel.
-It is the best shovel in Boston! Only $29.99! Buy it today!</i></p>
+It is the best shovel in Boston! Only $129.99! Buy it today!</i></p>
 </div>"""
 
 
