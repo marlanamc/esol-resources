@@ -426,6 +426,12 @@ NOTE_PAIRS = [("Dunkin’", "Starbucks"), ("iPhone", "Samsung"), ("Market Basket
               ("Shop online", "Shop in a store"), ("The T", "A car")]
 NOTE_BEST = [("the best pizza", "in Boston"), ("the cheapest supermarket", "near you"),
              ("the best place for coffee", "in your neighborhood"), ("the most expensive thing", "in your home")]
+NOTE_AB = [("$350.25", "three fifty and twenty-five", "three hundred fifty dollars and twenty-five cents"),
+           ("$2,400", "two thousand four hundred dollars", "two thousand and four dollars"),
+           ("$1,075.50", "one thousand seven hundred five and fifty", "one thousand seventy-five dollars and fifty cents"),
+           ("$12,600", "twelve thousand six hundred dollars", "twelve thousand six dollars")]
+ab_rows = "".join(f'<div class="abr"><b>{pr}</b><span><b>A</b> {a}</span><span><b>B</b> {b}</span></div>' for pr, a, b in NOTE_AB)
+dict_rows = "".join(f'<div><b>{i}.</b> $ <span class="ul"></span></div>' for i in range(1, 5))
 forms_rows = "".join(f"<tr><td><b>{w}</b></td><td></td><td></td></tr>" for w in NOTE_FORMS)
 pair_rows = "".join(f'<div class="pr"><b>{i}.</b> <span class="ck"></span> {a} <i>or</i> <span class="ck"></span> {b}</div>'
                     for i, (a, b) in enumerate(NOTE_PAIRS, 1))
@@ -451,6 +457,29 @@ notes = f"""<div class="page">
 <h2><span class="tag">3</span>What’s the best?</h2>
 {best_rows}
 </div>
+</div>
+<div class="page">
+<div class="title-row"><h1>Class Notes: Numbers</h1><span class="sub">Follow along with the slides.</span></div>
+<div class="box">
+<h2><span class="tag">4</span>Read a price in order: left → right</h2>
+<p class="bigp">$3,425.99</p>
+<table class="chunks"><tr><th>3,</th><th>425</th><th>.</th><th>99</th></tr><tr><td></td><td></td><td></td><td></td></tr></table>
+<p class="rules"><b>3 numbers before the point? Always say “hundred.”</b> &nbsp;No “hundred” = a different number: <b>three</b> = $3, <b>three hundred</b> = $300</p>
+</div>
+<div class="box">
+<h2><span class="tag">5</span>A or B? Circle the right one.</h2>
+{ab_rows}
+</div>
+<div class="box">
+<h2><span class="tag">6</span>Price dictation</h2>
+<p style="font-size:15px">Listen to your partner. Write the price you hear. Then check!</p>
+<div class="dict">{dict_rows}</div>
+</div>
+<div class="box">
+<h2><span class="tag">7</span>Write it in words</h2>
+{line("", "<b>$899.99</b>", "_", "")}
+{line("", "<b>$1,250.40</b>", "_", "")}
+</div>
 <div class="box dash" style="font-size:15px">
 <b>Remember:</b> Only 2 more classes before winter break: tonight and <b>Tuesday, Dec. 22</b>.
 Week 14 Quiz opens tonight at 6 p.m. in My ESOL App. Due Tuesday, Dec. 22.
@@ -467,4 +496,14 @@ write("class-notes-1217", "Class Notes: Thursday, Dec. 17", notes, extra="""
   .bq { font-size: 16px; margin-top: 4px; }
   .box .write-row { height: 30px; }
   .write-row .lab:empty { width: 0; }
-""")
+  .box .write-row.tall { height: 40px; }
+  .bigp { font-size: 30px; font-weight: bold; margin: 2px 0 4px; }
+  table.chunks { table-layout: fixed; }
+  table.chunks th { font-size: 22px; height: 30px; }
+  table.chunks td { height: 40px; }
+  .abr { display: grid; grid-template-columns: 1.1in 1fr; gap: 0 10px; font-size: 15px; margin-top: 5px; }
+  .abr > b { grid-row: span 2; font-size: 18px; align-self: center; }
+  .dict { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; font-size: 18px; margin-top: 6px; }
+  .dict div { display: flex; align-items: flex-end; gap: 6px; }
+  .dict .ul { flex: 1; border-bottom: 1.5px solid #000; height: 24px; }
+""", expect=2)
