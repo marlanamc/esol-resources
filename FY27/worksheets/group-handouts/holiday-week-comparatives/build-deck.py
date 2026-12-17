@@ -189,14 +189,14 @@ slide("cover", """<p class="eyebrow rise" style="--i:0">HOLIDAY WEEK · DAY 1</p
 
 FORMS = [("cheap", "cheaper", "the cheapest"), ("big", "bigger", "the biggest"), ("easy", "easier", "the easiest"),
          ("expensive", "more expensive", "the most expensive"), ("good", "better", "the best"), ("bad", "worse", "the worst")]
-rows = "".join(f'<div class="fr"><p class="one">{a}</p><p class="slot fragment" data-fragment-index="{i}">{b}</p>'
-               f'<p class="slot fragment" data-fragment-index="{i}">{c}</p></div>' for i, (a, b, c) in enumerate(FORMS))
+rows = "".join(f'<div class="fr"><p class="one">{a}</p><p class="slot fragment">{b}</p>'
+               f'<p class="slot fragment">{c}</p></div>' for a, b, c in FORMS)
 slide("rules", head("REVIEW", "Compare 2 things. Compare 3 or more.") + f"""
 <div class="forms">
 <div class="fr h"><p>1 thing</p><p>2 things</p><p>3 or more</p></div>
 {rows}
 </div>""",
-      "One click shows a whole row. Before each click, ask the class to say the two forms out loud. "
+      "One click per word: the 2-things form, then the 3-or-more form, row by row. Before each click, ask the class to say it out loud. "
       "Point out the patterns: short word + -er / the -est; double the last letter (big, bigger); y to i (easy, easier); "
       "long word: more / the most; good and bad are different, so just remember them.")
 
