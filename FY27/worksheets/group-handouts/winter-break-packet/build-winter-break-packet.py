@@ -3,7 +3,7 @@
 
 Hand it out Tuesday Dec 22 (last class). Bring it back Tuesday Jan 5 for a goody bag from Athens, Georgia.
 Same look as the Thanksgiving packet (Mandy + Kevin models, Teacher box), but shorter and mixed:
-writing, grammar, numbers, a speaking interview, two QR videos and one QR app game.
+writing, grammar, numbers, a speaking interview, a short reading, one QR video and one QR app game.
 Each activity matches its date (Dec 24 = holidays here and there, Dec 31 = New Year video).
 
     python3 build-winter-break-packet.py
@@ -26,16 +26,6 @@ APP_GAME_URL = "https://myesolclass.com/activity/number-tower"
 
 # Filled from verified videos (oEmbed-checked). Each: url, title, channel, length, intro, questions [(q, answer)], talk.
 VIDEOS = {
-    "dec25": {
-        "url": "https://www.youtube.com/watch?v=qOU2WzmkSaw",  # Vermont Historical Society, 3:48
-        "title": "Snowflake Bentley", "short": "Snowflake Bentley", "length": "4-minute",
-        "intro": "Merry Christmas! Is it snowing today? Meet Wilson Bentley, a farmer from Vermont. "
-                 "He took the <b>first photo of a snowflake</b> in history!",
-        "questions": [("What did Bentley's mother give him when he was about 15?", "a microscope"),
-                      ("How much did his camera cost in 1882? Write it in words.", "$100, one hundred dollars"),
-                      ("When did he take his first good snowflake photo? Write the date.", "January 15th, 1885")],
-        "talk": "Do you like snow? Why or why not? What do you do on a snowy day?",
-    },
     "dec31": {
         "url": "https://www.youtube.com/watch?v=3G2hq2Yg71E",  # CBC News, 3:55
         "title": "New Year Around the World", "short": "New Year Around the World", "length": "4-minute",
@@ -46,6 +36,25 @@ VIDEOS = {
                       ("In Denmark, what do people break on their friends' front steps?", "dishes / plates")],
         "talk": "What do people do on New Year's Eve in your country? What will you do tonight?",
     },
+}
+# Dec 25: a short original reading (Mandy, from the writing models). Comparatives + V2, matching class.
+READING = {
+    "title": "Mandy’s First Snow",
+    "intro": "Merry Christmas! Read about Mandy’s first winter in Boston.",
+    "story": [
+        "Mandy came to Boston in the fall of 2019. Her first winter was a big surprise. One morning in December, "
+        "she opened the curtains, and everything was white! The snow was softer than sand and colder than anything "
+        "she knew. She ran outside in her sneakers. In two minutes, her feet were wet and cold.",
+        "Her neighbor, Mrs. Rivera, laughed and waved. “Come inside!” she said. She gave Mandy a cup of hot chocolate "
+        "and an old pair of snow boots. “Boston winters are long,” she said, “but they are easier with good boots "
+        "and good friends.”",
+        "Now Mandy has warmer boots, a bigger coat, and three kids who love the snow. Every Christmas, she makes "
+        "hot chocolate for her neighbors. “It’s the best part of winter,” she says.",
+    ],
+    "questions": [("What did Mandy see when she opened the curtains?", "snow / everything was white"),
+                  ("What did Mrs. Rivera give Mandy?", "hot chocolate and old snow boots"),
+                  ("Find 3 V2 verbs in the story. Write them.", "came, opened, ran, laughed, waved, said, gave")],
+    "talk": "What is the best part of winter for you? What is the hardest part?",
 }
 PEACH_URL = "https://www.youtube.com/watch?v=zXG_XAGyCA4"  # GeorgiaPeachCouncil, 2:16
 
@@ -210,6 +219,22 @@ def video_act(n, day, date, title, key):
   <div class="vq talk"><span class="qn">★</span><span class="qt">{v["talk"]}</span></div>
   {lines(2, "write short")}
   {checkrow(["I watched it 2 times", "I answered in sentences"])}
+</div>"""
+
+
+def reading_act(n, day, date):
+    r = READING
+    story = "".join(f"<p>{para}</p>" for para in r["story"])
+    qs = "".join(f'<div class="vq"><span class="qn">{i}.</span><span class="qt">{q}</span></div>'
+                 f'{lines(1, "write short")}' for i, (q, _a) in enumerate(r["questions"], 1))
+    return f"""<div class="act half">
+  {head(n, day, date, r["title"], "Short reading", "📖 Read")}
+  <p class="vintro">{r["intro"]} <i>Read it 2 times.</i></p>
+  <div class="story">{story}</div>
+  {qs}
+  <div class="vq talk"><span class="qn">★</span><span class="qt">{r["talk"]}</span></div>
+  {lines(1, "write short")}
+  {checkrow(["I read it 2 times", "I answered in sentences"])}
 </div>"""
 
 
@@ -417,7 +442,7 @@ def postcard():
 DAYS_LIST = [
     ("Wed Dec 23", "My Break Plans", "✍️ Writing"),
     ("Thu Dec 24", "Holidays Here and There", "✍️ Writing"),
-    ("Fri Dec 25", "", "📱 Watch"),  # filled from VIDEOS
+    ("Fri Dec 25", "Mandy’s First Snow", "📖 Read"),
     ("Sat Dec 26", "Number Hunt", "🔢 Real life"),
     ("Sun Dec 27", "Fix Kevin's Texts", "🧩 Grammar"),
     ("Mon Dec 28", "How Long? Interview", "🗣️ Speaking"),
@@ -430,7 +455,6 @@ DAYS_LIST = [
 
 def cover():
     days = list(DAYS_LIST)
-    days[2] = (days[2][0], VIDEOS["dec25"]["short"], days[2][2])
     days[8] = (days[8][0], VIDEOS["dec31"]["short"], days[8][2])
     cal = "".join(f'<div><span class="d"><span>Day {i} · {d}</span><span class="cb"></span></span>'
                   f'<span class="t">{t}</span><span class="g">{k}</span></div>' for i, (d, t, k) in enumerate(days, 1))
@@ -546,6 +570,8 @@ h2 { font-size: 15px; margin-bottom: 4px; }
 .vtip { font-size: 12.5px; font-style: italic; margin-bottom: 2px; }
 .vq { display: flex; gap: 6px; font-size: 14px; font-weight: bold; margin-top: 3px; }
 .vq .qn { flex: none; }
+.story { border: 1.5px solid #000; border-radius: 8px; padding: 6px 12px; margin: 2px 0 4px; }
+.story p { font-size: 15px; line-height: 1.4; margin: 3px 0; }
 .vq.talk { border-top: 1.5px dashed #000; padding-top: 4px; margin-top: 4px; }
 
 .huntwrap { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
@@ -640,7 +666,7 @@ def build():
         page(cover(), 1, "cover"),
         page(day1(), 2),
         page(day2(), 3),
-        page(video_act(3, "Friday", "Dec 25 · Christmas Day", VIDEOS["dec25"]["title"], "dec25") + day4(), 4),
+        page(reading_act(3, "Friday", "Dec 25 · Christmas Day") + day4(), 4),
         page(day5() + day6(), 5),
         page(day7() + day8(), 6),
         page(video_act(9, "Thursday", "Dec 31 · New Year's Eve", VIDEOS["dec31"]["title"], "dec31") + day10(), 7),
