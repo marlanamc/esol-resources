@@ -124,14 +124,22 @@ coats = buy_table([("Price", lambda v: f"${v[1]}"), ("Warm", lambda v: f"{v[2]} 
                    ("Weight", lambda v: f"{v[3]} lb"), ("Customers", lambda v: f"{v[4]} ★")], COATS)
 plans = buy_table([("Price", lambda v: f"${v[1]} / month"), ("Data", lambda v: v[2]),
                    ("International calls", lambda v: v[3]), ("Customers", lambda v: f"{v[4]} ★")], PLANS)
-WORDS = [("cheap", "cheaper", "the cheapest"), ("expensive", "more expensive", "the most expensive"),
-         ("warm", "warmer", "the warmest"), ("heavy", "heavier", "the heaviest"),
-         ("light", "lighter", "the lightest"), ("good", "better", "the best")]
-words_html = "".join(f"<div>{a} → <b>{b}</b> → <b>{c}</b></div>" for a, b, c in WORDS)
+# "cheap" is the worked example; "_" = students write it. Each pattern keeps one form as a hint.
+WORDS = [("cheap", "cheaper", "the cheapest"), ("expensive", "more expensive", "_"),
+         ("warm", "_", "_"), ("heavy", "_", "the heaviest"),
+         ("light", "lighter", "_"), ("good", "_", "_")]
+
+
+def wform(w):
+    return "<td></td>" if w == "_" else f"<td><b>{w}</b></td>"
+
+
+words_html = ('<table class="wt"><tr><th>1 thing</th><th>2 things</th><th>3 or more</th></tr>'
+              + "".join(f"<tr><td>{a}</td>{wform(b)}{wform(c)}</tr>" for a, b, c in WORDS) + "</table>")
 buy = f"""<div class="page">
 <div class="title-row"><h1>Best Buy</h1><span class="sub">Compare. Choose. Say why.</span></div>
 {name_row()}
-<div class="box dash"><div class="words">{words_html}</div></div>
+<div class="box dash"><p style="font-size:14px;margin-bottom:3px"><b>Fill in the missing words.</b></p>{words_html}</div>
 <div class="box">
 <h2><span class="tag">ROUND 1</span>Winter coats</h2>
 {coats}
@@ -152,8 +160,11 @@ buy = f"""<div class="page">
 </div>
 </div>"""
 write("best-buy-sheet", "Best Buy", buy, extra="""
-  table.buy td, table.buy th { height: 30px; padding: 1px 8px; font-size: 16px; }
+  table.buy td, table.buy th { height: 27px; padding: 1px 8px; font-size: 16px; }
   table.buy th { font-size: 15px; }
+  table.wt { table-layout: fixed; }
+  table.wt td, table.wt th { height: 23px; padding: 0 8px; font-size: 15px; text-align: left; }
+  table.wt th { font-size: 13px; }
   .asks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-top: 6px; font-size: 15px; }
   .asks div { display: flex; align-items: flex-end; gap: 6px; }
   .asks .ul { flex: 1; border-bottom: 1.5px solid #000; height: 20px; }

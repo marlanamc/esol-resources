@@ -36,8 +36,11 @@
   .words b { font-weight: bold; }
   .cut { border: 2px dashed #000; }
 
-  table.buy td, table.buy th { height: 30px; padding: 1px 8px; font-size: 16px; }
+  table.buy td, table.buy th { height: 27px; padding: 1px 8px; font-size: 16px; }
   table.buy th { font-size: 15px; }
+  table.wt { table-layout: fixed; }
+  table.wt td, table.wt th { height: 23px; padding: 0 8px; font-size: 15px; text-align: left; }
+  table.wt th { font-size: 13px; }
   .asks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-top: 6px; font-size: 15px; }
   .asks div { display: flex; align-items: flex-end; gap: 6px; }
   .asks .ul { flex: 1; border-bottom: 1.5px solid #000; height: 20px; }
@@ -50,7 +53,7 @@
 <div class="page">
 <div class="title-row"><h1>Best Buy</h1><span class="sub">Compare. Choose. Say why.</span></div>
 <div class="name-row">Name <span class="fill"></span> Date <span class="fill date"></span></div>
-<div class="box dash"><div class="words"><div>cheap → <b>cheaper</b> → <b>the cheapest</b></div><div>expensive → <b>more expensive</b> → <b>the most expensive</b></div><div>warm → <b>warmer</b> → <b>the warmest</b></div><div>heavy → <b>heavier</b> → <b>the heaviest</b></div><div>light → <b>lighter</b> → <b>the lightest</b></div><div>good → <b>better</b> → <b>the best</b></div></div></div>
+<div class="box dash"><p style="font-size:14px;margin-bottom:3px"><b>Fill in the missing words.</b></p><table class="wt"><tr><th>1 thing</th><th>2 things</th><th>3 or more</th></tr><tr><td>cheap</td><td><b>cheaper</b></td><td><b>the cheapest</b></td></tr><tr><td>expensive</td><td><b>more expensive</b></td><td></td></tr><tr><td>warm</td><td></td><td></td></tr><tr><td>heavy</td><td></td><td><b>the heaviest</b></td></tr><tr><td>light</td><td><b>lighter</b></td><td></td></tr><tr><td>good</td><td></td><td></td></tr></table></div>
 <div class="box">
 <h2><span class="tag">ROUND 1</span>Winter coats</h2>
 <table class="buy"><tr><th class="lab" style="width:1.6in"></th><th>A. City Coat</th><th>B. Arctic Coat</th><th>C. Puffy Coat</th></tr><tr><td class="lab">Price</td><td>$159</td><td>$249</td><td>$89</td></tr><tr><td class="lab">Warm</td><td>3 out of 5</td><td>5 out of 5</td><td>4 out of 5</td></tr><tr><td class="lab">Weight</td><td>2 lb</td><td>5 lb</td><td>3 lb</td></tr><tr><td class="lab">Customers</td><td>3.9 ★</td><td>4.8 ★</td><td>4.2 ★</td></tr></table>
