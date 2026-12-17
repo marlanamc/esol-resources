@@ -8,7 +8,8 @@ Writes, next to this script:
   shopping-challenge.html/.pdf    Day 2 plan B: 1 sheet, print double-sided
                                   (side 1 = gift catalog, side 2 = shopping list + sentences)
   loteria.html/.pdf               Extra time: pages 1-5 = 10 boards (2 per page, cut in half),
-                                  pages 6-8 = 36 caller cards with comparative riddles, 12 winter/holiday (cut apart)
+                                  pages 6-8 = 36 riddle cards for students to read (number + riddle, no answer)
+  loteria-teacher-checklist.html/.pdf  1 page: card number -> answer, check boxes for 3 games
 
 Needs Google Chrome (for the PDFs) and pdfinfo.
 """
@@ -310,38 +311,62 @@ while len(boards) < 10 or len(set().union(*boards)) < len(LOT):
 
 
 def board(n, idx):
-    cells = "".join(f'<div class="cell"><span class="no">{i + 1}</span><span class="em">{LOT[i][0]}</span>'
+    cells = "".join(f'<div class="cell"><span class="em">{LOT[i][0]}</span>'
                     f'<span class="cn">{LOT[i][1]}</span></div>' for i in idx)
     return f'<div class="tabla"><div class="th"><b>LOTERÍA!</b><span>Board {n}</span></div><div class="cells">{cells}</div></div>'
 
 
 pages = "".join(f'<div class="page bpage">{board(i + 1, boards[i])}{board(i + 2, boards[i + 1])}</div>'
                 for i in range(0, 10, 2))
-callers = "".join(f'<div class="call cut"><div class="ct"><span class="em">{e}</span><span><b>{i}. {n}</b></span></div>'
-                  f'<p>“{r}”</p></div>' for i, (e, n, r) in enumerate(LOT, 1))
-how = """<div class="box dash" style="font-size:15px"><b>How to play:</b> Cut and shuffle the cards. The caller reads the
-<b>riddle</b> slowly, one sentence at a time. Players guess, then the caller says the name. Find it? Put a bean on it. Win: a line, 4 corners, or the full
-board. Shout <b>“Lotería!”</b> Then the winner is the next caller.</div>"""
-# 12 caller cards per page
-cl = callers.split('<div class="call cut">')[1:]
-cl = ['<div class="call cut">' + c for c in cl]
-cpages = (f'<div class="page cpage"><div class="title-row"><h1>Lotería! Caller Cards</h1><span class="sub">Cut apart. Read the riddle first.</span></div>{how}'
+# Riddle cards: number + riddle only, so a student can read them without giving away the answer.
+cl = [f'<div class="call cut"><span class="cno">Card {i}</span><p>“{r}”</p></div>' for i, (e, n, r) in enumerate(LOT, 1)]
+how = """<div class="box dash" style="font-size:15px"><b>How to play:</b> Cut and shuffle the cards. A student reads each
+riddle slowly, one sentence at a time. Players guess the answer out loud. The teacher says the answer and checks it off.
+Find it on your board? Put a bean on it. Win: a line, 4 corners, or the full board. Shout <b>“Lotería!”</b>
+Then the winner is the next reader.</div>"""
+cpages = (f'<div class="page cpage"><div class="title-row"><h1>Lotería! Riddle Cards</h1><span class="sub">Cut apart. Students read these.</span></div>{how}'
           f'<div class="calls">{"".join(cl[:12])}</div></div>'
           + "".join(f'<div class="page cpage"><div class="calls">{"".join(cl[k:k + 12])}</div></div>'
                     for k in range(12, len(cl), 12)))
-write("loteria", "Lotería! Boards and Caller Cards", pages + cpages, expect=8, extra="""
+write("loteria", "Lotería! Boards and Riddle Cards", pages + cpages, expect=8, extra="""
   .bpage { gap: 0.3in; padding: 0.3in 0.6in; }
   .tabla { flex: 1; border: 3px solid #000; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
   .tabla .th { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; }
   .tabla .th span { font-size: 14px; }
   .cells { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); gap: 5px; }
   .cell { border: 1.5px solid #000; border-radius: 6px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-  .cell .no { position: absolute; top: 2px; left: 5px; font-size: 11px; font-weight: bold; }
   .cell .em { font-size: 40px; line-height: 1.05; }
   .cell .cn { font-size: 14px; font-weight: bold; text-align: center; line-height: 1.1; }
   .calls { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 8px; }
   .call { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-  .call .ct { display: flex; align-items: center; gap: 8px; font-size: 20px; }
-  .call .ct .em { font-size: 34px; }
-  .call p { font-size: 18px; line-height: 1.3; }
+  .call .cno { align-self: flex-start; font-size: 14px; font-weight: bold; border: 1.5px solid #000; border-radius: 999px; padding: 0 8px; }
+  .call p { font-size: 19px; line-height: 1.28; }
+  .cpage .calls { min-height: 0; }
+""")
+
+# ---------------------------------------------------------------- 5. loteria teacher checklist
+half = (len(LOT) + 1) // 2
+box = '<td class="g"></td>' * 3
+
+
+def ck_rows(start, stop):
+    return "".join(f'<tr><td class="n">{i + 1}</td><td class="e">{LOT[i][0]}</td><td class="nm">{LOT[i][1]}</td>{box}</tr>'
+                   for i in range(start, stop))
+
+
+head = '<tr><th>#</th><th></th><th class="nm">Answer</th><th>Game 1</th><th>Game 2</th><th>Game 3</th></tr>'
+check = f"""<div class="page">
+<div class="title-row"><h1>Lotería! Teacher Checklist</h1><span class="sub">Riddle card number = the number here.</span></div>
+<p style="font-size:15px">A student reads a card. The class guesses. You say the answer and check the box.
+Someone shouts “Lotería!”? Check their beans against your checks.</p>
+<div class="cks"><table class="ck">{head}{ck_rows(0, half)}</table><table class="ck">{head}{ck_rows(half, len(LOT))}</table></div>
+</div>"""
+write("loteria-teacher-checklist", "Lotería! Teacher Checklist", check, extra="""
+  .cks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; align-items: start; }
+  table.ck td, table.ck th { padding: 2px 5px; font-size: 13px; }
+  table.ck td { height: 0.47in; }
+  table.ck td.n { font-weight: bold; width: 0.32in; }
+  table.ck td.e { font-size: 24px; width: 0.45in; }
+  table.ck .nm { text-align: left; font-weight: bold; font-size: 15px; }
+  table.ck td.g { width: 0.5in; }
 """)

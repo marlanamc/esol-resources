@@ -298,9 +298,10 @@ slide("loteria", head("EXTRA TIME?", "Lotería!") + steps([
     "Find the picture? Put a bean on it.",
     "A line, 4 corners, or the full board? Shout <b>“Lotería!”</b>",
 ]) + '<p class="say">The winner reads the next riddles!</p>',
-      "Handout: loteria.pdf (10 boards, 2 per page; 24 caller cards with riddles, cut apart and shuffle). "
-      "Bring dried beans or use small paper scraps. Read the riddle first and let them guess before you say the name. "
-      "After the first game, the winner becomes the caller: great reading practice. Fast round: play 'full board' last.",
+      "Handouts: loteria.pdf (10 boards, 2 per page; 36 riddle cards, cut apart and shuffle) and "
+      "loteria-teacher-checklist.pdf (for you). Riddle cards have no answer on them, so students can read them. "
+      "A student reads a card one sentence at a time; the class guesses; you say the answer and check it off. "
+      "Bring dried beans or use paper scraps. After each game, the winner becomes the reader.",
       cls="alt")
 
 slide("price-game", """<p class="eyebrow rise" style="--i:0">ONE MORE TIME</p>
