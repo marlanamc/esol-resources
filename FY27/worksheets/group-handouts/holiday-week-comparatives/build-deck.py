@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Holiday-week class deck (the two classes after the party): comparatives + superlatives.
 
-Day 1: rule review, This or That (8 pairs + a superlative round), Blind Taste Test.
+Day 1: rule review, This or That (8 pairs + a superlative round), Best Buy (compare coats and phone plans).
 Day 2: warm-up, Sell It! pitches + awards, plan B Holiday Shopping Challenge, Lotería (extra time), goodbye.
        Numbers review after the warm-up: read a price in order, always say "hundred", "dollars and" at the point.
 
@@ -88,7 +88,7 @@ p { font-size: 40px; line-height: 1.35; }
 .card { background: var(--paper2); border-radius: 24px; padding: 28px 36px; display: flex; flex-direction: column; gap: 8px; }
 .alt .card { background: var(--paper); }
 .card .term { font-size: 48px; font-weight: 700; }
-.card .def { font-size: 36px; color: var(--ink-soft); }
+.card .def { font-size: 40px; color: var(--ink-soft); }
 .card .em { font-size: 96px; line-height: 1.1; }
 .card.center { align-items: center; text-align: center; }
 .price { font-size: 120px; font-weight: 700; color: var(--blue); }
@@ -126,6 +126,15 @@ p { font-size: 40px; line-height: 1.35; }
 .dict { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .dict .card .term { font-size: 40px; }
 .dict .card p.pp { font-size: 52px; font-weight: 700; }
+.prods { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.prod { background: var(--paper2); border-radius: 24px; padding: 36px 36px; display: flex; flex-direction: column; gap: 14px; }
+.alt .prod { background: var(--paper); }
+.prod .pn { font-size: 52px; font-weight: 700; }
+.prod .pp { font-size: 96px; font-weight: 700; color: var(--blue); line-height: 1.1; }
+.prod .ft { font-size: 40px; }
+.prod .ft b { font-weight: 700; }
+.qs { display: flex; gap: 20px; flex-wrap: wrap; }
+.qs p { font-size: 40px; font-weight: 600; background: var(--orange); color: var(--ink); border-radius: 999px; padding: 6px 28px; }
 .fragment { opacity: 0; }
 .fragment.visible { opacity: 1; transition: opacity 300ms ease; }
 .fragment.slot { opacity: 1; color: transparent; background-color: #ddd0b5; border-radius: 12px; }
@@ -136,6 +145,18 @@ p { font-size: 40px; line-height: 1.35; }
 """
 
 SLIDES = []
+
+# Best Buy (Day 1): no-prep compare-and-choose. Made-up products, no real brands.
+COATS = {  # name: (price, warmth 1-5, weight lb, customer stars)
+    "A": ("City Coat", 159, 3, 2, 3.9),
+    "B": ("Arctic Coat", 249, 5, 5, 4.8),
+    "C": ("Puffy Coat", 89, 4, 3, 4.2),
+}
+PLANS = {  # name: (price per month, data, international calls, stars)
+    "A": ("Plan A", 25, "5 GB", "No", 3.8),
+    "B": ("Plan B", 60, "Unlimited", "80 countries", 4.6),
+    "C": ("Plan C", 40, "15 GB", "20 countries", 4.1),
+}
 
 
 def slide(sid, body, notes, cls="", trans=""):
@@ -161,9 +182,9 @@ def steps(items):
 slide("cover", """<p class="eyebrow rise" style="--i:0">HOLIDAY WEEK · DAY 1</p>
 <h1 class="rise" style="--i:1">Better, Cheaper, the Best</h1>
 <p class="sub rise" style="--i:2">Compare the things we buy.</p>
-<p class="sub rise" style="--i:3">Today: This or That? Then a Blind Taste Test!</p>""",
+<p class="sub rise" style="--i:3">Today: This or That? Then Best Buy!</p>""",
       "Easy, fun class. Low attendance is fine: everything works with 3 students or 15. "
-      "Handout today: taste-test-sheet.pdf (one per student). Have the snacks ready but hidden, in cups or bowls marked A, B, C.",
+      "Handout today: best-buy-sheet.pdf (one per student). No prep needed.",
       cls="dark", trans="fade")
 
 FORMS = [("cheap", "cheaper", "the cheapest"), ("big", "bigger", "the biggest"), ("easy", "easier", "the easiest"),
@@ -216,49 +237,65 @@ slide("tot-best", head("NOW 3 OR MORE", "What’s the best?") + '<div class="lin
       "One question per click. Let 2 or 3 people answer each one with a full sentence. "
       "The last one is a funny one: the TV, the couch, the car... or 'my kids!'")
 
-# ------------------------------------------------------------------ taste test
-slide("taste", """<p class="eyebrow rise" style="--i:0">NOW TASTE</p>
-<h1 class="rise" style="--i:1">Blind Taste Test</h1>
-<p class="sub rise" style="--i:2">Taste. Compare. Guess the price.</p>""",
-      "Pass out taste-test-sheet.pdf. Ideas: 3 kinds of chips (a name brand, a store brand, a fancy one), "
-      "then 3 cookies or 3 orange juices. Mix a cheap store brand with an expensive one: the price reveal is the fun part. "
-      "Hide the bags. Keep the receipt or the price tags for the reveal.",
+# ------------------------------------------------------------------ best buy
+slide("buy", """<p class="eyebrow rise" style="--i:0">NOW SHOP</p>
+<h1 class="rise" style="--i:1">Best Buy</h1>
+<p class="sub rise" style="--i:2">Compare. Choose. Say why.</p>""",
+      "Pass out best-buy-sheet.pdf. Partners or small groups. Two rounds: winter coats, then phone plans. "
+      "The facts are on the sheet and on the slides.",
       cls="dark", trans="fade")
 
-slide("taste-how", head("HOW TO PLAY", "Taste A, B, and C.") + steps([
-    "Taste <b>A</b>, <b>B</b>, and <b>C</b>. No looking at the bag!",
-    "Circle <b>1</b>, <b>2</b>, or <b>3</b> on your paper.",
-    "Compare with your partner.",
-    "Guess: which one is <span class=\"k\">the most expensive</span>?",
+slide("buy-how", head("HOW TO PLAY", "Which one is the best buy?") + steps([
+    "Read the facts about <b>A</b>, <b>B</b>, and <b>C</b>.",
+    "Answer: which one is <span class=\"k\">the cheapest</span>? <span class=\"k\">the warmest</span>?",
+    "Choose one to buy. There is no wrong answer!",
+    "Tell the class why: <span class=\"k\">I want C because it’s cheaper than B.</span>",
 ]),
-      "1 = a little, 2 = medium, 3 = very. Give them 3 or 4 minutes per round. "
-      "Then talk (next slides), then the price reveal. Round 2 = a new snack.")
+      "About 8 minutes per round: 4 to read and answer, 4 to share. Everyone has to say why with a comparative.")
 
-TW = [("sweet", "sweeter", "the sweetest"), ("salty", "saltier", "the saltiest"),
-      ("crunchy", "crunchier", "the crunchiest"), ("soft", "softer", "the softest")]
-slide("taste-words", head("TASTE WORDS", "How does it taste?") + '<div class="grid2">' + "".join(
-    f'<div class="card"><p class="term">{a}</p><p class="def">{b} · <b>{c}</b></p></div>' for a, b, c in TW) + """</div>
-<p>Words with <b>y</b>: <span class="k">salty → saltier</span>, <span class="k">crunchy → crunchier</span></p>""",
-      "Quick check: act it out. Crunch a chip loudly: crunchy! Ask: what food is very salty? Very sweet? Very soft?",
+BW = [("warm", "warmer", "the warmest"), ("heavy", "heavier", "the heaviest"),
+      ("light", "lighter", "the lightest"), ("cheap", "cheaper", "the cheapest")]
+slide("buy-words", head("SHOPPING WORDS", "Compare the facts.") + '<div class="grid2">' + "".join(
+    f'<div class="card"><p class="term">{a}</p><p class="def">{b} · <b>{c}</b></p></div>' for a, b, c in BW) + """</div>
+<p>Data: <span class="k">more data</span> · <span class="k">the most data</span></p>
+<p>Stars: <span class="k">better</span> · <span class="k">the best</span></p>""",
+      "Heavy and light are opposites: act them out. y to i again: heavy, heavier, the heaviest.",
       cls="alt")
 
-slide("taste-talk", head("TALK WITH YOUR PARTNER", "Compare A, B, and C.") + """<div class="lines">
-<p>B is <span class="k">saltier than</span> A.</p>
-<p>C is <span class="k">the crunchiest</span>.</p>
-<p>A is <span class="k">better than</span> C.</p>
-<p>I think B is <span class="k">the most expensive</span>.</p>
+
+def stars(n):
+    return f"{n} ★"
+
+
+coat_cards = "".join(
+    f'<div class="prod"><p class="pn">🧥 {k}. {n}</p><p class="pp">${pr}</p>'
+    f'<p class="ft">Warm: <b>{w} out of 5</b></p><p class="ft">Weight: <b>{lb} lb</b></p><p class="ft">Customers: <b>{stars(st)}</b></p></div>'
+    for k, (n, pr, w, lb, st) in COATS.items())
+slide("buy-1", head("ROUND 1 · WINTER COATS", "Which coat is the best buy?") + f'<div class="prods">{coat_cards}</div>'
+      + '<div class="qs"><p class="fragment">The cheapest?</p><p class="fragment">The warmest?</p>'
+        '<p class="fragment">The lightest?</p><p class="fragment">The best stars?</p></div>',
+      "One question per click; the class answers with a full sentence: 'Coat C is the cheapest.' "
+      "Answers: cheapest C ($89), warmest B (5), lightest A (2 lb), best stars B (4.8). "
+      "Then: Which one do you want? Good debate: B is the warmest, but it's the most expensive and the heaviest.")
+
+plan_cards = "".join(
+    f'<div class="prod"><p class="pn">📱 {n}</p><p class="pp">${pr}<span style="font-size:36px">/month</span></p>'
+    f'<p class="ft">Data: <b>{gb}</b></p><p class="ft">International calls: <b>{intl}</b></p><p class="ft">Customers: <b>{stars(st)}</b></p></div>'
+    for k, (n, pr, gb, intl, st) in PLANS.items())
+slide("buy-2", head("ROUND 2 · PHONE PLANS", "Which plan is the best for you?") + f'<div class="prods">{plan_cards}</div>'
+      + '<div class="qs"><p class="fragment">The cheapest?</p><p class="fragment">The most data?</p>'
+        '<p class="fragment">The best for calling family?</p></div>',
+      "Answers: cheapest A ($25), most data B (unlimited), best for calling family B (international calls to 80 countries; A has none). "
+      "This one gets personal: people pick different plans for different reasons. Ask 3 or 4 people which plan they want and why.",
+      cls="alt")
+
+slide("buy-choose", head("YOUR CHOICE", "What do you buy? Why?") + """<div class="lines">
+<p>I want coat ___ because it’s <span class="k">___er than</span> coat ___.</p>
+<p>Plan ___ is <span class="k">more expensive than</span> plan ___, but ________.</p>
+<p>Plan ___ is <span class="k">the best</span> for me because ________.</p>
 </div>""",
-      "Partners say 4 sentences each, then write 2 at the bottom of the sheet. Then go around: everyone says their guess for the most expensive.")
-
-slide("taste-reveal", head("PRICE REVEAL!", "Which one is the most expensive?") + """<div class="grid3">
-<div class="card center"><p class="term">A</p><p class="price">$ ?</p></div>
-<div class="card center"><p class="term">B</p><p class="price">$ ?</p></div>
-<div class="card center"><p class="term">C</p><p class="price">$ ?</p></div>
-</div>
-<p class="fragment">Is <span class="k">the most expensive</span> one <span class="k">the best</span>?</p>""",
-      "Show the bags one at a time and say the price. Students write the real prices on the sheet. "
-      "Then click for the big question. Good follow-up: Name brand or store brand: which is better? Do you buy the store brand?",
-      cls="alt")
+      "Partners say all three, then write two on the sheet. The 'but' sentence is the challenge: "
+      "'Plan B is more expensive than plan A, but it has more data.'")
 
 slide("day1-end", """<p class="eyebrow rise" style="--i:0">GREAT JOB!</p>
 <h2 class="rise" style="--i:1">Next class: Sell It!</h2>
@@ -415,7 +452,7 @@ deck = {
     "sections": {
         "s1": {"description": "Day 1: comparative and superlative review.", "start": "cover"},
         "s2": {"description": "Day 1: This or That? Eight pairs and a superlative round.", "start": "tot-how"},
-        "s3": {"description": "Day 1: Blind Taste Test.", "start": "taste"},
+        "s3": {"description": "Day 1: Best Buy, compare coats and phone plans.", "start": "buy"},
         "s4": {"description": "Day 2: warm-up and numbers review (prices).", "start": "d2-cover"},
         "s5": {"description": "Day 2: Sell It! pitches and awards.", "start": "sell-how"},
         "s6": {"description": "Day 2: Shopping Challenge, Lotería, goodbye.", "start": "shopping"},

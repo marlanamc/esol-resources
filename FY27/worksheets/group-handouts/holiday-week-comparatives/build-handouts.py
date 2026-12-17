@@ -2,7 +2,7 @@
 """Holiday-week comparatives + superlatives handouts (the two classes after the party).
 
 Writes, next to this script:
-  taste-test-sheet.html/.pdf      Day 1: 1 page, one per student
+  best-buy-sheet.html/.pdf        Day 1: 1 page, one per student (coats + phone plans)
   sell-it-cards.html/.pdf         Day 2: page 1 = 12 product cards (cut apart),
                                   page 2 = pitch planner, 2 per page (cut in half, one per pair)
   shopping-challenge.html/.pdf    Day 2 plan B: 1 sheet, print double-sided
@@ -93,57 +93,71 @@ def line(*parts):
     return '<div class="write-row">' + "".join(out) + "</div>"
 
 
-# ---------------------------------------------------------------- 1. taste test
-WORDS = [
-    ("sweet", "sweeter", "the sweetest"),
-    ("salty", "saltier", "the saltiest"),
-    ("crunchy", "crunchier", "the crunchiest"),
-    ("soft", "softer", "the softest"),
-    ("good", "better", "the best"),
-    ("bad", "worse", "the worst"),
-    ("cheap", "cheaper", "the cheapest"),
-    ("expensive", "more expensive", "the most expensive"),
-]
-RATE = ["sweet", "salty", "crunchy", "soft", "I like it!"]
-circles = '<span class="nums"><span>1</span><span>2</span><span>3</span></span>'
+
+# Best Buy (Day 1): no-prep compare-and-choose. Made-up products, no real brands.
+COATS = {  # name: (price, warmth 1-5, weight lb, customer stars)
+    "A": ("City Coat", 159, 3, 2, 3.9),
+    "B": ("Arctic Coat", 249, 5, 5, 4.8),
+    "C": ("Puffy Coat", 89, 4, 3, 4.2),
+}
+PLANS = {  # name: (price per month, data, international calls, stars)
+    "A": ("Plan A", 25, "5 GB", "No", 3.8),
+    "B": ("Plan B", 60, "Unlimited", "80 countries", 4.6),
+    "C": ("Plan C", 40, "15 GB", "20 countries", 4.1),
+}
 
 
-def taste_round(n):
-    rows = "".join(f'<tr><td class="lab">{w}</td>' + f"<td>{circles}</td>" * 3 + "</tr>" for w in RATE)
-    return f"""<div class="box">
-<h2><span class="tag">ROUND {n}</span>We taste: <span style="display:inline-block;border-bottom:1.5px solid #000;width:2.6in;height:18px"></span></h2>
-<p class="small" style="font-size:14px;margin:2px 0 4px">Circle: <b>1</b> = a little &nbsp; <b>2</b> = medium &nbsp; <b>3</b> = very</p>
-<table class="rate">
-<tr><th class="lab" style="width:1.5in"></th><th>A</th><th>B</th><th>C</th></tr>
-{rows}
-<tr><td class="lab">My guess: the most expensive</td><td colspan="3" style="font-size:18px;font-weight:bold;letter-spacing:40px">A B C</td></tr>
-<tr><td class="lab">Real price</td><td>$ ______</td><td>$ ______</td><td>$ ______</td></tr>
-</table>
-</div>"""
+# ---------------------------------------------------------------- 1. best buy
+def buy_table(rows, items):
+    head = '<tr><th class="lab" style="width:1.6in"></th>' + "".join(f"<th>{v[0] if v[0].startswith('Plan') else f'{k}. {v[0]}'}</th>" for k, v in items.items()) + "</tr>"
+    body = "".join(f'<tr><td class="lab">{lab}</td>' + "".join(f"<td>{fn(v)}</td>" for v in items.values()) + "</tr>"
+                   for lab, fn in rows)
+    return f'<table class="buy">{head}{body}</table>'
 
 
+def ask(*qs):
+    return '<div class="asks">' + "".join(f"<div>{q} <span class=\"ul\"></span></div>" for q in qs) + "</div>"
+
+
+coats = buy_table([("Price", lambda v: f"${v[1]}"), ("Warm", lambda v: f"{v[2]} out of 5"),
+                   ("Weight", lambda v: f"{v[3]} lb"), ("Customers", lambda v: f"{v[4]} ★")], COATS)
+plans = buy_table([("Price", lambda v: f"${v[1]} / month"), ("Data", lambda v: v[2]),
+                   ("International calls", lambda v: v[3]), ("Customers", lambda v: f"{v[4]} ★")], PLANS)
+WORDS = [("cheap", "cheaper", "the cheapest"), ("expensive", "more expensive", "the most expensive"),
+         ("warm", "warmer", "the warmest"), ("heavy", "heavier", "the heaviest"),
+         ("light", "lighter", "the lightest"), ("good", "better", "the best")]
 words_html = "".join(f"<div>{a} → <b>{b}</b> → <b>{c}</b></div>" for a, b, c in WORDS)
-taste = f"""<div class="page">
-<div class="title-row"><h1>Blind Taste Test</h1><span class="sub">Comparatives and superlatives</span></div>
+buy = f"""<div class="page">
+<div class="title-row"><h1>Best Buy</h1><span class="sub">Compare. Choose. Say why.</span></div>
 {name_row()}
 <div class="box dash"><div class="words">{words_html}</div></div>
-{taste_round(1)}
-{taste_round(2)}
 <div class="box">
-<h2 style="margin-bottom:2px">Talk with your partner. Then write.</h2>
-{line("1.", "_s", "is", "_s", "than", "_s", ".")}
-<p class="ex" style="font-size:14px;margin-left:22px">Example: B is saltier than A.</p>
-{line("2.", "_s", "is the", "_", ".")}
-<p class="ex" style="font-size:14px;margin-left:22px">Example: C is the crunchiest.</p>
-{line("3.", "The best one is", "_xs", ". The most expensive one is", "_xs", ".")}
-{line("4.", "Is the most expensive one the best?", "_")}
+<h2><span class="tag">ROUND 1</span>Winter coats</h2>
+{coats}
+{ask("Which coat is the cheapest?", "Which coat is the warmest?", "Which coat is the lightest?", "Which coat has the best stars?")}
+</div>
+<div class="box">
+<h2><span class="tag">ROUND 2</span>Phone plans</h2>
+{plans}
+{ask("Which plan is the cheapest?", "Which plan has the most data?", "Which plan is the best for calling family?", "Which plan is the most expensive?")}
+</div>
+<div class="box">
+<h2 style="margin-bottom:2px">What do you buy? Why?</h2>
+{line("1.", "I want coat", "_xs", "because it’s", "_", ".")}
+<p class="ex" style="font-size:14px;margin-left:22px">Example: I want coat C because it’s cheaper than coat B.</p>
+{line("2.", "Plan", "_xs", "is more expensive than plan", "_xs", ", but", "_", ".")}
+<p class="ex" style="font-size:14px;margin-left:22px">Example: Plan B is more expensive than plan A, but it has more data.</p>
+{line("3.", "Plan", "_xs", "is the best for me because", "_", ".")}
 </div>
 </div>"""
-write("taste-test-sheet", "Blind Taste Test", taste, extra="""
-  table.rate td, table.rate th { height: 24px; padding: 0 8px; font-size: 15px; }
-  table.rate .nums span { width: 23px; height: 23px; line-height: 20px; }
-  .page { gap: 7px; padding: 0.35in 0.5in; }
-  .write-row { height: 29px; }
+write("best-buy-sheet", "Best Buy", buy, extra="""
+  table.buy td, table.buy th { height: 30px; padding: 1px 8px; font-size: 16px; }
+  table.buy th { font-size: 15px; }
+  .asks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-top: 6px; font-size: 15px; }
+  .asks div { display: flex; align-items: flex-end; gap: 6px; }
+  .asks .ul { flex: 1; border-bottom: 1.5px solid #000; height: 20px; }
+  .page { gap: 8px; }
+  .write-row { height: 32px; }
 """)
 
 # ---------------------------------------------------------------- 2. sell it! cards
