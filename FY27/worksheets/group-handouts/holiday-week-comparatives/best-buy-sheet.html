@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Best Buy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif; color: #000; background: #fff; font-size: 16px; line-height: 1.35; }
+  .page { width: 8.5in; height: 11in; padding: 0.4in 0.5in; display: flex; flex-direction: column; gap: 10px; overflow: hidden; page-break-after: always; break-after: page; }
+  @media screen { body { background: #e6e6e6; padding: 24px 0; } .page { background: #fff; margin: 0 auto 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.25); } }
+  @media print { @page { size: letter portrait; margin: 0; } }
+  h1 { font-size: 28px; line-height: 1.1; }
+  h2 { font-size: 20px; }
+  .title-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 5px; }
+  .title-row .sub { font-size: 15px; font-style: italic; }
+  .name-row { display: flex; gap: 18px; align-items: flex-end; font-size: 17px; font-weight: bold; }
+  .name-row .fill { flex: 1; border-bottom: 2px solid #000; height: 24px; }
+  .name-row .fill.date { flex: none; width: 1.4in; }
+  .box { border: 2px solid #000; padding: 6px 12px 8px; }
+  .box.dash { border-style: dashed; }
+  .tag { display: inline-block; background: #000; color: #fff; font-size: 13px; font-weight: bold; padding: 1px 8px; margin-right: 6px; vertical-align: 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1.5px solid #000; padding: 3px 8px; text-align: center; vertical-align: middle; }
+  td.lab, th.lab { text-align: left; font-weight: bold; }
+  .nums span { display: inline-block; width: 26px; height: 26px; line-height: 23px; border: 1.5px solid #000; border-radius: 999px; margin: 0 3px; font-weight: bold; }
+  .write-row { display: flex; align-items: flex-end; gap: 8px; height: 34px; font-size: 17px; }
+  .write-row .fill { flex: 1; border-bottom: 1.5px solid #000; height: 26px; }
+  .write-row .fill.s { flex: none; width: 1.2in; }
+  .write-row .fill.xs { flex: none; width: .7in; }
+  .write-row .lab { flex: none; font-weight: bold; width: 22px; }
+  .ex { font-style: italic; }
+  .words { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; font-size: 16px; }
+  .words b { font-weight: bold; }
+  .cut { border: 2px dashed #000; }
+
+  table.buy td, table.buy th { height: 27px; padding: 1px 8px; font-size: 16px; }
+  table.buy th { font-size: 15px; }
+  table.wt { table-layout: fixed; }
+  table.wt td, table.wt th { height: 23px; padding: 0 8px; font-size: 15px; text-align: left; }
+  table.wt th { font-size: 13px; }
+  .asks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-top: 6px; font-size: 15px; }
+  .asks div { display: flex; align-items: flex-end; gap: 6px; }
+  .asks .ul { flex: 1; border-bottom: 1.5px solid #000; height: 20px; }
+  .page { gap: 8px; }
+  .write-row { height: 32px; }
+
+</style>
+</head>
+<body>
+<div class="page">
+<div class="title-row"><h1>Best Buy</h1><span class="sub">Compare. Choose. Say why.</span></div>
+<div class="name-row">Name <span class="fill"></span> Date <span class="fill date"></span></div>
+<div class="box dash"><p style="font-size:14px;margin-bottom:3px"><b>Fill in the missing words.</b></p><table class="wt"><tr><th>1 thing</th><th>2 things</th><th>3 or more</th></tr><tr><td>cheap</td><td><b>cheaper</b></td><td><b>the cheapest</b></td></tr><tr><td>expensive</td><td><b>more expensive</b></td><td></td></tr><tr><td>warm</td><td></td><td></td></tr><tr><td>heavy</td><td></td><td><b>the heaviest</b></td></tr><tr><td>light</td><td><b>lighter</b></td><td></td></tr><tr><td>good</td><td></td><td></td></tr></table></div>
+<div class="box">
+<h2><span class="tag">ROUND 1</span>Winter coats</h2>
+<table class="buy"><tr><th class="lab" style="width:1.6in"></th><th>A. City Coat</th><th>B. Arctic Coat</th><th>C. Puffy Coat</th></tr><tr><td class="lab">Price</td><td>$159</td><td>$249</td><td>$89</td></tr><tr><td class="lab">Warm</td><td>3 out of 5</td><td>5 out of 5</td><td>4 out of 5</td></tr><tr><td class="lab">Weight</td><td>2 lb</td><td>5 lb</td><td>3 lb</td></tr><tr><td class="lab">Customers</td><td>3.9 ★</td><td>4.8 ★</td><td>4.2 ★</td></tr></table>
+<div class="asks"><div>Which coat is the cheapest? <span class="ul"></span></div><div>Which coat is the warmest? <span class="ul"></span></div><div>Which coat is the lightest? <span class="ul"></span></div><div>Which coat has the best stars? <span class="ul"></span></div></div>
+</div>
+<div class="box">
+<h2><span class="tag">ROUND 2</span>Phone plans</h2>
+<table class="buy"><tr><th class="lab" style="width:1.6in"></th><th>Plan A</th><th>Plan B</th><th>Plan C</th></tr><tr><td class="lab">Price</td><td>$25 / month</td><td>$60 / month</td><td>$40 / month</td></tr><tr><td class="lab">Data</td><td>5 GB</td><td>Unlimited</td><td>15 GB</td></tr><tr><td class="lab">International calls</td><td>No</td><td>80 countries</td><td>20 countries</td></tr><tr><td class="lab">Customers</td><td>3.8 ★</td><td>4.6 ★</td><td>4.1 ★</td></tr></table>
+<div class="asks"><div>Which plan is the cheapest? <span class="ul"></span></div><div>Which plan has the most data? <span class="ul"></span></div><div>Which plan is the best for calling family? <span class="ul"></span></div><div>Which plan is the most expensive? <span class="ul"></span></div></div>
+</div>
+<div class="box">
+<h2 style="margin-bottom:2px">What do you buy? Why?</h2>
+<div class="write-row"><span>1.</span><span>I want coat</span><span class="fill xs"></span><span>because it’s</span><span class="fill"></span><span>.</span></div>
+<p class="ex" style="font-size:14px;margin-left:22px">Example: I want coat C because it’s cheaper than coat B.</p>
+<div class="write-row"><span>2.</span><span>Plan</span><span class="fill xs"></span><span>is more expensive than plan</span><span class="fill xs"></span><span>, but</span><span class="fill"></span><span>.</span></div>
+<p class="ex" style="font-size:14px;margin-left:22px">Example: Plan B is more expensive than plan A, but it has more data.</p>
+<div class="write-row"><span>3.</span><span>Plan</span><span class="fill xs"></span><span>is the best for me because</span><span class="fill"></span><span>.</span></div>
+</div>
+</div>
+</body>
+</html>
