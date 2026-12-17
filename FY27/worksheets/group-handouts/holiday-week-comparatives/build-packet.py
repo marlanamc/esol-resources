@@ -4,8 +4,8 @@
 Run build-handouts.py first (and re-render the warm-up PDFs if they changed). Writes, next to this script:
   holiday-week-student-packet.pdf  4 pages = 2 sheets, print double-sided, one per student:
       sheet 1  Thu 12/17 warm-up (front + back)
-      sheet 2  Best Buy (Thu) / Sell It! pitch planner (Tue, 2 per page, cut in half or share)
-  (Tue 12/22 warm-up and shopping-challenge.pdf are printed separately.)
+      sheet 2  Class notes that follow the slides (Thu) / Best Buy (Thu)
+  (Tue 12/22 warm-up, shopping-challenge.pdf and the Sell It! planner are printed separately.)
   holiday-week-teacher-print.pdf   print ONE copy, single-sided:
       Sell It! product cards (cut apart), Riddle Bingo boards x10 (cut in half),
       Riddle Bingo riddle cards (cut apart), Riddle Bingo teacher checklist
@@ -33,8 +33,8 @@ def save(name, page_list):
 
 
 student = (pages(WARM / "week14-day2-2026-12-17.pdf")
-           + pages(HERE / "best-buy-sheet.pdf")
-           + pages(HERE / "sell-it-cards.pdf", 2))
+           + pages(HERE / "class-notes-1217.pdf")
+           + pages(HERE / "best-buy-sheet.pdf"))
 assert len(student) == 4, len(student)  # 2 double-sided sheets: every item must start on a front
 save("holiday-week-student-packet.pdf", student)
 

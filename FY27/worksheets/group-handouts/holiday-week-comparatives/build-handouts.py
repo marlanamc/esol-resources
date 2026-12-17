@@ -417,3 +417,54 @@ write("riddle-bingo-teacher-checklist", "Riddle Bingo: Teacher Checklist", check
   table.ck .nm { text-align: left; font-weight: bold; font-size: 15px; }
   table.ck td.g { width: 0.5in; }
 """)
+
+# ---------------------------------------------------------------- 6. class notes, Thu 12/17 (follow the slides)
+# Same order and words as the deck's Day 1 slides: rules -> This or That (tot-1..8) -> tot-best.
+NOTE_FORMS = ["cheap", "big", "easy", "expensive", "good", "bad"]
+NOTE_PAIRS = [("Dunkin’", "Starbucks"), ("iPhone", "Samsung"), ("Market Basket", "Stop &amp; Shop"),
+              ("McDonald’s", "Burger King"), ("Nike", "Adidas"), ("Coke", "Pepsi"),
+              ("Shop online", "Shop in a store"), ("The T", "A car")]
+NOTE_BEST = [("the best pizza", "in Boston"), ("the cheapest supermarket", "near you"),
+             ("the best place for coffee", "in your neighborhood"), ("the most expensive thing", "in your home")]
+forms_rows = "".join(f"<tr><td><b>{w}</b></td><td></td><td></td></tr>" for w in NOTE_FORMS)
+pair_rows = "".join(f'<div class="pr"><b>{i}.</b> <span class="ck"></span> {a} <i>or</i> <span class="ck"></span> {b}</div>'
+                    for i, (a, b) in enumerate(NOTE_PAIRS, 1))
+best_rows = "".join(f'<div class="bq"><b>{i}.</b> What’s <b>{a}</b> {b}?</div>'
+                    f'{line("", "I think", "_", "is", "_", ".")}' for i, (a, b) in enumerate(NOTE_BEST, 1))
+notes = f"""<div class="page">
+<div class="title-row"><h1>Class Notes: Thursday, Dec. 17</h1><span class="sub">Follow along with the slides.</span></div>
+{name_row()}
+<div class="box">
+<h2><span class="tag">1</span>Compare 2 things. Compare 3 or more.</h2>
+<table class="nf"><tr><th>1 thing</th><th>2 things</th><th>3 or more</th></tr>{forms_rows}</table>
+<p class="rules">Short word: add <b>-er</b> / <b>the -est</b> &nbsp;·&nbsp; big → bi<b>gg</b>er &nbsp;·&nbsp; eas<b>y</b> → eas<b>i</b>er
+&nbsp;·&nbsp; Long word: <b>more</b> / <b>the most</b> &nbsp;·&nbsp; good, bad: <b>different!</b></p>
+</div>
+<div class="box">
+<h2><span class="tag">2</span>This or That? Check your pick.</h2>
+<div class="pairs">{pair_rows}</div>
+<p style="font-size:15px;margin-top:4px">Write 2 of your answers.</p>
+{line("", "I like", "_s", "because it’s", "_s", "than", "_s", ".")}
+{line("", "I like", "_s", "because it’s", "_s", "than", "_s", ".")}
+</div>
+<div class="box">
+<h2><span class="tag">3</span>What’s the best?</h2>
+{best_rows}
+</div>
+<div class="box dash" style="font-size:15px">
+<b>Remember:</b> Only 2 more classes before winter break: tonight and <b>Tuesday, Dec. 22</b>.
+Week 14 Quiz opens tonight at 6 p.m. in My ESOL App. Due Tuesday, Dec. 22.
+</div>
+</div>"""
+write("class-notes-1217", "Class Notes: Thursday, Dec. 17", notes, extra="""
+  .page { gap: 8px; }
+  table.nf { table-layout: fixed; }
+  table.nf td, table.nf th { height: 26px; padding: 0 8px; text-align: left; font-size: 16px; }
+  table.nf th { font-size: 13px; }
+  .rules { font-size: 14px; margin-top: 5px; }
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; font-size: 16px; }
+  .ck { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #000; vertical-align: -2px; margin: 0 2px; }
+  .bq { font-size: 16px; margin-top: 4px; }
+  .box .write-row { height: 30px; }
+  .write-row .lab:empty { width: 0; }
+""")
