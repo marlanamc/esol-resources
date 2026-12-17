@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sell It! Product Cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif; color: #000; background: #fff; font-size: 16px; line-height: 1.35; }
+  .page { width: 8.5in; height: 11in; padding: 0.4in 0.5in; display: flex; flex-direction: column; gap: 10px; overflow: hidden; page-break-after: always; break-after: page; }
+  @media screen { body { background: #e6e6e6; padding: 24px 0; } .page { background: #fff; margin: 0 auto 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.25); } }
+  @media print { @page { size: letter portrait; margin: 0; } }
+  h1 { font-size: 28px; line-height: 1.1; }
+  h2 { font-size: 20px; }
+  .title-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #000; padding-bottom: 5px; }
+  .title-row .sub { font-size: 15px; font-style: italic; }
+  .name-row { display: flex; gap: 18px; align-items: flex-end; font-size: 17px; font-weight: bold; }
+  .name-row .fill { flex: 1; border-bottom: 2px solid #000; height: 24px; }
+  .name-row .fill.date { flex: none; width: 1.4in; }
+  .box { border: 2px solid #000; padding: 6px 12px 8px; }
+  .box.dash { border-style: dashed; }
+  .tag { display: inline-block; background: #000; color: #fff; font-size: 13px; font-weight: bold; padding: 1px 8px; margin-right: 6px; vertical-align: 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1.5px solid #000; padding: 3px 8px; text-align: center; vertical-align: middle; }
+  td.lab, th.lab { text-align: left; font-weight: bold; }
+  .nums span { display: inline-block; width: 26px; height: 26px; line-height: 23px; border: 1.5px solid #000; border-radius: 999px; margin: 0 3px; font-weight: bold; }
+  .write-row { display: flex; align-items: flex-end; gap: 8px; height: 34px; font-size: 17px; }
+  .write-row .fill { flex: 1; border-bottom: 1.5px solid #000; height: 26px; }
+  .write-row .fill.s { flex: none; width: 1.2in; }
+  .write-row .fill.xs { flex: none; width: .7in; }
+  .write-row .lab { flex: none; font-weight: bold; width: 22px; }
+  .ex { font-style: italic; }
+  .words { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; font-size: 16px; }
+  .words b { font-weight: bold; }
+  .cut { border: 2px dashed #000; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 10px; flex: 1; }
+  .card { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .card .emo { font-size: 40px; line-height: 1.1; }
+  .card .pn { font-size: 22px; font-weight: bold; line-height: 1.15; }
+  .card .pd { font-size: 16px; flex: 1; }
+  .card .pp { font-size: 20px; font-weight: bold; }
+  .half { flex: 1; padding: 12px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .half .write-row { height: 44px; font-size: 18px; }
+
+</style>
+</head>
+<body>
+<div class="page" style="padding:0.35in 0.4in">
+<div class="title-row"><h1>Sell It! &nbsp;Product Cards</h1><span class="sub">Cut apart. One card for each pair.</span></div>
+<div class="cards"><div class="card cut"><div class="emo">🧤</div><div class="pn">Heated Gloves</div>
+<div class="pd">Gloves with a small battery. Your hands stay warm.</div><div class="pp">Only $39.99!</div></div><div class="card cut"><div class="emo">☂️</div><div class="pn">Umbrella Hat</div>
+<div class="pd">An umbrella you wear on your head. No hands!</div><div class="pp">Only $12.99!</div></div><div class="card cut"><div class="emo">☕</div><div class="pn">Self-Stirring Mug</div>
+<div class="pd">Push the button. The mug mixes your coffee.</div><div class="pp">Only $19.99!</div></div><div class="card cut"><div class="emo">🍕</div><div class="pn">Pizza Scissors</div>
+<div class="pd">Cut pizza with scissors. Easy and fast.</div><div class="pp">Only $14.99!</div></div><div class="card cut"><div class="emo">🧥</div><div class="pn">Sleeping Bag Coat</div>
+<div class="pd">A very long, very warm coat. You can sleep in it.</div><div class="pp">Only $89.00!</div></div><div class="card cut"><div class="emo">🎒</div><div class="pn">Charging Backpack</div>
+<div class="pd">A backpack with a battery. It charges your phone.</div><div class="pp">Only $49.99!</div></div><div class="card cut"><div class="emo">🍌</div><div class="pn">Banana Box</div>
+<div class="pd">A yellow box for one banana. No more brown bananas!</div><div class="pp">Only $6.99!</div></div><div class="card cut"><div class="emo">🐶</div><div class="pn">Pet Camera</div>
+<div class="pd">Watch your dog from work. Give it a treat with your phone.</div><div class="pp">Only $59.00!</div></div><div class="card cut"><div class="emo">🥿</div><div class="pn">Light-Up Slippers</div>
+<div class="pd">Slippers with lights. Walk at night and see the floor.</div><div class="pp">Only $24.99!</div></div><div class="card cut"><div class="emo">❄️</div><div class="pn">Ice Scraper Mitten</div>
+<div class="pd">A mitten and an ice scraper together. Clean your car fast.</div><div class="pp">Only $9.99!</div></div><div class="card cut"><div class="emo">🎧</div><div class="pn">Music Hat</div>
+<div class="pd">A warm winter hat with headphones inside.</div><div class="pp">Only $19.99!</div></div><div class="card cut"><div class="emo">🪥</div><div class="pn">Talking Toothbrush</div>
+<div class="pd">It tells kids: brush for 2 minutes!</div><div class="pp">Only $16.99!</div></div></div>
+</div>
+<div class="page" style="padding:0.35in 0.4in;gap:0.3in">
+<div class="half cut">
+<div class="title-row"><h1 style="font-size:24px">Sell It! &nbsp;Pitch Planner</h1><span class="sub">Names: ______________________</span></div>
+<div class="box dash" style="font-size:15px;text-align:center">cheaper &nbsp;·&nbsp; faster &nbsp;·&nbsp; warmer &nbsp;·&nbsp; easier &nbsp;·&nbsp; better &nbsp;·&nbsp; smaller &nbsp;·&nbsp; more useful &nbsp;·&nbsp; more comfortable &nbsp;·&nbsp; more fun &nbsp;·&nbsp; the best &nbsp;·&nbsp; the most useful &nbsp;·&nbsp; the warmest</div>
+<div class="write-row"><span>1.</span><span>This is the</span><span class="fill"></span><span>.</span></div>
+<div class="write-row"><span>2.</span><span>It is</span><span class="fill s"></span><span>than</span><span class="fill"></span><span>.</span></div>
+<div class="write-row"><span>3.</span><span>It is</span><span class="fill s"></span><span>than</span><span class="fill"></span><span>.</span></div>
+<div class="write-row"><span>4.</span><span>It is the</span><span class="fill s"></span><span class="fill"></span><span>in the world!</span></div>
+<div class="write-row"><span>5.</span><span>Only $</span><span class="fill xs"></span><span>! Buy it today!</span></div>
+<p style="font-size:14px"><b>Example:</b> <i>This is the Snow Shovel 3000. It is faster than a normal shovel. It is lighter than a big shovel.
+It is the best shovel in Boston! Only $29.99! Buy it today!</i></p>
+</div>
+<div class="half cut">
+<div class="title-row"><h1 style="font-size:24px">Sell It! &nbsp;Pitch Planner</h1><span class="sub">Names: ______________________</span></div>
+<div class="box dash" style="font-size:15px;text-align:center">cheaper &nbsp;·&nbsp; faster &nbsp;·&nbsp; warmer &nbsp;·&nbsp; easier &nbsp;·&nbsp; better &nbsp;·&nbsp; smaller &nbsp;·&nbsp; more useful &nbsp;·&nbsp; more comfortable &nbsp;·&nbsp; more fun &nbsp;·&nbsp; the best &nbsp;·&nbsp; the most useful &nbsp;·&nbsp; the warmest</div>
+<div class="write-row"><span>1.</span><span>This is the</span><span class="fill"></span><span>.</span></div>
+<div class="write-row"><span>2.</span><span>It is</span><span class="fill s"></span><span>than</span><span class="fill"></span><span>.</span></div>
+<div class="write-row"><span>3.</span><span>It is</span><span class="fill s"></span><span>than</span><span class="fill"></span><span>.</span></div>
+<div class="write-row"><span>4.</span><span>It is the</span><span class="fill s"></span><span class="fill"></span><span>in the world!</span></div>
+<div class="write-row"><span>5.</span><span>Only $</span><span class="fill xs"></span><span>! Buy it today!</span></div>
+<p style="font-size:14px"><b>Example:</b> <i>This is the Snow Shovel 3000. It is faster than a normal shovel. It is lighter than a big shovel.
+It is the best shovel in Boston! Only $29.99! Buy it today!</i></p>
+</div>
+</div>
+</body>
+</html>

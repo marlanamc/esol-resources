@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Holiday-week class deck (the two classes after the party): comparatives + superlatives.
+
+Day 1: rule review, This or That (8 pairs + a superlative round), Blind Taste Test.
+Day 2: warm-up, Sell It! pitches + awards, plan B Holiday Shopping Challenge, Lotería (extra time), Price Game, goodbye.
+
+Usage: build-deck.py OUT_DIR
+Writes OUT_DIR/project/{deck.json,deck.css,slides/*.html} for the claude.ai Slides artifact.
+Handouts: build-handouts.py (taste-test-sheet, sell-it-cards, shopping-challenge).
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(sys.argv[1])
+(ROOT / "project/slides").mkdir(parents=True, exist_ok=True)
+
+CSS = """:root {
+  --ink: #1f2340;
+  --ink-soft: #454a6b;
+  --paper: #faf6ee;
+  --paper2: #efe6d4;
+  --blue: #2b74c4;
+  --orange: #f2a33a;
+  --line: #d8cdb6;
+}
+body { font-family: 'Lexend', Arial, sans-serif; color: var(--ink); }
+section { padding: 128px; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; gap: 40px; }
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); color: var(--paper); justify-content: center; }
+h1 { font-size: 160px; font-weight: 700; line-height: 1.0; }
+h2 { font-size: 80px; font-weight: 700; line-height: 1.1; }
+h3 { font-size: 48px; font-weight: 600; line-height: 1.2; }
+p { font-size: 40px; line-height: 1.35; }
+.eyebrow { font-size: 32px; font-weight: 600; color: var(--blue); letter-spacing: 2px; }
+.dark .eyebrow { color: var(--orange); }
+.dark .sub { color: #d9d4c7; font-size: 48px; }
+.k { color: var(--blue); font-weight: 700; }
+.dark .k { color: var(--orange); }
+
+.forms { display: flex; flex-direction: column; }
+.forms .fr { display: grid; grid-template-columns: 1fr 1.25fr 1.5fr; gap: 32px; border-bottom: 3px solid var(--line); padding: 10px 0; align-items: center; }
+.forms .fr p { font-size: 44px; font-weight: 600; }
+.forms .fr.h p { font-size: 32px; color: var(--ink-soft); font-weight: 600; }
+.forms .fr .one { font-weight: 700; }
+
+.vs { display: grid; grid-template-columns: 1fr 140px 1fr; align-items: center; flex: 1; }
+.pick { background: var(--paper2); border-radius: 32px; padding: 48px 32px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.alt .pick { background: var(--paper); }
+.pick .em { font-size: 150px; line-height: 1.1; }
+.pick .nm { font-size: 64px; font-weight: 700; text-align: center; line-height: 1.15; }
+.pick .ab { font-size: 36px; font-weight: 700; color: var(--paper); background: var(--blue); border-radius: 999px; padding: 2px 28px; }
+.vs .or { font-size: 56px; font-weight: 700; color: var(--ink-soft); text-align: center; }
+.say { background: var(--orange); color: var(--ink); border-radius: 20px; padding: 16px 32px; font-size: 44px; font-weight: 600; align-self: flex-start; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 16px; }
+.pill { font-size: 36px; font-weight: 600; border-radius: 999px; padding: 6px 28px; white-space: nowrap; background: var(--paper2); }
+.alt .pill { background: var(--paper); }
+
+.steps { display: flex; flex-direction: column; gap: 32px; }
+.step { display: flex; align-items: center; gap: 32px; }
+.step .num { flex: none; background: var(--ink); color: var(--paper); font-size: 40px; font-weight: 700; border-radius: 999px; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; }
+.step p { font-size: 48px; }
+
+.lines { display: flex; flex-direction: column; gap: 28px; }
+.lines p { font-size: 52px; font-weight: 600; }
+.lines .ex { font-size: 36px; font-weight: 400; color: var(--ink-soft); font-style: italic; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.card { background: var(--paper2); border-radius: 24px; padding: 28px 36px; display: flex; flex-direction: column; gap: 8px; }
+.alt .card { background: var(--paper); }
+.card .term { font-size: 48px; font-weight: 700; }
+.card .def { font-size: 36px; color: var(--ink-soft); }
+.card .em { font-size: 96px; line-height: 1.1; }
+.card.center { align-items: center; text-align: center; }
+.price { font-size: 120px; font-weight: 700; color: var(--blue); }
+
+.wu { display: flex; flex-direction: column; }
+.wu .row { display: flex; align-items: center; gap: 28px; border-bottom: 3px solid var(--line); padding: 12px 0; }
+.wu .n { flex: none; font-size: 36px; font-weight: 700; width: 44px; color: var(--blue); }
+.wu .q { font-size: 44px; font-weight: 600; flex: 1; }
+.wu .hint { font-size: 36px; color: var(--ink-soft); font-weight: 400; }
+.wu .a { font-size: 44px; font-weight: 700; color: var(--blue); }
+
+.pitch { background: var(--paper2); border-radius: 32px; padding: 40px 56px; display: flex; flex-direction: column; gap: 18px; }
+.pitch p { font-size: 48px; }
+.cue { background: var(--orange); color: var(--ink); border-radius: 20px; padding: 16px 32px; font-size: 44px; font-weight: 700; align-self: flex-start; }
+
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity 300ms ease; }
+.fragment.slot { opacity: 1; color: transparent; background-color: #ddd0b5; border-radius: 12px; }
+.fragment.slot.visible { color: var(--blue); background-color: transparent; transition: color 300ms ease, background-color 300ms ease; }
+.fragment.slot.current-fragment { background-color: #f7dcae; }
+.rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+"""
+
+SLIDES = []
+
+
+def slide(sid, body, notes, cls="", trans=""):
+    c = f' class="{cls}"' if cls else ""
+    t = f' data-transition="{trans}"' if trans else ""
+    SLIDES.append((sid, f'<section id="{sid}"{c}{t}>\n{body}\n<aside>{notes}</aside>\n</section>\n'))
+
+
+def head(eyebrow, title):
+    return f'<p class="eyebrow">{eyebrow}</p>\n<h2>{title}</h2>'
+
+
+def pills(words):
+    return '<div class="pills">' + "".join(f'<p class="pill">{w}</p>' for w in words) + "</div>"
+
+
+def steps(items):
+    return '<div class="steps">' + "".join(
+        f'<div class="step"><p class="num">{i}</p><p>{s}</p></div>' for i, s in enumerate(items, 1)) + "</div>"
+
+
+# ================================================================== DAY 1
+slide("cover", """<p class="eyebrow rise" style="--i:0">HOLIDAY WEEK · DAY 1</p>
+<h1 class="rise" style="--i:1">Better, Cheaper, the Best</h1>
+<p class="sub rise" style="--i:2">Compare the things we buy.</p>
+<p class="sub rise" style="--i:3">Today: This or That? Then a Blind Taste Test!</p>""",
+      "Easy, fun class. Low attendance is fine: everything works with 3 students or 15. "
+      "Handout today: taste-test-sheet.pdf (one per student). Have the snacks ready but hidden, in cups or bowls marked A, B, C.",
+      cls="dark", trans="fade")
+
+FORMS = [("cheap", "cheaper", "the cheapest"), ("big", "bigger", "the biggest"), ("easy", "easier", "the easiest"),
+         ("expensive", "more expensive", "the most expensive"), ("good", "better", "the best"), ("bad", "worse", "the worst")]
+rows = "".join(f'<div class="fr"><p class="one">{a}</p><p class="slot fragment" data-fragment-index="{i}">{b}</p>'
+               f'<p class="slot fragment" data-fragment-index="{i}">{c}</p></div>' for i, (a, b, c) in enumerate(FORMS))
+slide("rules", head("REVIEW", "Compare 2 things. Compare 3 or more.") + f"""
+<div class="forms">
+<div class="fr h"><p>1 thing</p><p>2 things</p><p>3 or more</p></div>
+{rows}
+</div>""",
+      "One click shows a whole row. Before each click, ask the class to say the two forms out loud. "
+      "Point out the patterns: short word + -er / the -est; double the last letter (big, bigger); y to i (easy, easier); "
+      "long word: more / the most; good and bad are different, so just remember them.")
+
+slide("tot-how", head("THIS OR THAT?", "Pick one. Say why.") + steps([
+    "Look at <b>A</b> and <b>B</b>.",
+    "Pick one. Hold up <b>1 finger</b> for A or <b>2 fingers</b> for B.",
+    "Say why: <span class=\"k\">I like A because it’s ___er than B.</span>",
+]) + pills(["cheaper", "faster", "bigger", "easier", "healthier", "better", "more comfortable", "more delicious"]),
+      "Fast and loud. No wrong answers. If someone picks B, ask a B person and an A person to each say one sentence. "
+      "Push for the comparative: if they say 'because it's good', ask 'better than what?'")
+
+PAIRS = [
+    ("🍩", "Dunkin’", "☕", "Starbucks", "Which coffee is better? Which one is cheaper?"),
+    ("📱", "iPhone", "📱", "Samsung", "Which phone is better? Which is more expensive? Easier to use?"),
+    ("🛒", "Market Basket", "🛒", "Stop &amp; Shop", "Which supermarket is cheaper? Which one is bigger? Closer to your house?"),
+    ("🍔", "McDonald’s", "👑", "Burger King", "Which burger is better? Which fries are saltier?"),
+    ("👟", "Nike", "👟", "Adidas", "Which shoes are more comfortable? More expensive?"),
+    ("🥤", "Coke", "🥤", "Pepsi", "Which is sweeter? Which one is better? Some people say they taste the same!"),
+    ("📦", "Shop online", "🏬", "Shop in a store", "Which is easier? Faster? Which is cheaper? Which is more fun?"),
+    ("🚇", "The T", "🚗", "A car", "Which is cheaper? Faster? Which is better in the snow?"),
+]
+for i, (e1, a, e2, b, note) in enumerate(PAIRS, 1):
+    slide(f"tot-{i}", f"""<p class="eyebrow">THIS OR THAT? · {i} OF {len(PAIRS)}</p>
+<div class="vs">
+<div class="pick"><p class="ab">A</p><p class="em">{e1}</p><p class="nm">{a}</p></div>
+<p class="or">or</p>
+<div class="pick"><p class="ab">B</p><p class="em">{e2}</p><p class="nm">{b}</p></div>
+</div>
+<p class="say">I like ___ because it’s ___er than ___.</p>""",
+          f"Hands up: 1 finger for A, 2 for B. Then ask: {note}", cls="alt" if i % 2 == 0 else "")
+
+best_q = [("the best pizza", "in Boston?"), ("the cheapest supermarket", "near you?"),
+          ("the best place for coffee", "in your neighborhood?"), ("the most expensive thing", "in your home?")]
+slide("tot-best", head("NOW 3 OR MORE", "What’s the best?") + '<div class="lines">' + "".join(
+    f'<p class="fragment">What’s <span class="k">{a}</span> {b}</p>' for a, b in best_q) + """
+<p class="ex fragment">I think ___ is the best / the cheapest / the most expensive ___.</p>
+</div>""",
+      "One question per click. Let 2 or 3 people answer each one with a full sentence. "
+      "The last one is a funny one: the TV, the couch, the car... or 'my kids!'")
+
+# ------------------------------------------------------------------ taste test
+slide("taste", """<p class="eyebrow rise" style="--i:0">NOW TASTE</p>
+<h1 class="rise" style="--i:1">Blind Taste Test</h1>
+<p class="sub rise" style="--i:2">Taste. Compare. Guess the price.</p>""",
+      "Pass out taste-test-sheet.pdf. Ideas: 3 kinds of chips (a name brand, a store brand, a fancy one), "
+      "then 3 cookies or 3 orange juices. Mix a cheap store brand with an expensive one: the price reveal is the fun part. "
+      "Hide the bags. Keep the receipt or the price tags for the reveal.",
+      cls="dark", trans="fade")
+
+slide("taste-how", head("HOW TO PLAY", "Taste A, B, and C.") + steps([
+    "Taste <b>A</b>, <b>B</b>, and <b>C</b>. No looking at the bag!",
+    "Circle <b>1</b>, <b>2</b>, or <b>3</b> on your paper.",
+    "Compare with your partner.",
+    "Guess: which one is <span class=\"k\">the most expensive</span>?",
+]),
+      "1 = a little, 2 = medium, 3 = very. Give them 3 or 4 minutes per round. "
+      "Then talk (next slides), then the price reveal. Round 2 = a new snack.")
+
+TW = [("sweet", "sweeter", "the sweetest"), ("salty", "saltier", "the saltiest"),
+      ("crunchy", "crunchier", "the crunchiest"), ("soft", "softer", "the softest")]
+slide("taste-words", head("TASTE WORDS", "How does it taste?") + '<div class="grid2">' + "".join(
+    f'<div class="card"><p class="term">{a}</p><p class="def">{b} · <b>{c}</b></p></div>' for a, b, c in TW) + """</div>
+<p>Words with <b>y</b>: <span class="k">salty → saltier</span>, <span class="k">crunchy → crunchier</span></p>""",
+      "Quick check: act it out. Crunch a chip loudly: crunchy! Ask: what food is very salty? Very sweet? Very soft?",
+      cls="alt")
+
+slide("taste-talk", head("TALK WITH YOUR PARTNER", "Compare A, B, and C.") + """<div class="lines">
+<p>B is <span class="k">saltier than</span> A.</p>
+<p>C is <span class="k">the crunchiest</span>.</p>
+<p>A is <span class="k">better than</span> C.</p>
+<p>I think B is <span class="k">the most expensive</span>.</p>
+</div>""",
+      "Partners say 4 sentences each, then write 2 at the bottom of the sheet. Then go around: everyone says their guess for the most expensive.")
+
+slide("taste-reveal", head("PRICE REVEAL!", "Which one is the most expensive?") + """<div class="grid3">
+<div class="card center"><p class="term">A</p><p class="price">$ ?</p></div>
+<div class="card center"><p class="term">B</p><p class="price">$ ?</p></div>
+<div class="card center"><p class="term">C</p><p class="price">$ ?</p></div>
+</div>
+<p class="fragment">Is <span class="k">the most expensive</span> one <span class="k">the best</span>?</p>""",
+      "Show the bags one at a time and say the price. Students write the real prices on the sheet. "
+      "Then click for the big question. Good follow-up: Name brand or store brand: which is better? Do you buy the store brand?",
+      cls="alt")
+
+slide("day1-end", """<p class="eyebrow rise" style="--i:0">GREAT JOB!</p>
+<h2 class="rise" style="--i:1">Next class: Sell It!</h2>
+<p class="sub rise" style="--i:2">You will sell a crazy product to the class.</p>
+<p class="sub rise" style="--i:3">Who is the best salesperson?</p>""",
+      "End of Day 1.", cls="dark")
+
+# ================================================================== DAY 2
+slide("d2-cover", """<p class="eyebrow rise" style="--i:0">HOLIDAY WEEK · DAY 2</p>
+<h1 class="rise" style="--i:1">Sell It!</h1>
+<p class="sub rise" style="--i:2">Make a commercial. Sell a product to the class.</p>
+<p class="sub rise" style="--i:3">Who is the best salesperson?</p>""",
+      "Handouts: sell-it-cards.pdf (cut the 12 cards apart; cut the planners in half, one per pair). "
+      "Very small class? Skip to the Shopping Challenge slide (shopping-challenge.pdf). End with the Price Game.",
+      cls="dark", trans="fade")
+
+WU = [("A Honda is", "than a BMW.", "cheap", "cheaper"),
+      ("Boston is", "than Miami in winter.", "cold", "colder"),
+      ("A new car is", "than a used car.", "expensive", "more expensive"),
+      ("My English is", "now than in September!", "good", "better"),
+      ("December is the", "month of the year.", "busy", "busiest")]
+slide("warmup", head("WARM-UP", "Write the right word.") + '<div class="wu">' + "".join(
+    f'<div class="row"><p class="n">{i}</p><p class="q">{a} ______ {b} <span class="hint">({w})</span></p>'
+    f'<p class="a slot fragment">{ans}</p></div>' for i, (a, b, w, ans) in enumerate(WU, 1)) + "</div>",
+      "Students say the answer, then click. Number 5 is a superlative: busy, busier, the busiest (y to i).")
+
+slide("sell-how", head("HOW TO PLAY", "Sell it!") + steps([
+    "Work with a partner. Take a <b>product card</b>.",
+    "Plan your commercial: <b>4 or 5 sentences</b>. (10 minutes)",
+    "Sell it to the class! <b>30 seconds</b>.",
+    "Everyone votes for the winners.",
+]),
+      "Pairs pick a card (or you hand them out). Odd number? One group of 3, or you partner with someone. "
+      "Walk around and help with the planner while they work. Both partners talk during the commercial.")
+
+slide("sell-model", head("EXAMPLE", "The Snow Shovel 3000") + """<div class="pitch">
+<p class="fragment">This is the <b>Snow Shovel 3000</b>. ❄️</p>
+<p class="fragment">It is <span class="k">faster than</span> a normal shovel.</p>
+<p class="fragment">It is <span class="k">lighter than</span> a big shovel.</p>
+<p class="fragment">It is <span class="k">the best</span> shovel in Boston!</p>
+<p class="fragment">Only <b>$29.99</b>! Buy it today!</p>
+</div>""",
+      "Do this one yourself like a real TV commercial: big voice, big smile, hold up an imaginary shovel. "
+      "The sillier, the better. Then ask: Did I use 'than'? Where? What's the superlative?",
+      cls="alt")
+
+slide("sell-frames", head("YOUR COMMERCIAL", "Use these sentences.") + """<div class="lines">
+<p>This is the ________.</p>
+<p>It is ___er than ________.</p>
+<p>It is more ________ than ________.</p>
+<p>It is the ___est ________ in the world!</p>
+<p>Only $____! Buy it today!</p>
+</div>""" + pills(["cheaper", "warmer", "easier", "better", "more useful", "more comfortable", "the best", "the most useful"]),
+      "Leave this up while pairs plan. Fast pairs: add a 'problem' sentence at the start, like 'Are your hands cold?'")
+
+AW = [("🏆", "Best Salesperson"), ("💡", "Most Useful"), ("😂", "The Funniest"), ("🛒", "I Want to Buy It!")]
+slide("awards", head("VOTE!", "And the winner is...") + '<div class="grid4">' + "".join(
+    f'<div class="card center"><p class="em">{e}</p><p class="term">{t}</p></div>' for e, t in AW) + """</div>
+<p>Which product is <span class="k">the most useful</span>? Which one is <span class="k">the funniest</span>?</p>""",
+      "Vote with hands, one award at a time. No voting for your own product! "
+      "Ask the winners to say why with a superlative: 'It's the most useful because...'",
+      cls="alt")
+
+slide("shopping", head("SMALL CLASS? PLAY THIS", "Holiday Shopping Challenge") + steps([
+    "You have <b>$50</b>.",
+    "Buy one gift for <b>3 people</b> in your life.",
+    "Tell the class: <span class=\"k\">I bought ___ for my ___. It was cheaper than ___.</span>",
+]) + '<p class="say">The most expensive gift was the ___. The best gift is the ___.</p>',
+      "Plan B for a very small group, or a second activity if Sell It! goes fast. Handout: shopping-challenge.pdf "
+      "(side 1 = catalog, side 2 = shopping list + sentences). Talk questions are on the bottom of side 2.")
+
+slide("loteria", head("EXTRA TIME?", "Lotería!") + steps([
+    "Take a board and some beans.",
+    "Listen to the riddle. <span class=\"k\">“It’s warmer than a T-shirt...”</span>",
+    "Find the picture? Put a bean on it.",
+    "A line, 4 corners, or the full board? Shout <b>“Lotería!”</b>",
+]) + '<p class="say">The winner reads the next riddles!</p>',
+      "Handout: loteria.pdf (10 boards, 2 per page; 24 caller cards with riddles, cut apart and shuffle). "
+      "Bring dried beans or use small paper scraps. Read the riddle first and let them guess before you say the name. "
+      "After the first game, the winner becomes the caller: great reading practice. Fast round: play 'full board' last.",
+      cls="alt")
+
+slide("price-game", """<p class="eyebrow rise" style="--i:0">ONE MORE TIME</p>
+<h1 class="rise" style="--i:1">The Price Game</h1>
+<p class="sub rise" style="--i:2">How much does it cost? Is it cheaper or more expensive?</p>
+<div class="cue rise" style="--i:3;margin-top:24px"><a href="https://esol-level-3.vercel.app/activities/games/price-game/" style="color:inherit">Open the Price Game ➜</a></div>""",
+      "Click the orange button to open the game. They already know how to play. Push for 'more expensive than' when they guess.",
+      cls="dark", trans="fade")
+
+slide("goodbye", """<p class="eyebrow rise" style="--i:0">HAPPY HOLIDAYS! 🎉</p>
+<h2 class="rise" style="--i:1">See you on Tuesday, January 5!</h2>
+<p class="sub rise" style="--i:2">Do your winter break packet.</p>
+<p class="sub rise" style="--i:3">Bring it back on January 5 for your goody bag!</p>""",
+      "Last class of 2026.", cls="dark")
+
+# ------------------------------------------------------------------ write
+order = [sid for sid, _ in SLIDES]
+for sid, html in SLIDES:
+    (ROOT / f"project/slides/{sid}.html").write_text(html)
+(ROOT / "project/deck.css").write_text(CSS)
+deck = {
+    "v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-17T20:23:38Z"}, "lists": "css",
+    "format": {"v": 1, "shared": ["project/deck.css"]},
+    "title": "Holiday Week: Better, Cheaper, the Best", "cover": "cover", "order": order,
+    "sections": {
+        "s1": {"description": "Day 1: comparative and superlative review.", "start": "cover"},
+        "s2": {"description": "Day 1: This or That? Eight pairs and a superlative round.", "start": "tot-how"},
+        "s3": {"description": "Day 1: Blind Taste Test.", "start": "taste"},
+        "s4": {"description": "Day 2: warm-up and Sell It! pitches.", "start": "d2-cover"},
+        "s5": {"description": "Day 2: Shopping Challenge, Lotería, Price Game, goodbye.", "start": "shopping"},
+    },
+    "faces": {"lexend": {"family": "Lexend", "href": "https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap"}},
+    "designSystems": [],
+}
+(ROOT / "project/deck.json").write_text(json.dumps(deck, ensure_ascii=False))
+print(len(order), "slides:", " ".join(order))
