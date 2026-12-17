@@ -8,7 +8,7 @@ Writes, next to this script:
   shopping-challenge.html/.pdf    Day 2 plan B: 1 sheet, print double-sided
                                   (side 1 = gift catalog, side 2 = shopping list + sentences)
   loteria.html/.pdf               Extra time: pages 1-5 = 10 boards (2 per page, cut in half),
-                                  pages 6-7 = 24 caller cards with comparative riddles (cut apart)
+                                  pages 6-8 = 36 caller cards with comparative riddles, 12 winter/holiday (cut apart)
 
 Needs Google Chrome (for the PDFs) and pdfinfo.
 """
@@ -280,15 +280,30 @@ LOT = [  # (emoji, name, riddle: a comparative, then a clue)
     ("💡", "The Light Bulb", "It’s brighter than a candle. You turn it on at night."),
     ("🎁", "The Gift", "It’s more fun than a bill! You open it on your birthday."),
     ("🕯️", "The Candle", "It’s smaller than a lamp. It smells nice. Be careful: it’s hot!"),
-    ("💍", "The Ring", "It’s the smallest thing in this game. It’s the most expensive gift."),
+    ("💍", "The Ring", "It’s more expensive than a watch. You wear it on your finger."),
     ("💻", "The Laptop", "It’s bigger than a phone. It’s lighter than a TV. You use it for work."),
     ("🧦", "The Socks", "They’re thinner than shoes. They always disappear in the washing machine!"),
     ("🧢", "The Cap", "It’s cooler than a winter hat. You wear it in summer."),
     ("🪑", "The Chair", "It’s smaller than a couch. You sit on it at the table."),
+    # winter + holidays
+    ("⛄", "The Snowman", "He’s colder than a person. He melts when the sun comes out."),
+    ("🧣", "The Scarf", "It’s longer than a hat. You wear it around your neck."),
+    ("🧤", "The Gloves", "They’re warmer than your pockets. You wear them on your hands."),
+    ("🥾", "The Snow Boots", "They’re heavier than sneakers. They’re the best shoes for snow."),
+    ("🛷", "The Sled", "It’s faster than walking down a snowy hill. Kids sit on it."),
+    ("❄️", "The Snowflake", "It’s smaller than a coin. It falls from the sky in winter."),
+    ("🧊", "The Ice", "It’s harder than water. It makes the sidewalk slippery!"),
+    ("🔥", "The Fire", "It’s the hottest thing in this game. You sit next to it on a cold night."),
+    ("🎄", "The Christmas Tree", "It’s taller than a kid. It’s green and it has lights."),
+    ("🍪", "The Cookies", "They’re sweeter than crackers. Some kids leave them for Santa."),
+    ("🎅", "Santa", "He’s older than your grandpa! He has the longest white beard."),
+    ("🎆", "The Fireworks", "They’re louder than a party. You see them on New Year’s Eve."),
 ]
 rng = random.Random(1217)
 boards = []
-while len(boards) < 10:
+while len(boards) < 10 or len(set().union(*boards)) < len(LOT):
+    if len(boards) == 10:
+        boards = []
     b = rng.sample(range(len(LOT)), 16)
     if all(len(set(b) & set(o)) < 12 for o in boards):
         boards.append(b)
@@ -307,13 +322,14 @@ callers = "".join(f'<div class="call cut"><div class="ct"><span class="em">{e}</
 how = """<div class="box dash" style="font-size:15px"><b>How to play:</b> Cut and shuffle the cards. The caller reads the
 <b>riddle</b> first. Players guess, then the caller says the name. Find it? Put a bean on it. Win: a line, 4 corners, or the full
 board. Shout <b>“Lotería!”</b> Then the winner is the next caller.</div>"""
-# split the 24 caller cards 12 + 12 over two pages
+# 12 caller cards per page
 cl = callers.split('<div class="call cut">')[1:]
 cl = ['<div class="call cut">' + c for c in cl]
 cpages = (f'<div class="page cpage"><div class="title-row"><h1>Lotería! Caller Cards</h1><span class="sub">Cut apart. Read the riddle first.</span></div>{how}'
           f'<div class="calls">{"".join(cl[:12])}</div></div>'
-          f'<div class="page cpage"><div class="calls">{"".join(cl[12:])}</div></div>')
-write("loteria", "Lotería! Boards and Caller Cards", pages + cpages, expect=7, extra="""
+          + "".join(f'<div class="page cpage"><div class="calls">{"".join(cl[k:k + 12])}</div></div>'
+                    for k in range(12, len(cl), 12)))
+write("loteria", "Lotería! Boards and Caller Cards", pages + cpages, expect=8, extra="""
   .bpage { gap: 0.3in; padding: 0.3in 0.6in; }
   .tabla { flex: 1; border: 3px solid #000; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
   .tabla .th { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; }
@@ -322,7 +338,7 @@ write("loteria", "Lotería! Boards and Caller Cards", pages + cpages, expect=7, 
   .cell { border: 1.5px solid #000; border-radius: 6px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   .cell .no { position: absolute; top: 2px; left: 5px; font-size: 11px; font-weight: bold; }
   .cell .em { font-size: 40px; line-height: 1.05; }
-  .cell .cn { font-size: 14px; font-weight: bold; }
+  .cell .cn { font-size: 14px; font-weight: bold; text-align: center; line-height: 1.1; }
   .calls { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 8px; }
   .call { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
   .call .ct { display: flex; align-items: center; gap: 8px; font-size: 20px; }
