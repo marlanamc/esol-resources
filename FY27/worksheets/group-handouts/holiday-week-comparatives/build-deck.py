@@ -294,7 +294,7 @@ slide("shopping", head("SMALL CLASS? PLAY THIS", "Holiday Shopping Challenge") +
 
 slide("loteria", head("EXTRA TIME?", "Lotería!") + steps([
     "Take a board and some beans.",
-    "Listen to the riddle. <span class=\"k\">“It’s warmer than a T-shirt...”</span>",
+    "Listen to the riddle. <span class=\"k\">“It’s longer than a jacket and thicker than a sweater...”</span>",
     "Find the picture? Put a bean on it.",
     "A line, 4 corners, or the full board? Shout <b>“Lotería!”</b>",
 ]) + '<p class="say">The winner reads the next riddles!</p>',

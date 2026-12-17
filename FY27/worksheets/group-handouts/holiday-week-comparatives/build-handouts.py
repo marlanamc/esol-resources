@@ -261,43 +261,43 @@ write("shopping-challenge", "Holiday Shopping Challenge", side1 + side2, expect=
 import random
 
 LOT = [  # (emoji, name, riddle: a comparative, then a clue)
-    ("📱", "The Phone", "It’s smaller than a computer. It’s the most important thing in your pocket."),
-    ("📺", "The TV", "It’s bigger than a computer. Your family watches it on the couch."),
-    ("☕", "The Coffee", "It’s hotter than juice. Many people drink it in the morning."),
-    ("🍦", "The Ice Cream", "It’s colder than milk. It’s the sweetest dessert in summer."),
-    ("🍕", "The Pizza", "It’s bigger than a sandwich. You eat it in triangles."),
-    ("🚗", "The Car", "It’s faster than a bike. It’s more expensive than a bike."),
-    ("🚲", "The Bike", "It’s slower than a car. It’s cheaper than a car. It has two wheels."),
-    ("👟", "The Sneakers", "They’re more comfortable than boots. You wear them on your feet."),
-    ("🧥", "The Coat", "It’s warmer than a T-shirt. You need it in January."),
-    ("☂️", "The Umbrella", "It’s smaller than a tent. It’s the best thing on a rainy day."),
-    ("⌚", "The Watch", "It’s smaller than a clock. You wear it on your arm."),
-    ("🎧", "The Headphones", "They’re quieter than a speaker. Only you can hear the music."),
-    ("🍫", "The Chocolate", "It’s sweeter than bread. It’s brown."),
-    ("🍌", "The Banana", "It’s longer than an apple. It’s the yellowest fruit."),
-    ("🧸", "The Teddy Bear", "It’s softer than a toy car. Little kids sleep with it."),
-    ("🎒", "The Backpack", "It’s bigger than a purse. Students carry it on their back."),
-    ("💡", "The Light Bulb", "It’s brighter than a candle. You turn it on at night."),
-    ("🎁", "The Gift", "It’s more fun than a bill! You open it on your birthday."),
-    ("🕯️", "The Candle", "It’s smaller than a lamp. It smells nice. Be careful: it’s hot!"),
-    ("💍", "The Ring", "It’s more expensive than a watch. You wear it on your finger."),
-    ("💻", "The Laptop", "It’s bigger than a phone. It’s lighter than a TV. You use it for work."),
-    ("🧦", "The Socks", "They’re thinner than shoes. They always disappear in the washing machine!"),
-    ("🧢", "The Cap", "It’s cooler than a winter hat. You wear it in summer."),
-    ("🪑", "The Chair", "It’s smaller than a couch. You sit on it at the table."),
+    ("📱", "The Phone", "It’s thinner than a book, but it knows more than a teacher. Most people check it more often than the clock."),
+    ("📺", "The TV", "It’s heavier than a laptop, and it often hangs on the wall. Families argue about who controls it."),
+    ("☕", "The Coffee", "It’s darker than tea and more bitter than juice. For many people, it’s the most important drink of the morning."),
+    ("🍦", "The Ice Cream", "It’s colder than a milkshake, and it melts faster than chocolate. Kids think it’s the best dessert in July."),
+    ("🍕", "The Pizza", "It’s rounder than a sandwich, but you eat it in triangles. It’s one of the most popular things to order on a Friday night."),
+    ("🚗", "The Car", "It’s more expensive than a bike and faster than the bus. In Boston, finding a place to park it is the hardest part!"),
+    ("🚲", "The Bike", "It’s cheaper than a car and healthier than the bus. It’s slower than a motorcycle, but it doesn’t need gas."),
+    ("👟", "The Sneakers", "They’re lighter than boots and more comfortable than dress shoes. Runners always want the best ones."),
+    ("🧥", "The Coat", "It’s longer than a jacket and thicker than a sweater. In January, it’s the most important thing in your closet."),
+    ("☂️", "The Umbrella", "It’s bigger when it’s open and thinner than a stick when it’s closed. On a windy day, it’s the most useless thing you have!"),
+    ("⌚", "The Watch", "It’s smaller than a clock, but it does the same job. Some people think a phone is more useful."),
+    ("🎧", "The Headphones", "They’re quieter than a speaker. They’re the best gift for someone with a long bus ride."),
+    ("🍫", "The Chocolate", "It’s sweeter than bread, and it melts faster in your pocket than in the fridge. Some people say the dark kind is healthier."),
+    ("🍌", "The Banana", "It’s longer than an apple and softer than an orange. It’s the easiest fruit to open: no knife!"),
+    ("🧸", "The Teddy Bear", "It’s softer than a pillow and smaller than a child. At night, it’s a little kid’s best friend."),
+    ("🎒", "The Backpack", "It’s bigger than a purse and easier to carry than a suitcase. Students put their heaviest books in it."),
+    ("💡", "The Light Bulb", "It’s smaller than a lamp, but the lamp needs it. LED ones are more expensive, but they last longer."),
+    ("🎁", "The Gift", "It’s more fun than a bill! Sometimes the paper on the outside is prettier than the thing inside."),
+    ("🕯️", "The Candle", "It’s older than electricity. It smells better than a light bulb, but it’s more dangerous."),
+    ("💍", "The Ring", "It’s smaller than a coin, but it can cost more than a month of rent. Sometimes a person gets down on one knee to give it."),
+    ("💻", "The Laptop", "It’s lighter than a desktop computer, but heavier than a tablet. You can do your homework on it anywhere."),
+    ("🧦", "The Socks", "They’re thinner than shoes, and they come in pairs. The washing machine eats more of them than anything else!"),
+    ("🧢", "The Cap", "It’s lighter than a winter hat, and it keeps the sun out of your eyes. Baseball players wear the most famous ones."),
+    ("🪑", "The Chair", "It’s smaller than a couch and harder than a bed. A kitchen table usually needs four of them."),
     # winter + holidays
-    ("⛄", "The Snowman", "He’s colder than a person. He melts when the sun comes out."),
-    ("🧣", "The Scarf", "It’s longer than a hat. You wear it around your neck."),
-    ("🧤", "The Gloves", "They’re warmer than your pockets. You wear them on your hands."),
-    ("🥾", "The Snow Boots", "They’re heavier than sneakers. They’re the best shoes for snow."),
-    ("🛷", "The Sled", "It’s faster than walking down a snowy hill. Kids sit on it."),
-    ("❄️", "The Snowflake", "It’s smaller than a coin. It falls from the sky in winter."),
-    ("🧊", "The Ice", "It’s harder than water. It makes the sidewalk slippery!"),
-    ("🔥", "The Fire", "It’s the hottest thing in this game. You sit next to it on a cold night."),
-    ("🎄", "The Christmas Tree", "It’s taller than a kid. It’s green and it has lights."),
-    ("🍪", "The Cookies", "They’re sweeter than crackers. Some kids leave them for Santa."),
-    ("🎅", "Santa", "He’s older than your grandpa! He has the longest white beard."),
-    ("🎆", "The Fireworks", "They’re louder than a party. You see them on New Year’s Eve."),
+    ("⛄", "The Snowman", "He’s whiter than a cloud and colder than a person. He gets smaller when the weather gets warmer."),
+    ("🧣", "The Scarf", "It’s longer than a hat and softer than a coat. When the wind is the strongest, you wrap it around yourself twice."),
+    ("🧤", "The Gloves", "They’re warmer than your pockets, and they have five fingers. People lose them more often than their hats."),
+    ("🥾", "The Snow Boots", "They’re heavier and taller than sneakers. After a big storm, they’re the best thing to wear on the sidewalk."),
+    ("🛷", "The Sled", "It has no engine, but it’s faster than running, if you go down a hill. It’s the most fun thing for kids after a storm."),
+    ("❄️", "The Snowflake", "It’s smaller than a coin and lighter than a feather. People say no two are the same."),
+    ("🧊", "The Ice", "It’s harder than water, but it’s still water. On the sidewalk, it’s more dangerous than snow."),
+    ("🔥", "The Fire", "It’s brighter than a candle and hotter than a heater. On a cold night, everyone sits closer to it."),
+    ("🎄", "The Christmas Tree", "It’s taller than a kid, and it smells better than a candle. In January, you see the most of them on the sidewalk, waiting for the trash."),
+    ("🍪", "The Cookies", "They’re crunchier than cake and smaller than a pie. On December 24, some kids leave them out with a glass of milk."),
+    ("🎅", "Santa", "He’s busier on December 24 than any mail carrier. He comes in through the chimney, not the door."),
+    ("🎆", "The Fireworks", "They’re louder than a party and brighter than the stars. You see the most of them at midnight on December 31."),
 ]
 rng = random.Random(1217)
 boards = []
@@ -320,7 +320,7 @@ pages = "".join(f'<div class="page bpage">{board(i + 1, boards[i])}{board(i + 2,
 callers = "".join(f'<div class="call cut"><div class="ct"><span class="em">{e}</span><span><b>{i}. {n}</b></span></div>'
                   f'<p>“{r}”</p></div>' for i, (e, n, r) in enumerate(LOT, 1))
 how = """<div class="box dash" style="font-size:15px"><b>How to play:</b> Cut and shuffle the cards. The caller reads the
-<b>riddle</b> first. Players guess, then the caller says the name. Find it? Put a bean on it. Win: a line, 4 corners, or the full
+<b>riddle</b> slowly, one sentence at a time. Players guess, then the caller says the name. Find it? Put a bean on it. Win: a line, 4 corners, or the full
 board. Shout <b>“Lotería!”</b> Then the winner is the next caller.</div>"""
 # 12 caller cards per page
 cl = callers.split('<div class="call cut">')[1:]
@@ -343,5 +343,5 @@ write("loteria", "Lotería! Boards and Caller Cards", pages + cpages, expect=8, 
   .call { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
   .call .ct { display: flex; align-items: center; gap: 8px; font-size: 20px; }
   .call .ct .em { font-size: 34px; }
-  .call p { font-size: 20px; line-height: 1.3; }
+  .call p { font-size: 18px; line-height: 1.3; }
 """)
