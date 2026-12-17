@@ -7,8 +7,8 @@ Run build-handouts.py first (and re-render the warm-up PDFs if they changed). Wr
       sheet 2  Best Buy (Thu) / Sell It! pitch planner (Tue, 2 per page, cut in half or share)
   (Tue 12/22 warm-up and shopping-challenge.pdf are printed separately.)
   holiday-week-teacher-print.pdf   print ONE copy, single-sided:
-      Sell It! product cards (cut apart), Lotería boards x10 (cut in half),
-      Lotería riddle cards (cut apart), Lotería teacher checklist
+      Sell It! product cards (cut apart), Riddle Bingo boards x10 (cut in half),
+      Riddle Bingo riddle cards (cut apart), Riddle Bingo teacher checklist
 """
 from pathlib import Path
 
@@ -40,5 +40,5 @@ save("holiday-week-student-packet.pdf", student)
 
 save("holiday-week-teacher-print.pdf",
      pages(HERE / "sell-it-cards.pdf", 1)
-     + pages(HERE / "loteria.pdf")
-     + pages(HERE / "loteria-teacher-checklist.pdf"))
+     + pages(HERE / "riddle-bingo.pdf")
+     + pages(HERE / "riddle-bingo-teacher-checklist.pdf"))

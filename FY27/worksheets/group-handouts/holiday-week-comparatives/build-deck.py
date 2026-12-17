@@ -2,12 +2,12 @@
 """Holiday-week class deck (the two classes after the party): comparatives + superlatives.
 
 Day 1: rule review, This or That (8 pairs + a superlative round), Best Buy (compare coats and phone plans).
-Day 2: warm-up, Sell It! pitches + awards, plan B Holiday Shopping Challenge, Lotería (extra time), goodbye.
+Day 2: warm-up, Sell It! pitches + awards, plan B Holiday Shopping Challenge, Riddle Bingo (extra time), goodbye.
        Numbers review after the warm-up: read a price in order, always say "hundred", "dollars and" at the point.
 
 Usage: build-deck.py OUT_DIR
 Writes OUT_DIR/project/{deck.json,deck.css,slides/*.html} for the claude.ai Slides artifact.
-Handouts: build-handouts.py (best-buy-sheet, sell-it-cards, shopping-challenge, loteria, loteria-teacher-checklist).
+Handouts: build-handouts.py (best-buy-sheet, sell-it-cards, shopping-challenge, riddle-bingo, riddle-bingo-teacher-checklist).
 """
 import importlib.util
 import json
@@ -447,14 +447,14 @@ slide("shopping", head("SMALL CLASS? PLAY THIS", "Holiday Shopping Challenge") +
       "Plan B for a very small group, or a second activity if Sell It! goes fast. Handout: shopping-challenge.pdf "
       "(side 1 = catalog, side 2 = shopping list + sentences). Talk questions are on the bottom of side 2.")
 
-slide("loteria", head("EXTRA TIME?", "Lotería!") + steps([
+slide("bingo", head("EXTRA TIME?", "Riddle Bingo!") + steps([
     "Take a board and some beans.",
     "Listen to the riddle. <span class=\"k\">“It’s longer than a jacket and thicker than a sweater...”</span>",
     "Find the picture? Put a bean on it.",
-    "A line, 4 corners, or the full board? Shout <b>“Lotería!”</b>",
+    "A line, 4 corners, or the full board? Shout <b>“Bingo!”</b>",
 ]) + '<p class="say">The winner reads the next riddles!</p>',
-      "Handouts: loteria.pdf (10 boards, 2 per page; 36 riddle cards, cut apart and shuffle) and "
-      "loteria-teacher-checklist.pdf (for you). Riddle cards have no answer on them, so students can read them. "
+      "Handouts: riddle-bingo.pdf (10 boards, 2 per page; 36 riddle cards, cut apart and shuffle) and "
+      "riddle-bingo-teacher-checklist.pdf (for you). Riddle cards have no answer on them, so students can read them. "
       "A student reads a card one sentence at a time; the class guesses; you say the answer and check it off. "
       "Bring dried beans or use paper scraps. After each game, the winner becomes the reader.",
       cls="alt")
@@ -480,7 +480,7 @@ deck = {
         "s3": {"description": "Day 1: Best Buy, compare coats and phone plans.", "start": "buy"},
         "s4": {"description": "Day 2: warm-up and numbers review (prices).", "start": "d2-cover"},
         "s5": {"description": "Day 2: Sell It! pitches and awards.", "start": "sell-how"},
-        "s6": {"description": "Day 2: Shopping Challenge, Lotería, goodbye.", "start": "shopping"},
+        "s6": {"description": "Day 2: Shopping Challenge, Riddle Bingo, goodbye.", "start": "shopping"},
     },
     "faces": {"lexend": {"family": "Lexend", "href": "https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap"}},
     "designSystems": [],

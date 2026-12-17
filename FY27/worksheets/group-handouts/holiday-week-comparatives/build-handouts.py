@@ -7,9 +7,9 @@ Writes, next to this script:
                                   page 2 = pitch planner, 2 per page (cut in half, one per pair)
   shopping-challenge.html/.pdf    Day 2 plan B: 1 sheet, print double-sided ($300, brand-name gifts, line icons)
                                   (side 1 = gift catalog, side 2 = shopping list + sentences)
-  loteria.html/.pdf               Extra time: pages 1-5 = 10 boards (2 per page, cut in half),
+  riddle-bingo.html/.pdf               Extra time: pages 1-5 = 10 boards (2 per page, cut in half),
                                   pages 6-8 = 36 riddle cards for students to read (number + riddle, no answer)
-  loteria-teacher-checklist.html/.pdf  1 page: card number -> answer, check boxes for 3 games
+  riddle-bingo-teacher-checklist.html/.pdf  1 page: card number -> answer, check boxes for 3 games
 
 Needs Google Chrome (for the PDFs) and pdfinfo.
 """
@@ -304,7 +304,7 @@ write("shopping-challenge", "Holiday Shopping Challenge", side1 + side2, expect=
   .box p { font-size: 17px; margin: 3px 0; }
 """)
 
-# ---------------------------------------------------------------- 4. loteria (extra time)
+# ---------------------------------------------------------------- 4. riddle bingo (extra time)
 # Our own consumer-goods version of the game. The caller reads the riddle, players find the picture.
 import random
 
@@ -360,7 +360,7 @@ while len(boards) < 10 or len(set().union(*boards)) < len(LOT):
 def board(n, idx):
     cells = "".join(f'<div class="cell"><span class="em">{LOT[i][0]}</span>'
                     f'<span class="cn">{LOT[i][1]}</span></div>' for i in idx)
-    return f'<div class="tabla"><div class="th"><b>LOTERÍA!</b><span>Board {n}</span></div><div class="cells">{cells}</div></div>'
+    return f'<div class="tabla"><div class="th"><b>RIDDLE BINGO</b><span>Board {n}</span></div><div class="cells">{cells}</div></div>'
 
 
 pages = "".join(f'<div class="page bpage">{board(i + 1, boards[i])}{board(i + 2, boards[i + 1])}</div>'
@@ -369,13 +369,13 @@ pages = "".join(f'<div class="page bpage">{board(i + 1, boards[i])}{board(i + 2,
 cl = [f'<div class="call cut"><span class="cno">Card {i}</span><p>“{r}”</p></div>' for i, (e, n, r) in enumerate(LOT, 1)]
 how = """<div class="box dash" style="font-size:15px"><b>How to play:</b> Cut and shuffle the cards. A student reads each
 riddle slowly, one sentence at a time. Players guess the answer out loud. The teacher says the answer and checks it off.
-Find it on your board? Put a bean on it. Win: a line, 4 corners, or the full board. Shout <b>“Lotería!”</b>
+Find it on your board? Put a bean on it. Win: a line, 4 corners, or the full board. Shout <b>“Bingo!”</b>
 Then the winner is the next reader.</div>"""
-cpages = (f'<div class="page cpage"><div class="title-row"><h1>Lotería! Riddle Cards</h1><span class="sub">Cut apart. Students read these.</span></div>{how}'
+cpages = (f'<div class="page cpage"><div class="title-row"><h1>Riddle Bingo: Riddle Cards</h1><span class="sub">Cut apart. Students read these.</span></div>{how}'
           f'<div class="calls">{"".join(cl[:12])}</div></div>'
           + "".join(f'<div class="page cpage"><div class="calls">{"".join(cl[k:k + 12])}</div></div>'
                     for k in range(12, len(cl), 12)))
-write("loteria", "Lotería! Boards and Riddle Cards", pages + cpages, expect=8, extra="""
+write("riddle-bingo", "Riddle Bingo: Boards and Riddle Cards", pages + cpages, expect=8, extra="""
   .bpage { gap: 0.3in; padding: 0.3in 0.6in; }
   .tabla { flex: 1; border: 3px solid #000; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
   .tabla .th { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; }
@@ -391,7 +391,7 @@ write("loteria", "Lotería! Boards and Riddle Cards", pages + cpages, expect=8, 
   .cpage .calls { min-height: 0; }
 """)
 
-# ---------------------------------------------------------------- 5. loteria teacher checklist
+# ---------------------------------------------------------------- 5. riddle bingo teacher checklist
 half = (len(LOT) + 1) // 2
 box = '<td class="g"></td>' * 3
 
@@ -403,12 +403,12 @@ def ck_rows(start, stop):
 
 head = '<tr><th>#</th><th></th><th class="nm">Answer</th><th>Game 1</th><th>Game 2</th><th>Game 3</th></tr>'
 check = f"""<div class="page">
-<div class="title-row"><h1>Lotería! Teacher Checklist</h1><span class="sub">Riddle card number = the number here.</span></div>
+<div class="title-row"><h1>Riddle Bingo: Teacher Checklist</h1><span class="sub">Riddle card number = the number here.</span></div>
 <p style="font-size:15px">A student reads a card. The class guesses. You say the answer and check the box.
-Someone shouts “Lotería!”? Check their beans against your checks.</p>
+Someone shouts “Bingo!”? Check their beans against your checks.</p>
 <div class="cks"><table class="ck">{head}{ck_rows(0, half)}</table><table class="ck">{head}{ck_rows(half, len(LOT))}</table></div>
 </div>"""
-write("loteria-teacher-checklist", "Lotería! Teacher Checklist", check, extra="""
+write("riddle-bingo-teacher-checklist", "Riddle Bingo: Teacher Checklist", check, extra="""
   .cks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; align-items: start; }
   table.ck td, table.ck th { padding: 2px 5px; font-size: 13px; }
   table.ck td { height: 0.47in; }
