@@ -74,6 +74,9 @@ p { font-size: 40px; line-height: 1.35; }
 .alt .pill { background: var(--paper); }
 
 .steps { display: flex; flex-direction: column; gap: 32px; }
+.steps.tight { gap: 20px; }
+.steps.tight .step p { font-size: 44px; }
+.steps.tight .step .num { width: 64px; height: 64px; font-size: 34px; }
 .step { display: flex; align-items: center; gap: 32px; }
 .step .num { flex: none; background: var(--ink); color: var(--paper); font-size: 40px; font-weight: 700; border-radius: 999px; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; }
 .step p { font-size: 48px; }
@@ -179,13 +182,35 @@ def steps(items):
 
 
 # ================================================================== DAY 1
-slide("cover", """<p class="eyebrow rise" style="--i:0">HOLIDAY WEEK · DAY 1</p>
+slide("cover", """<p class="eyebrow rise" style="--i:0">HOLIDAY WEEK · THURSDAY, DEC. 17</p>
 <h1 class="rise" style="--i:1">Better, Cheaper, the Best</h1>
 <p class="sub rise" style="--i:2">Compare the things we buy.</p>
 <p class="sub rise" style="--i:3">Today: This or That? Then Best Buy!</p>""",
       "Easy, fun class. Low attendance is fine: everything works with 3 students or 15. "
       "Handout today: best-buy-sheet.pdf (one per student). No prep needed.",
       cls="dark", trans="fade")
+
+slide("plan", head("THURSDAY, DEC. 17", "Tonight’s plan") + """
+<p class="say">Only 2 more classes before winter break: tonight and Tuesday!</p>
+<div class="steps tight">
+<div class="step"><p class="num">1</p><p>Warm-up: <i>for</i> / <i>since</i> + <b>eat</b> and <b>drink</b></p></div>
+<div class="step"><p class="num">2</p><p>Week 13 stars ⭐</p></div>
+<div class="step"><p class="num">3</p><p>Review: cheap ➜ <span class="k">cheaper</span> ➜ <span class="k">the cheapest</span></p></div>
+<div class="step"><p class="num">4</p><p>This or That?</p></div>
+<div class="step"><p class="num">5</p><p>Best Buy: winter coats and phone plans</p></div>
+</div>""",
+      "Two classes left before break: tonight (Thu 12/17) and Tuesday 12/22. Back on Tuesday, January 5. "
+      "Week 14 Quiz opens tonight at 6 p.m., due Tuesday 12/22.")
+
+slide("top-learners", '<img src="/_blob/85e94ab13e38eebc5416f4f1e31d9a7a" alt="Week 13 Top Learners: Bryan 449, Fredy T 425, Diego 367, Nuvia 321, Carolina 231, Mirna 217 points" style="width:1920px;height:1080px;object-fit:contain">',
+      "Week 13 Top Learners (Dec 7 to 13): Bryan 449, Fredy T 425, Diego 367, Nuvia 321, Carolina 231, Mirna 217. All six did the quiz. Clap for them!",
+      cls="dark", trans="fade")
+SLIDES[-1] = (SLIDES[-1][0], SLIDES[-1][1].replace('class="dark"', 'class="dark" style="padding:0;gap:0"'))
+slide("practice-stars", '<img src="/_blob/cc12ca14cf35841f24a4073615540c7a" alt="Week 13 Practice Stars: Nuvia 4 days, Bryan 1 day, Angie 1 day" style="width:1920px;height:1080px;object-fit:contain">',
+      "Week 13 Practice Stars: Nuvia 4 of 5 days, Bryan 1 day, Angie 1 day. Only three people logged home practice. "
+      "Nudge: over break, tap Log on the My practice week card any day you practice at home.",
+      cls="dark", trans="fade")
+SLIDES[-1] = (SLIDES[-1][0], SLIDES[-1][1].replace('class="dark"', 'class="dark" style="padding:0;gap:0"'))
 
 FORMS = [("cheap", "cheaper", "the cheapest"), ("big", "bigger", "the biggest"), ("easy", "easier", "the easiest"),
          ("expensive", "more expensive", "the most expensive"), ("good", "better", "the best"), ("bad", "worse", "the worst")]
@@ -221,12 +246,12 @@ PAIRS = [
 for i, (e1, a, e2, b, note) in enumerate(PAIRS, 1):
     slide(f"tot-{i}", f"""<p class="eyebrow">THIS OR THAT? · {i} OF {len(PAIRS)}</p>
 <div class="vs">
-<div class="pick"><p class="ab">A</p><p class="em">{e1}</p><p class="nm">{a}</p></div>
-<p class="or">or</p>
-<div class="pick"><p class="ab">B</p><p class="em">{e2}</p><p class="nm">{b}</p></div>
+<div class="pick fragment" data-fragment-index="0"><p class="ab">A</p><p class="em">{e1}</p><p class="nm">{a}</p></div>
+<p class="or fragment" data-fragment-index="1">or</p>
+<div class="pick fragment" data-fragment-index="1"><p class="ab">B</p><p class="em">{e2}</p><p class="nm">{b}</p></div>
 </div>
-<p class="say">I like ___ because it’s ___er than ___.</p>""",
-          f"Hands up: 1 finger for A, 2 for B. Then ask: {note}", cls="alt" if i % 2 == 0 else "")
+<p class="say fragment" data-fragment-index="2">I like ___ because it’s ___er than ___.</p>""",
+          f"Click 1: A. Click 2: B. Click 3: the sentence frame. Hands up: 1 finger for A, 2 for B. Then ask: {note}", cls="alt" if i % 2 == 0 else "")
 
 best_q = [("the best pizza", "in Boston?"), ("the cheapest supermarket", "near you?"),
           ("the best place for coffee", "in your neighborhood?"), ("the most expensive thing", "in your home?")]
@@ -304,7 +329,7 @@ slide("day1-end", """<p class="eyebrow rise" style="--i:0">GREAT JOB!</p>
       "End of Day 1.", cls="dark")
 
 # ================================================================== DAY 2
-slide("d2-cover", """<p class="eyebrow rise" style="--i:0">HOLIDAY WEEK · DAY 2</p>
+slide("d2-cover", """<p class="eyebrow rise" style="--i:0">HOLIDAY WEEK · TUESDAY, DEC. 22</p>
 <h1 class="rise" style="--i:1">Sell It!</h1>
 <p class="sub rise" style="--i:2">Make a commercial. Sell a product to the class.</p>
 <p class="sub rise" style="--i:3">Who is the best salesperson?</p>""",
@@ -450,7 +475,7 @@ deck = {
     "format": {"v": 1, "shared": ["project/deck.css"]},
     "title": "Holiday Week: Better, Cheaper, the Best", "cover": "cover", "order": order,
     "sections": {
-        "s1": {"description": "Day 1: comparative and superlative review.", "start": "cover"},
+        "s1": {"description": "Day 1: plan, Week 13 stars, comparative and superlative review.", "start": "cover"},
         "s2": {"description": "Day 1: This or That? Eight pairs and a superlative round.", "start": "tot-how"},
         "s3": {"description": "Day 1: Best Buy, compare coats and phone plans.", "start": "buy"},
         "s4": {"description": "Day 2: warm-up and numbers review (prices).", "start": "d2-cover"},
