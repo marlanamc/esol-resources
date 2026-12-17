@@ -2132,9 +2132,8 @@
         "section": "vocabulary",
         "prompt": "Which word or phrase means “to buy a large amount of something at one time”?",
         "options": [
-          "stock up on",
-          "buy in bulk",
-          "run out of"
+          "run out of",
+          "buy in bulk"
         ],
         "answers": [
           "buy in bulk"
