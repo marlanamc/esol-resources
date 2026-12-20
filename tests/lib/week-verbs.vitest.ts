@@ -14,7 +14,7 @@ describe("getWeekVerbs", () => {
     });
 
     it("lists new verbs first and marks the review verb", () => {
-        const verbs = getWeekVerbs(["word-lab", "verb-quiz-16"]);
+        const verbs = getWeekVerbs(["word-lab", "verb-quiz-17"]);
         expect(verbs.map((verb) => [verb.v1, verb.isReview])).toEqual([
             ["become", false],
             ["lead", false],

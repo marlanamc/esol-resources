@@ -18,6 +18,10 @@ export const QUIZ_VERB_SETS: QuizVerbSet[] = [
   { verbs: ["cost", "spend"] },
   { verbs: ["buy", "sell"] },
   { verbs: ["eat", "drink"] },
+  // think + know moved here from Week 15 (quiz 8, retired Dec 2026), pushing
+  // every later week back one; the old last set (hit, lend) fell off. Temporary:
+  // see docs/planning/winter-break-todo.md.
+  { verbs: ["think", "know"] },
   { verbs: ["see", "find"] },
   { verbs: ["choose", "let"] },
   { verbs: ["break", "hold"] },
@@ -40,7 +44,6 @@ export const QUIZ_VERB_SETS: QuizVerbSet[] = [
   { verbs: ["begin", "quit"], reviewVerb: "choose" },
   { verbs: ["steal", "freeze"] },
   { verbs: ["catch", "fight"] },
-  { verbs: ["hit", "lend"] },
 ];
 
 /** The verb set for `verb-quiz-N`, or null if there is no such quiz. */

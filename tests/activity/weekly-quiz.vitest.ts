@@ -14,16 +14,9 @@ describe('weekly quiz content and grading', () => {
       for (const verb of quiz.focusVerbs) {
         expect(table.filter(q => q.verb === verb).map(q => q.form).sort()).toEqual(['v1_3rd', 'v1_ing', 'v2', 'v3']);
       }
-      // Quiz 8 is the deliberately shorter Fall Review + Class Party recap.
       const rest = quiz.questions.filter(q => q.section !== 'forms');
-      if (id === 'verb-quiz-8') {
-        expect(rest).toHaveLength(5);
-        expect(rest.every(q => q.section === 'vocabulary')).toBe(true);
-        expect(rest.every(q => q.options?.length === 3)).toBe(true);
-      } else {
-        expect(rest).toHaveLength(6);
-        for (const section of ['apply', 'vocabulary', 'grammar']) expect(quiz.questions.filter(q => q.section === section)).toHaveLength(2);
-      }
+      expect(rest).toHaveLength(6);
+      for (const section of ['apply', 'vocabulary', 'grammar']) expect(quiz.questions.filter(q => q.section === section)).toHaveLength(2);
       expect(new Set(quiz.questions.map(q => q.id)).size).toBe(quiz.questions.length);
       const week = COURSE_MAP_UNITS.flatMap(u => u.weeks).find(w => w.items.some(i => i.activityId === id));
       expect(quiz.weekNumber).toBe(week?.number);
