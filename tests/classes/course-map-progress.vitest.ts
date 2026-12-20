@@ -213,3 +213,30 @@ it('routes scheduled weeks to their own review and checks each completion indepe
         expect(isMapActivityCompleted(activity, { 'parts-of-speech-game': { status: 'completed', categoryData: null } })).toBe(false);
     }
 });
+
+it("counts a pronunciation lab done once a round is finished, though the server keeps it in_progress", () => {
+    const lab = { id: "b-v-minimal-pair", title: "B vs V Minimal Pair Lab", activityType: "pronunciation" as const, status: "available" as const, activityId: "pron-b-v-listening-map" };
+    const finished = { "pron-b-v-listening-map": { status: "in_progress", categoryData: { "pronunciation-set:b-v": { completed: true, accuracy: 80, attempts: 1 } } } };
+    expect(isMapActivityCompleted(lab, finished)).toBe(true);
+    expect(isMapActivityCompleted(lab, buildCourseMapProgressState([
+        { activityId: "pron-b-v-listening-map", status: "in_progress", categoryData: JSON.stringify(finished["pron-b-v-listening-map"].categoryData) },
+    ]))).toBe(true);
+    const opened = { "pron-b-v-listening-map": { status: "in_progress", categoryData: { "pronunciation-set:b-v": { completed: false } } } };
+    expect(isMapActivityCompleted(lab, opened)).toBe(false);
+    expect(isMapActivityCompleted(lab, { "pron-b-v-listening-map": { status: "in_progress", categoryData: null } })).toBe(false);
+});
+
+it("every required pronunciation item on the map is a kind the map can mark done", () => {
+    // Pronunciation labs never reach status "completed" (resolveFinalProgressState).
+    // The map can only see a finished round from the Word Lab, Sound Path, or the
+    // sentence-listening / Which Word labs (pron-*), which save `pronunciation-set:*`.
+    // An -ed game or minimal-pairs game as a required item would make its week
+    // impossible to finish, so it belongs in extra practice instead.
+    const stuck = COURSE_MAP_UNITS.flatMap((unit) => unit.weeks.flatMap((week) =>
+        week.items
+            .filter((item) => item.slot === "required" && item.activityType === "pronunciation")
+            .filter((item) => item.activityId !== "word-rescue" && item.activityId !== "sound-path" && !item.activityId?.startsWith("pron-"))
+            .map((item) => `Week ${week.number}: ${item.title} (${item.activityId ?? item.href})`)
+    ));
+    expect(stuck).toEqual([]);
+});

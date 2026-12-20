@@ -180,7 +180,28 @@ export function isMapActivityCompleted(
         if (modeData?.completed) return true;
     }
 
+    if (hasFinishedPronunciationRound(entry.categoryData)) return true;
+
     return entry.status === "completed";
+}
+
+/** categoryData key prefix the pronunciation labs save a finished round under. */
+export const PRONUNCIATION_ROUND_CATEGORY_PREFIX = "pronunciation-set:";
+
+/**
+ * The server holds pronunciation labs at "in_progress" forever (they are
+ * open-ended practice, see resolveFinalProgressState), so their status never
+ * reaches "completed". A finished round is recorded as
+ * `pronunciation-set:<set>: { completed: true }` instead, and that is what
+ * makes a lab done on the course map.
+ */
+function hasFinishedPronunciationRound(categoryData: Record<string, unknown> | null): boolean {
+    if (!categoryData) return false;
+    return Object.entries(categoryData).some(
+        ([key, value]) =>
+            key.startsWith(PRONUNCIATION_ROUND_CATEGORY_PREFIX) &&
+            (value as { completed?: unknown } | null)?.completed === true
+    );
 }
 
 /** Level games that can be "done" on the map before the whole game is finished. */
