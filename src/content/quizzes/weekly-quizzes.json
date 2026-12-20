@@ -2014,6 +2014,206 @@
     "weekNumber": 16,
     "title": "Week 16 Quiz",
     "focusVerbs": [
+      "think",
+      "know"
+    ],
+    "estimatedMinutes": "5–10",
+    "questions": [
+      {
+        "id": "form-0-v1_3rd",
+        "section": "forms",
+        "verb": "think",
+        "form": "v1_3rd",
+        "prompt": "think → V1-s (he/she/it)",
+        "answers": [
+          "thinks"
+        ],
+        "explanation": "V1-s (he/she/it) of think: thinks.",
+        "source": "verb-conjugations"
+      },
+      {
+        "id": "form-0-v1_ing",
+        "section": "forms",
+        "verb": "think",
+        "form": "v1_ing",
+        "prompt": "think → V-ing",
+        "answers": [
+          "thinking"
+        ],
+        "explanation": "V-ing of think: thinking.",
+        "source": "verb-conjugations"
+      },
+      {
+        "id": "form-0-v2",
+        "section": "forms",
+        "verb": "think",
+        "form": "v2",
+        "prompt": "think → V2 (past)",
+        "answers": [
+          "thought"
+        ],
+        "explanation": "V2 (past) of think: thought.",
+        "source": "verb-conjugations"
+      },
+      {
+        "id": "form-0-v3",
+        "section": "forms",
+        "verb": "think",
+        "form": "v3",
+        "prompt": "think → V3 (past participle)",
+        "answers": [
+          "thought"
+        ],
+        "explanation": "V3 (past participle) of think: thought.",
+        "source": "verb-conjugations"
+      },
+      {
+        "id": "form-1-v1_3rd",
+        "section": "forms",
+        "verb": "know",
+        "form": "v1_3rd",
+        "prompt": "know → V1-s (he/she/it)",
+        "answers": [
+          "knows"
+        ],
+        "explanation": "V1-s (he/she/it) of know: knows.",
+        "source": "verb-conjugations"
+      },
+      {
+        "id": "form-1-v1_ing",
+        "section": "forms",
+        "verb": "know",
+        "form": "v1_ing",
+        "prompt": "know → V-ing",
+        "answers": [
+          "knowing"
+        ],
+        "explanation": "V-ing of know: knowing.",
+        "source": "verb-conjugations"
+      },
+      {
+        "id": "form-1-v2",
+        "section": "forms",
+        "verb": "know",
+        "form": "v2",
+        "prompt": "know → V2 (past)",
+        "answers": [
+          "knew"
+        ],
+        "explanation": "V2 (past) of know: knew.",
+        "source": "verb-conjugations"
+      },
+      {
+        "id": "form-1-v3",
+        "section": "forms",
+        "verb": "know",
+        "form": "v3",
+        "prompt": "know → V3 (past participle)",
+        "answers": [
+          "known"
+        ],
+        "explanation": "V3 (past participle) of know: known.",
+        "source": "verb-conjugations"
+      },
+      {
+        "id": "apply-0",
+        "section": "apply",
+        "prompt": "If we ___ carefully, we will find a solution. (think)",
+        "answers": [
+          "think"
+        ],
+        "explanation": "If we think carefully, we will find a solution. (think)",
+        "source": "weekly-quiz-applications",
+        "options": [
+          "thought",
+          "think",
+          "thinks"
+        ]
+      },
+      {
+        "id": "apply-1",
+        "section": "apply",
+        "prompt": "If she ___ the answer, she will tell us. (know)",
+        "answers": [
+          "knows"
+        ],
+        "explanation": "If she knows the answer, she will tell us. (know)",
+        "source": "weekly-quiz-applications",
+        "options": [
+          "knows",
+          "know",
+          "knew"
+        ]
+      },
+      {
+        "id": "vocab-0",
+        "section": "vocabulary",
+        "prompt": "Do I _____ this housing program? My income is below the limit, but I need to check the other requirements.",
+        "options": [
+          "qualify for",
+          "security deposit",
+          "lease",
+          "move in"
+        ],
+        "answers": [
+          "qualify for"
+        ],
+        "explanation": "qualify for: to meet the requirements for something. Do I qualify for this housing program?",
+        "source": "vocab-jan-w1"
+      },
+      {
+        "id": "vocab-1",
+        "section": "vocabulary",
+        "prompt": "Which word or phrase means “a form used to ask to rent a home”?",
+        "options": [
+          "security deposit",
+          "lease",
+          "rental application"
+        ],
+        "answers": [
+          "rental application"
+        ],
+        "explanation": "rental application: a form used to ask to rent a home. What documents do I need for the rental application?",
+        "source": "vocab-jan-w1"
+      },
+      {
+        "id": "grammar-0",
+        "section": "grammar",
+        "prompt": "Rosa wants to ask the landlord about the nearest bus stop. Which question is correct?",
+        "options": [
+          "Where the bus stop is?",
+          "Where is the bus stop?",
+          "The bus stop is where?"
+        ],
+        "answers": [
+          "Where is the bus stop?"
+        ],
+        "explanation": "Information questions need inversion: question word + verb + subject. 'Where is the bus stop?' is correct.",
+        "source": "asking-right-questions-housing/arqh-q1"
+      },
+      {
+        "id": "grammar-1",
+        "section": "grammar",
+        "prompt": "Rosa wants to ask about the price of rent. Which question word does she use?",
+        "options": [
+          "How many",
+          "How much",
+          "How long"
+        ],
+        "answers": [
+          "How much"
+        ],
+        "explanation": "'How much' asks about price or an uncountable amount. 'How many' is for countable things like bedrooms.",
+        "source": "asking-right-questions-housing/arqh-q3"
+      }
+    ]
+  },
+  "verb-quiz-13": {
+    "type": "weekly-quiz",
+    "version": 1,
+    "weekNumber": 17,
+    "title": "Week 17 Quiz",
+    "focusVerbs": [
       "see",
       "find"
     ],
@@ -2125,9 +2325,9 @@
         "explanation": "Did you see the apartment yesterday? (see)",
         "source": "weekly-quiz-applications",
         "options": [
-          "saw",
           "see",
-          "sees"
+          "sees",
+          "saw"
         ]
       },
       {
@@ -2140,79 +2340,82 @@
         "explanation": "Where did you find the rental listing? (find)",
         "source": "weekly-quiz-applications",
         "options": [
-          "find",
           "finds",
-          "found"
+          "found",
+          "find"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Do I _____ this housing program? My income is below the limit, but I need to check the other requirements.",
+        "prompt": "Which word or phrase means “to compare possible choices carefully before deciding”?",
         "options": [
-          "qualify for",
-          "security deposit",
-          "lease",
-          "move in"
+          "afford",
+          "check out",
+          "weigh your options"
         ],
         "answers": [
-          "qualify for"
+          "weigh your options"
         ],
-        "explanation": "qualify for: to meet the requirements for something. Do I qualify for this housing program?",
-        "source": "vocab-jan-w1"
+        "explanation": "weigh your options: to compare possible choices carefully before deciding. It helps to weigh your options before signing a lease.",
+        "source": "vocab-jan-w2"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “a form used to ask to rent a home”?",
+        "prompt": "I can't _____ an apartment in that area. The monthly rent is more than I earn.",
         "options": [
-          "security deposit",
-          "lease",
-          "rental application"
+          "trade-off",
+          "afford",
+          "weigh your options",
+          "check out"
         ],
         "answers": [
-          "rental application"
+          "afford"
         ],
-        "explanation": "rental application: a form used to ask to rent a home. What documents do I need for the rental application?",
-        "source": "vocab-jan-w1"
+        "explanation": "afford: to have enough money to pay for something. I can't afford an apartment in that area.",
+        "source": "vocab-jan-w2"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Rosa wants to ask the landlord about the nearest bus stop. Which question is correct?",
-        "options": [
-          "Where the bus stop is?",
-          "Where is the bus stop?",
-          "The bus stop is where?"
-        ],
+        "prompt": "Fill in the blank: \"You ___ renew your lease. It is your choice.\" (Three words: not required.)",
         "answers": [
-          "Where is the bus stop?"
+          "don't have to"
         ],
-        "explanation": "Information questions need inversion: question word + verb + subject. 'Where is the bus stop?' is correct.",
-        "source": "asking-right-questions-housing/arqh-q1"
+        "explanation": "'Don't have to' means it is not required. 'Can't' would mean it is forbidden, which is different.",
+        "source": "have-to-dont-have-to-cant/have-to-dont-have-to-cant-qfb1",
+        "options": [
+          "have to",
+          "can't",
+          "don't have to"
+        ]
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Rosa wants to ask about the price of rent. Which question word does she use?",
-        "options": [
-          "How many",
-          "How much",
-          "How long"
+        "prompt": "The sanitary code says who must provide heat. Put the words in order.",
+        "words": [
+          "The",
+          "owner",
+          "has",
+          "to",
+          "provide",
+          "heat"
         ],
         "answers": [
-          "How much"
+          "The owner has to provide heat"
         ],
-        "explanation": "'How much' asks about price or an uncountable amount. 'How many' is for countable things like bedrooms.",
-        "source": "asking-right-questions-housing/arqh-q3"
+        "explanation": "'Has to' shows the owner is required to provide heat.",
+        "source": "have-to-dont-have-to-cant/have-to-dont-have-to-cant-qws1"
       }
     ]
   },
-  "verb-quiz-13": {
+  "verb-quiz-14": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 17,
-    "title": "Week 17 Quiz",
+    "weekNumber": 18,
+    "title": "Week 18 Quiz",
     "focusVerbs": [
       "choose",
       "let"
@@ -2325,9 +2528,9 @@
         "explanation": "We have to choose an apartment this week. (choose)",
         "source": "weekly-quiz-applications",
         "options": [
-          "choose",
           "chooses",
-          "chose"
+          "chose",
+          "choose"
         ]
       },
       {
@@ -2340,82 +2543,83 @@
         "explanation": "The landlord doesn’t let tenants smoke inside. (let)",
         "source": "weekly-quiz-applications",
         "options": [
-          "lets",
           "letting",
-          "let"
+          "let",
+          "lets"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to compare possible choices carefully before deciding”?",
+        "prompt": "The landlord will _____ the apartment next Monday. She will check the windows, pipes, and smoke alarms.",
         "options": [
-          "afford",
-          "check out",
-          "weigh your options"
+          "inspect",
+          "request a repair",
+          "report a problem",
+          "maintenance request"
         ],
         "answers": [
-          "weigh your options"
+          "inspect"
         ],
-        "explanation": "weigh your options: to compare possible choices carefully before deciding. It helps to weigh your options before signing a lease.",
-        "source": "vocab-jan-w2"
+        "explanation": "inspect: to look at something carefully to check its condition. The landlord will inspect the apartment next Monday.",
+        "source": "vocab-jan-w3"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "I can't _____ an apartment in that area. The monthly rent is more than I earn.",
+        "prompt": "Which word or phrase means “a message or form asking for a building or appliance to be checked or fixed”?",
         "options": [
-          "trade-off",
-          "afford",
-          "weigh your options",
-          "check out"
+          "maintenance request",
+          "request a repair",
+          "report a problem"
         ],
         "answers": [
-          "afford"
+          "maintenance request"
         ],
-        "explanation": "afford: to have enough money to pay for something. I can't afford an apartment in that area.",
-        "source": "vocab-jan-w2"
+        "explanation": "maintenance request: a message or form asking for a building or appliance to be checked or fixed. I submitted a maintenance request for the broken lock.",
+        "source": "vocab-jan-w3"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Fill in the blank: \"You ___ renew your lease. It is your choice.\" (Three words: not required.)",
-        "answers": [
-          "don't have to"
+        "prompt": "Rosa calls about an apartment on Lexington Street. Put the words in order.",
+        "words": [
+          "I",
+          "would",
+          "like",
+          "to",
+          "meet",
+          "the",
+          "landlord"
         ],
-        "explanation": "'Don't have to' means it is not required. 'Can't' would mean it is forbidden, which is different.",
-        "source": "have-to-dont-have-to-cant/have-to-dont-have-to-cant-qfb1",
-        "options": [
-          "have to",
-          "can't",
-          "don't have to"
-        ]
+        "answers": [
+          "I would like to meet the landlord"
+        ],
+        "explanation": "'Would like to' + base verb is the polite form. Use it for calls with landlords and offices.",
+        "source": "need-to-find-a-place-infinitives/infinitives-qws1"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "The sanitary code says who must provide heat. Put the words in order.",
-        "words": [
-          "The",
-          "owner",
-          "has",
-          "to",
-          "provide",
-          "heat"
+        "prompt": "Which sentence is correct?",
+        "options": [
+          "I want finding an apartment near the bus.",
+          "I want to finding an apartment near the bus.",
+          "I want to find an apartment near the bus."
         ],
         "answers": [
-          "The owner has to provide heat"
+          "I want to find an apartment near the bus."
         ],
-        "explanation": "'Has to' shows the owner is required to provide heat.",
-        "source": "have-to-dont-have-to-cant/have-to-dont-have-to-cant-qws1"
+        "explanation": "After 'want', use 'to' + base verb. 'Finding' (-ing form) is not correct here.",
+        "source": "need-to-find-a-place-infinitives/infinitives-q2"
       }
     ]
   },
-  "verb-quiz-14": {
+  "verb-quiz-15": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 18,
-    "title": "Week 18 Quiz",
+    "weekNumber": 19,
+    "title": "Week 19 Quiz",
     "focusVerbs": [
       "break",
       "hold"
@@ -2528,9 +2732,9 @@
         "explanation": "I need to report that the window broke yesterday. (break)",
         "source": "weekly-quiz-applications",
         "options": [
-          "break",
           "breaks",
-          "broke"
+          "broke",
+          "break"
         ]
       },
       {
@@ -2543,83 +2747,79 @@
         "explanation": "Could you hold the door open, please? (hold)",
         "source": "weekly-quiz-applications",
         "options": [
-          "held",
           "hold",
-          "holds"
+          "holds",
+          "held"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "The landlord will _____ the apartment next Monday. She will check the windows, pipes, and smoke alarms.",
+        "prompt": "Which word or phrase means “to stop something from happening”?",
         "options": [
-          "inspect",
-          "request a repair",
-          "report a problem",
-          "maintenance request"
+          "prevent",
+          "resolve",
+          "maintain"
         ],
         "answers": [
-          "inspect"
+          "prevent"
         ],
-        "explanation": "inspect: to look at something carefully to check its condition. The landlord will inspect the apartment next Monday.",
-        "source": "vocab-jan-w3"
+        "explanation": "prevent: to stop something from happening. What steps can help prevent this problem from happening again?",
+        "source": "vocab-jan-w4"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “a message or form asking for a building or appliance to be checked or fixed”?",
+        "prompt": "Will the landlord _____ me for the approved repair? I paid the plumber myself and kept the receipt.",
         "options": [
-          "maintenance request",
-          "request a repair",
-          "report a problem"
+          "resolve",
+          "maintain",
+          "notify",
+          "reimburse"
         ],
         "answers": [
-          "maintenance request"
+          "reimburse"
         ],
-        "explanation": "maintenance request: a message or form asking for a building or appliance to be checked or fixed. I submitted a maintenance request for the broken lock.",
-        "source": "vocab-jan-w3"
+        "explanation": "reimburse: to pay someone back for money they spent on an expense. Will the landlord reimburse me for the approved repair?",
+        "source": "vocab-jan-w4"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Rosa calls about an apartment on Lexington Street. Put the words in order.",
-        "words": [
-          "I",
-          "would",
-          "like",
-          "to",
-          "meet",
-          "the",
-          "landlord"
+        "prompt": "Lucia was mopping the floor when the pipe burst. Which action was already in progress?",
+        "options": [
+          "The pipe bursting",
+          "Lucia mopping",
+          "Both were already in progress."
         ],
         "answers": [
-          "I would like to meet the landlord"
+          "Lucia mopping"
         ],
-        "explanation": "'Would like to' + base verb is the polite form. Use it for calls with landlords and offices.",
-        "source": "need-to-find-a-place-infinitives/infinitives-qws1"
+        "explanation": "Past continuous (was mopping) shows the background action in progress. Past simple (burst) is the event that interrupted it.",
+        "source": "it-was-happening-when/iwh-q3"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Which sentence is correct?",
-        "options": [
-          "I want finding an apartment near the bus.",
-          "I want to finding an apartment near the bus.",
-          "I want to find an apartment near the bus."
-        ],
+        "prompt": "Fill in the blank: \"While Lucia ___ the landlord, the kids woke up.\" (Action in progress: past continuous.)",
         "answers": [
-          "I want to find an apartment near the bus."
+          "was calling"
         ],
-        "explanation": "After 'want', use 'to' + base verb. 'Finding' (-ing form) is not correct here.",
-        "source": "need-to-find-a-place-infinitives/infinitives-q2"
+        "explanation": "'While' introduces the action that was in progress, so past continuous (was calling) is needed. 'Called' would use past simple.",
+        "source": "it-was-happening-when/iwh-qfb1",
+        "options": [
+          "is calling",
+          "calls",
+          "was calling"
+        ]
       }
     ]
   },
-  "verb-quiz-15": {
+  "verb-quiz-16": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 19,
-    "title": "Week 19 Quiz",
+    "weekNumber": 20,
+    "title": "Week 20 Quiz",
     "focusVerbs": [
       "hear",
       "leave"
@@ -2732,9 +2932,9 @@
         "explanation": "I was cooking when I heard a loud noise. (hear)",
         "source": "weekly-quiz-applications",
         "options": [
-          "hears",
           "heard",
-          "hear"
+          "hear",
+          "hears"
         ]
       },
       {
@@ -2747,79 +2947,83 @@
         "explanation": "While I was locking the door, my neighbor left the building. (leave)",
         "source": "weekly-quiz-applications",
         "options": [
-          "left",
           "leave",
-          "leaves"
+          "leaves",
+          "left"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to stop something from happening”?",
+        "prompt": "My _____ changes when my class schedule changes. This semester, I can work on Mondays but not on Tuesdays.",
         "options": [
-          "prevent",
-          "resolve",
-          "maintain"
+          "availability",
+          "responsibility",
+          "time off",
+          "work independently"
         ],
         "answers": [
-          "prevent"
+          "availability"
         ],
-        "explanation": "prevent: to stop something from happening. What steps can help prevent this problem from happening again?",
-        "source": "vocab-jan-w4"
+        "explanation": "availability: the times when someone is free to work or meet. My availability changes when my class schedule changes.",
+        "source": "vocab-feb-3-5"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Will the landlord _____ me for the approved repair? I paid the plumber myself and kept the receipt.",
+        "prompt": "Which word or phrase means “a duty or task someone is expected to take care of”?",
         "options": [
-          "resolve",
-          "maintain",
-          "notify",
-          "reimburse"
+          "time off",
+          "responsibility",
+          "availability"
         ],
         "answers": [
-          "reimburse"
+          "responsibility"
         ],
-        "explanation": "reimburse: to pay someone back for money they spent on an expense. Will the landlord reimburse me for the approved repair?",
-        "source": "vocab-jan-w4"
+        "explanation": "responsibility: a duty or task someone is expected to take care of. Checking the supplies is my responsibility.",
+        "source": "vocab-feb-3-5"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Lucia was mopping the floor when the pipe burst. Which action was already in progress?",
+        "prompt": "When the manager arrived, I had already finished my tasks. What happened first?",
         "options": [
-          "The pipe bursting",
-          "Lucia mopping",
-          "Both were already in progress."
+          "The manager arrived.",
+          "I finished my tasks.",
+          "Both happened at exactly the same time."
         ],
         "answers": [
-          "Lucia mopping"
+          "I finished my tasks."
         ],
-        "explanation": "Past continuous (was mopping) shows the background action in progress. Past simple (burst) is the event that interrupted it.",
-        "source": "it-was-happening-when/iwh-q3"
+        "explanation": "Had finished marks the earlier past action.",
+        "source": "past-perfect/past-perfect-q6"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Fill in the blank: \"While Lucia ___ the landlord, the kids woke up.\" (Action in progress: past continuous.)",
-        "answers": [
-          "was calling"
+        "prompt": "Gloria finished her tasks before the manager arrived. Put the words in order.",
+        "words": [
+          "She",
+          "had",
+          "finished",
+          "before",
+          "the",
+          "manager",
+          "arrived"
         ],
-        "explanation": "'While' introduces the action that was in progress, so past continuous (was calling) is needed. 'Called' would use past simple.",
-        "source": "it-was-happening-when/iwh-qfb1",
-        "options": [
-          "is calling",
-          "calls",
-          "was calling"
-        ]
+        "answers": [
+          "She had finished before the manager arrived"
+        ],
+        "explanation": "Past Perfect (had finished) = the earlier action. Past Simple (arrived) = the later action.",
+        "source": "past-perfect/past-perfect-qws1"
       }
     ]
   },
-  "verb-quiz-16": {
+  "verb-quiz-17": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 20,
-    "title": "Week 20 Quiz",
+    "weekNumber": 21,
+    "title": "Week 21 Quiz",
     "focusVerbs": [
       "become",
       "lead",
@@ -2981,9 +3185,9 @@
         "explanation": "Before I applied, I had become a team leader. (become)",
         "source": "weekly-quiz-applications",
         "options": [
-          "becomes",
           "became",
-          "become"
+          "become",
+          "becomes"
         ]
       },
       {
@@ -2996,83 +3200,79 @@
         "explanation": "She had led two projects before her promotion. (lead)",
         "source": "weekly-quiz-applications",
         "options": [
-          "leads",
           "led",
-          "lead"
+          "lead",
+          "leads"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "My _____ changes when my class schedule changes. This semester, I can work on Mondays but not on Tuesdays.",
+        "prompt": "Which word or phrase means “to work more than your usual scheduled hours”?",
         "options": [
-          "availability",
-          "responsibility",
-          "time off",
-          "work independently"
+          "job duties",
+          "work overtime",
+          "previous position"
         ],
         "answers": [
-          "availability"
+          "work overtime"
         ],
-        "explanation": "availability: the times when someone is free to work or meet. My availability changes when my class schedule changes.",
-        "source": "vocab-feb-3-5"
+        "explanation": "work overtime: to work more than your usual scheduled hours. I used to work overtime during the busy season.",
+        "source": "vocab-mar-10-12"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “a duty or task someone is expected to take care of”?",
+        "prompt": "A photo ID is _____ to enter the building. The guard will not let you in without it.",
         "options": [
-          "time off",
-          "responsibility",
-          "availability"
+          "previous position",
+          "job duties",
+          "work overtime",
+          "required"
         ],
         "answers": [
-          "responsibility"
+          "required"
         ],
-        "explanation": "responsibility: a duty or task someone is expected to take care of. Checking the supplies is my responsibility.",
-        "source": "vocab-feb-3-5"
+        "explanation": "required: necessary; must be done. A photo ID is required to enter the building.",
+        "source": "vocab-mar-10-12"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "When the manager arrived, I had already finished my tasks. What happened first?",
+        "prompt": "Linh used to walk to work, but now she takes two buses. What does \"used to\" describe in sentences like this?",
         "options": [
-          "The manager arrived.",
-          "I finished my tasks.",
-          "Both happened at exactly the same time."
+          "Something that is still true today",
+          "A past habit or state that ended",
+          "A plan for the future"
         ],
         "answers": [
-          "I finished my tasks."
+          "A past habit or state that ended"
         ],
-        "explanation": "Had finished marks the earlier past action.",
-        "source": "past-perfect/past-perfect-q6"
+        "explanation": "Used to + base verb describes something from the past that changed.",
+        "source": "i-used-to-but-now-i/ut-q1"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Gloria finished her tasks before the manager arrived. Put the words in order.",
-        "words": [
-          "She",
-          "had",
-          "finished",
-          "before",
-          "the",
-          "manager",
-          "arrived"
+        "prompt": "Linh starts work at 5 AM now. Back home, she started at 8. Which negative sentence is correct?",
+        "options": [
+          "I didn't used to start work at 5.",
+          "I didn't use to start work at 5.",
+          "I don't use to start work at 5."
         ],
         "answers": [
-          "She had finished before the manager arrived"
+          "I didn't use to start work at 5."
         ],
-        "explanation": "Past Perfect (had finished) = the earlier action. Past Simple (arrived) = the later action.",
-        "source": "past-perfect/past-perfect-qws1"
+        "explanation": "Negative: didn't use to (no -d on use).",
+        "source": "i-used-to-but-now-i/ut-q3"
       }
     ]
   },
-  "verb-quiz-17": {
+  "verb-quiz-18": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 21,
-    "title": "Week 21 Quiz",
+    "weekNumber": 22,
+    "title": "Week 22 Quiz",
     "focusVerbs": [
       "wear",
       "keep",
@@ -3234,9 +3434,9 @@
         "explanation": "You must wear safety shoes here. (wear)",
         "source": "weekly-quiz-applications",
         "options": [
-          "wore",
           "wear",
-          "wears"
+          "wears",
+          "wore"
         ]
       },
       {
@@ -3249,79 +3449,79 @@
         "explanation": "Employees have to keep the exit clear. (keep)",
         "source": "weekly-quiz-applications",
         "options": [
-          "keep",
           "keeps",
-          "kept"
+          "kept",
+          "keep"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to work more than your usual scheduled hours”?",
+        "prompt": "Can you _____ at the front desk while I answer this call? Please welcome visitors and show them where to wait.",
         "options": [
-          "job duties",
-          "work overtime",
-          "previous position"
+          "show up",
+          "follow up",
+          "help out",
+          "clarify"
         ],
         "answers": [
-          "work overtime"
+          "help out"
         ],
-        "explanation": "work overtime: to work more than your usual scheduled hours. I used to work overtime during the busy season.",
-        "source": "vocab-mar-10-12"
+        "explanation": "help out: to help someone with something. My coworker helped out when the front desk got busy.",
+        "source": "vocab-mar-31-apr-2"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "A photo ID is _____ to enter the building. The guard will not let you in without it.",
+        "prompt": "Which word or phrase means “to feel excited about something in the future”?",
         "options": [
-          "previous position",
-          "job duties",
-          "work overtime",
-          "required"
+          "clarify",
+          "show up",
+          "look forward to"
         ],
         "answers": [
-          "required"
+          "look forward to"
         ],
-        "explanation": "required: necessary; must be done. A photo ID is required to enter the building.",
-        "source": "vocab-mar-10-12"
+        "explanation": "look forward to: to feel excited about something in the future. We are looking forward to the long weekend.",
+        "source": "vocab-mar-31-apr-2"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Linh used to walk to work, but now she takes two buses. What does \"used to\" describe in sentences like this?",
-        "options": [
-          "Something that is still true today",
-          "A past habit or state that ended",
-          "A plan for the future"
-        ],
+        "prompt": "Fill in the blank: \"If I ___ you, I would talk to Jennifer.\" (Giving advice: use 'were' for all subjects.)",
         "answers": [
-          "A past habit or state that ended"
+          "were"
         ],
-        "explanation": "Used to + base verb describes something from the past that changed.",
-        "source": "i-used-to-but-now-i/ut-q1"
+        "explanation": "In 'If I were you,' use 'were' for all subjects in the second conditional if-clause, not 'was' or 'am'.",
+        "source": "second-conditional-what-would-you-do/sc-qfb1",
+        "options": [
+          "am",
+          "will be",
+          "were"
+        ]
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Linh starts work at 5 AM now. Back home, she started at 8. Which negative sentence is correct?",
+        "prompt": "Marta is likely to get overtime next week. Which sentence fits?",
         "options": [
-          "I didn't used to start work at 5.",
-          "I didn't use to start work at 5.",
-          "I don't use to start work at 5."
+          "If they offered me overtime, I would say yes.",
+          "If they offer me overtime, I will say yes.",
+          "If they offered me overtime, I will say yes."
         ],
         "answers": [
-          "I didn't use to start work at 5."
+          "If they offer me overtime, I will say yes."
         ],
-        "explanation": "Negative: didn't use to (no -d on use).",
-        "source": "i-used-to-but-now-i/ut-q3"
+        "explanation": "A real, likely future situation uses the first conditional: 'if + present simple, will + base verb'.",
+        "source": "second-conditional-what-would-you-do/sc-q5"
       }
     ]
   },
-  "verb-quiz-18": {
+  "verb-quiz-19": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 22,
-    "title": "Week 22 Quiz",
+    "weekNumber": 23,
+    "title": "Week 23 Quiz",
     "focusVerbs": [
       "win",
       "fly"
@@ -3434,9 +3634,9 @@
         "explanation": "If I won a free trip, I would visit my family. (win)",
         "source": "weekly-quiz-applications",
         "options": [
-          "wins",
           "won",
-          "win"
+          "win",
+          "wins"
         ]
       },
       {
@@ -3449,79 +3649,83 @@
         "explanation": "If she flew to Boston, I would meet her at the airport. (fly)",
         "source": "weekly-quiz-applications",
         "options": [
-          "flew",
           "fly",
-          "flies"
+          "flies",
+          "flew"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Can you _____ at the front desk while I answer this call? Please welcome visitors and show them where to wait.",
+        "prompt": "Which word or phrase means “to arrive at work and record your start time”?",
         "options": [
-          "show up",
-          "follow up",
-          "help out",
-          "clarify"
+          "clock out",
+          "call in sick",
+          "clock in"
         ],
         "answers": [
-          "help out"
+          "clock in"
         ],
-        "explanation": "help out: to help someone with something. My coworker helped out when the front desk got busy.",
-        "source": "vocab-mar-31-apr-2"
+        "explanation": "clock in: to arrive at work and record your start time. I always clock in when my shift starts.",
+        "source": "vocab-feb-10-12"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to feel excited about something in the future”?",
+        "prompt": "Please _____ when your shift ends. Use the time clock before you leave for home.",
         "options": [
-          "clarify",
-          "show up",
-          "look forward to"
+          "clock in",
+          "call in sick",
+          "shift",
+          "clock out"
         ],
         "answers": [
-          "look forward to"
+          "clock out"
         ],
-        "explanation": "look forward to: to feel excited about something in the future. We are looking forward to the long weekend.",
-        "source": "vocab-mar-31-apr-2"
+        "explanation": "clock out: to leave work and record your end time. Please clock out when your shift ends.",
+        "source": "vocab-feb-10-12"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Fill in the blank: \"If I ___ you, I would talk to Jennifer.\" (Giving advice: use 'were' for all subjects.)",
-        "answers": [
-          "were"
+        "prompt": "Marisol talks about her restaurant job and her goals. Put the words in order. (One verb needs a gerund, one needs an infinitive.)",
+        "words": [
+          "She",
+          "enjoys",
+          "working",
+          "and",
+          "wants",
+          "to",
+          "learn"
         ],
-        "explanation": "In 'If I were you,' use 'were' for all subjects in the second conditional if-clause, not 'was' or 'am'.",
-        "source": "second-conditional-what-would-you-do/sc-qfb1",
-        "options": [
-          "were",
-          "am",
-          "will be"
-        ]
+        "answers": [
+          "She enjoys working and wants to learn"
+        ],
+        "explanation": "Enjoy takes a gerund (working). Want takes an infinitive (to learn). Both are used correctly here.",
+        "source": "enjoy-doing-want-to-do/edw-qws1"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Marta is likely to get overtime next week. Which sentence fits?",
+        "prompt": "Elena says: 'I enjoy ___ to the guests.' Which form is correct?",
         "options": [
-          "If they offered me overtime, I would say yes.",
-          "If they offer me overtime, I will say yes.",
-          "If they offered me overtime, I will say yes."
+          "to talk",
+          "talking",
+          "talk"
         ],
         "answers": [
-          "If they offer me overtime, I will say yes."
+          "talking"
         ],
-        "explanation": "A real, likely future situation uses the first conditional: 'if + present simple, will + base verb'.",
-        "source": "second-conditional-what-would-you-do/sc-q5"
+        "explanation": "Enjoy always takes a gerund (verb + -ing). You cannot say 'enjoy to talk'.",
+        "source": "enjoy-doing-want-to-do/edw-q1"
       }
     ]
   },
-  "verb-quiz-19": {
+  "verb-quiz-20": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 23,
-    "title": "Week 23 Quiz",
+    "weekNumber": 24,
+    "title": "Week 24 Quiz",
     "focusVerbs": [
       "get",
       "put",
@@ -3683,9 +3887,9 @@
         "explanation": "Please put the boxes away after your shift. (put)",
         "source": "weekly-quiz-applications",
         "options": [
-          "puts",
           "putting",
-          "put"
+          "put",
+          "puts"
         ]
       },
       {
@@ -3698,83 +3902,79 @@
         "explanation": "Yesterday, I got along well with the new team. (get)",
         "source": "weekly-quiz-applications",
         "options": [
-          "gets",
           "got",
-          "get"
+          "get",
+          "gets"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to arrive at work and record your start time”?",
+        "prompt": "Include a _____ explaining why you are a good fit. Use it to tell the hiring manager why you want to work at this company.",
         "options": [
-          "clock out",
-          "call in sick",
-          "clock in"
+          "resume",
+          "reference",
+          "cover letter",
+          "experience"
         ],
         "answers": [
-          "clock in"
+          "cover letter"
         ],
-        "explanation": "clock in: to arrive at work and record your start time. I always clock in when my shift starts.",
-        "source": "vocab-feb-10-12"
+        "explanation": "cover letter: a letter explaining why you want the job. Include a cover letter explaining why you are a good fit.",
+        "source": "vocab-feb-24-26"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Please _____ when your shift ends. Use the time clock before you leave for home.",
+        "prompt": "Which word or phrase means “a person who can speak about your work or character”?",
         "options": [
-          "clock in",
-          "call in sick",
-          "shift",
-          "clock out"
+          "reference",
+          "experience",
+          "resume"
         ],
         "answers": [
-          "clock out"
+          "reference"
         ],
-        "explanation": "clock out: to leave work and record your end time. Please clock out when your shift ends.",
-        "source": "vocab-feb-10-12"
+        "explanation": "reference: a person who can speak about your work or character. My former boss agreed to be a reference for me.",
+        "source": "vocab-feb-24-26"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Marisol talks about her restaurant job and her goals. Put the words in order. (One verb needs a gerund, one needs an infinitive.)",
-        "words": [
-          "She",
-          "enjoys",
-          "working",
-          "and",
-          "wants",
-          "to",
-          "learn"
+        "prompt": "Rosa's phone buzzed 30 seconds ago. It's an email from HR. Which sentence fits?",
+        "options": [
+          "HR sent an email last week.",
+          "HR has just sent an email.",
+          "HR hasn't sent an email yet."
         ],
         "answers": [
-          "She enjoys working and wants to learn"
+          "HR has just sent an email."
         ],
-        "explanation": "Enjoy takes a gerund (working). Want takes an infinitive (to learn). Both are used correctly here.",
-        "source": "enjoy-doing-want-to-do/edw-qws1"
+        "explanation": "Just means a very short time ago. The email is new news: HR has just sent an email.",
+        "source": "present-perfect-how-long/pperf-how-long-q4"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Elena says: 'I enjoy ___ to the guests.' Which form is correct?",
-        "options": [
-          "to talk",
-          "talking",
-          "talk"
-        ],
+        "prompt": "Fill in the blank: \"I haven't heard back from the hotel ___.\" (Not done, but expected.)",
         "answers": [
-          "talking"
+          "yet"
         ],
-        "explanation": "Enjoy always takes a gerund (verb + -ing). You cannot say 'enjoy to talk'.",
-        "source": "enjoy-doing-want-to-do/edw-q1"
+        "explanation": "Yet goes at the end of a negative or a question. It means up to now, but we expect it.",
+        "source": "present-perfect-how-long/pperf-how-long-qfb1",
+        "options": [
+          "already",
+          "ago",
+          "yet"
+        ]
       }
     ]
   },
-  "verb-quiz-20": {
+  "verb-quiz-21": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 24,
-    "title": "Week 24 Quiz",
+    "weekNumber": 25,
+    "title": "Week 25 Quiz",
     "focusVerbs": [
       "understand",
       "mean",
@@ -3936,9 +4136,9 @@
         "explanation": "I have already understood the safety rules. (understand)",
         "source": "weekly-quiz-applications",
         "options": [
-          "understands",
           "understood",
-          "understand"
+          "understand",
+          "understands"
         ]
       },
       {
@@ -3951,79 +4151,84 @@
         "explanation": "What does this job title mean? (mean)",
         "source": "weekly-quiz-applications",
         "options": [
-          "mean",
           "means",
-          "meant"
+          "meant",
+          "mean"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Include a _____ explaining why you are a good fit. Use it to tell the hiring manager why you want to work at this company.",
+        "prompt": "Which word or phrase means “something treated as more important or urgent than other things”?",
         "options": [
-          "resume",
-          "reference",
-          "cover letter",
-          "experience"
+          "priority",
+          "promotion",
+          "gross pay"
         ],
         "answers": [
-          "cover letter"
+          "priority"
         ],
-        "explanation": "cover letter: a letter explaining why you want the job. Include a cover letter explaining why you are a good fit.",
-        "source": "vocab-feb-24-26"
+        "explanation": "priority: something treated as more important or urgent than other things. Finishing the application is my top priority today.",
+        "source": "vocab-mar-3-5"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “a person who can speak about your work or character”?",
+        "prompt": "It is smart to save money in an _____ for unexpected costs. When my car suddenly needed repairs, I used those savings.",
         "options": [
-          "reference",
-          "experience",
-          "resume"
+          "deductions",
+          "emergency fund",
+          "promotion",
+          "gross pay"
         ],
         "answers": [
-          "reference"
+          "emergency fund"
         ],
-        "explanation": "reference: a person who can speak about your work or character. My former boss agreed to be a reference for me.",
-        "source": "vocab-feb-24-26"
+        "explanation": "emergency fund: money saved for unexpected problems. It is smart to save money in an emergency fund for unexpected costs.",
+        "source": "vocab-mar-3-5"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Rosa's phone buzzed 30 seconds ago. It's an email from HR. Which sentence fits?",
+        "prompt": "Which sentence has a grammar error?",
         "options": [
-          "HR sent an email last week.",
-          "HR has just sent an email.",
-          "HR hasn't sent an email yet."
+          "She has been working at the hotel for two years.",
+          "How long have you been waiting for the bus?",
+          "He have been saving money since January."
         ],
         "answers": [
-          "HR has just sent an email."
+          "He have been saving money since January."
         ],
-        "explanation": "Just means a very short time ago. The email is new news: HR has just sent an email.",
-        "source": "present-perfect-how-long/pperf-how-long-q4"
+        "explanation": "With 'he,' use 'has been,' not 'have been.' The correct sentence is: He has been saving money since January.",
+        "source": "ive-been-working/ive-been-working-q6"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Fill in the blank: \"I haven't heard back from the hotel ___.\" (Not done, but expected.)",
-        "answers": [
-          "yet"
+        "prompt": "Rosa asks Amara about her work at the hospital. Put the words in order.",
+        "words": [
+          "How",
+          "long",
+          "have",
+          "you",
+          "been",
+          "cleaning",
+          "patient",
+          "rooms"
         ],
-        "explanation": "Yet goes at the end of a negative or a question. It means up to now, but we expect it.",
-        "source": "present-perfect-how-long/pperf-how-long-qfb1",
-        "options": [
-          "already",
-          "ago",
-          "yet"
-        ]
+        "answers": [
+          "How long have you been cleaning patient rooms"
+        ],
+        "explanation": "PPC questions follow: How long + have/has + subject + been + verb-ing?",
+        "source": "ive-been-working/ive-been-working-qws1"
       }
     ]
   },
-  "verb-quiz-21": {
+  "verb-quiz-22": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 25,
-    "title": "Week 25 Quiz",
+    "weekNumber": 26,
+    "title": "Week 26 Quiz",
     "focusVerbs": [
       "grow",
       "build",
@@ -4185,9 +4390,9 @@
         "explanation": "Our team has been growing steadily this year. (grow)",
         "source": "weekly-quiz-applications",
         "options": [
-          "growing",
           "grow",
-          "grows"
+          "grows",
+          "growing"
         ]
       },
       {
@@ -4200,84 +4405,79 @@
         "explanation": "I have been building my computer skills. (build)",
         "source": "weekly-quiz-applications",
         "options": [
-          "build",
           "builds",
-          "building"
+          "building",
+          "build"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “something treated as more important or urgent than other things”?",
+        "prompt": "Workers discussed their _____ to a safe workplace. They said everyone should be able to do their job without unsafe conditions.",
         "options": [
-          "priority",
-          "promotion",
-          "gross pay"
+          "raise a concern",
+          "workplace policy",
+          "right",
+          "advocate"
         ],
         "answers": [
-          "priority"
+          "right"
         ],
-        "explanation": "priority: something treated as more important or urgent than other things. Finishing the application is my top priority today.",
-        "source": "vocab-mar-3-5"
+        "explanation": "right: something a person is entitled to do or have. Workers discussed their right to a safe workplace.",
+        "source": "vocab-mar-17-19"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "It is smart to save money in an _____ for unexpected costs. When my car suddenly needed repairs, I used those savings.",
+        "prompt": "Which word or phrase means “to speak up for yourself or others”?",
         "options": [
-          "deductions",
-          "emergency fund",
-          "promotion",
-          "gross pay"
+          "raise a concern",
+          "advocate",
+          "right"
         ],
         "answers": [
-          "emergency fund"
+          "advocate"
         ],
-        "explanation": "emergency fund: money saved for unexpected problems. It is smart to save money in an emergency fund for unexpected costs.",
-        "source": "vocab-mar-3-5"
+        "explanation": "advocate: to speak up for yourself or others. You need to advocate for yourself if you want a raise.",
+        "source": "vocab-mar-17-19"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Which sentence has a grammar error?",
-        "options": [
-          "She has been working at the hotel for two years.",
-          "How long have you been waiting for the bus?",
-          "He have been saving money since January."
-        ],
+        "prompt": "Nadine ___ (work) nights for two years when the schedule changed. Use had been + -ing.",
         "answers": [
-          "He have been saving money since January."
+          "had been working"
         ],
-        "explanation": "With 'he,' use 'has been,' not 'have been.' The correct sentence is: He has been saving money since January.",
-        "source": "ive-been-working/ive-been-working-q6"
+        "explanation": "had been working. Count duration up to the stated time.",
+        "source": "past-perfect-continuous-work/past-perfect-continuous-work-q1",
+        "options": [
+          "is working",
+          "had been working",
+          "has been working"
+        ]
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Rosa asks Amara about her work at the hospital. Put the words in order.",
-        "words": [
-          "How",
-          "long",
-          "have",
-          "you",
-          "been",
-          "cleaning",
-          "patient",
-          "rooms"
-        ],
+        "prompt": "Minh ___ (clean) rooms for three hours when his break started. Use the past perfect continuous.",
         "answers": [
-          "How long have you been cleaning patient rooms"
+          "had been cleaning"
         ],
-        "explanation": "PPC questions follow: How long + have/has + subject + been + verb-ing?",
-        "source": "ive-been-working/ive-been-working-qws1"
+        "explanation": "had been cleaning. Count duration up to the stated time.",
+        "source": "past-perfect-continuous-work/past-perfect-continuous-work-q2",
+        "options": [
+          "had been cleaning",
+          "has been cleaning",
+          "is cleaning"
+        ]
       }
     ]
   },
-  "verb-quiz-22": {
+  "verb-quiz-23": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 26,
-    "title": "Week 26 Quiz",
+    "weekNumber": 27,
+    "title": "Week 27 Quiz",
     "focusVerbs": [
       "teach",
       "show",
@@ -4439,9 +4639,9 @@
         "explanation": "She enjoys teaching new employees. (teach)",
         "source": "weekly-quiz-applications",
         "options": [
-          "teach",
           "teaches",
-          "teaching"
+          "teaching",
+          "teach"
         ]
       },
       {
@@ -4454,79 +4654,79 @@
         "explanation": "I want to show you my work. (show)",
         "source": "weekly-quiz-applications",
         "options": [
-          "showed",
           "show",
-          "shows"
+          "shows",
+          "showed"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Workers discussed their _____ to a safe workplace. They said everyone should be able to do their job without unsafe conditions.",
+        "prompt": "Which word or phrase means “to choose what to do after considering the options”?",
         "options": [
-          "raise a concern",
-          "workplace policy",
-          "right",
-          "advocate"
+          "constructive criticism",
+          "make a decision",
+          "feedback"
         ],
         "answers": [
-          "right"
+          "make a decision"
         ],
-        "explanation": "right: something a person is entitled to do or have. Workers discussed their right to a safe workplace.",
-        "source": "vocab-mar-17-19"
+        "explanation": "make a decision: to choose what to do after considering the options. We need to make a decision about the schedule.",
+        "source": "vocab-mar-24-26"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to speak up for yourself or others”?",
+        "prompt": "Losing your job can be a serious _____ of violating safety rules. An employee could be dismissed for repeatedly ignoring those rules.",
         "options": [
-          "raise a concern",
-          "advocate",
-          "right"
+          "make a decision",
+          "consequence",
+          "feedback",
+          "constructive criticism"
         ],
         "answers": [
-          "advocate"
+          "consequence"
         ],
-        "explanation": "advocate: to speak up for yourself or others. You need to advocate for yourself if you want a raise.",
-        "source": "vocab-mar-17-19"
+        "explanation": "consequence: a result or effect of an action. Losing your job can be a serious consequence of violating safety rules.",
+        "source": "vocab-mar-24-26"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Nadine ___ (work) nights for two years when the schedule changed. Use had been + -ing.",
+        "prompt": "Fill in the blank: \"Two shifts ___ moved without notice.\" (was or were?)",
         "answers": [
-          "had been working"
+          "were"
         ],
-        "explanation": "had been working. Count duration up to the stated time.",
-        "source": "past-perfect-continuous-work/past-perfect-continuous-work-q1",
+        "explanation": "'Two shifts' is plural, so the passive form is 'were moved.'",
+        "source": "passive-voice-what-was-done/pvwwd-qfb1",
         "options": [
-          "is working",
-          "had been working",
-          "has been working"
+          "were",
+          "was",
+          "be"
         ]
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Minh ___ (clean) rooms for three hours when his break started. Use the past perfect continuous.",
-        "answers": [
-          "had been cleaning"
-        ],
-        "explanation": "had been cleaning. Count duration up to the stated time.",
-        "source": "past-perfect-continuous-work/past-perfect-continuous-work-q2",
+        "prompt": "Which sentence has an error?",
         "options": [
-          "had been cleaning",
-          "has been cleaning",
-          "is cleaning"
-        ]
+          "My check was short last Friday.",
+          "A uniform is included.",
+          "Three shifts was moved."
+        ],
+        "answers": [
+          "Three shifts was moved."
+        ],
+        "explanation": "'Three shifts' is plural, so the correct form is 'were moved,' not 'was moved.'",
+        "source": "passive-voice-what-was-done/pvwwd-q5"
       }
     ]
   },
-  "verb-quiz-23": {
+  "verb-quiz-24": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 27,
-    "title": "Week 27 Quiz",
+    "weekNumber": 28,
+    "title": "Week 28 Quiz",
     "focusVerbs": [
       "pay",
       "give",
@@ -4688,9 +4888,9 @@
         "explanation": "Workers are paid every Friday. (pay)",
         "source": "weekly-quiz-applications",
         "options": [
-          "pays",
           "paid",
-          "pay"
+          "pay",
+          "pays"
         ]
       },
       {
@@ -4703,79 +4903,79 @@
         "explanation": "The instructions were given to every employee. (give)",
         "source": "weekly-quiz-applications",
         "options": [
-          "given",
           "give",
-          "gives"
+          "gives",
+          "given"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to choose what to do after considering the options”?",
+        "prompt": "I called the clinic to ask where I could _____. I was feeling unwell and wanted a healthcare professional to see me.",
         "options": [
-          "constructive criticism",
-          "make a decision",
-          "feedback"
+          "seek care",
+          "symptom",
+          "persistent",
+          "diagnosis"
         ],
         "answers": [
-          "make a decision"
+          "seek care"
         ],
-        "explanation": "make a decision: to choose what to do after considering the options. We need to make a decision about the schedule.",
-        "source": "vocab-mar-24-26"
+        "explanation": "seek care: to try to get help from a healthcare professional. I called the clinic to ask where I could seek care.",
+        "source": "vocab-apr-7-9"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Losing your job can be a serious _____ of violating safety rules. An employee could be dismissed for repeatedly ignoring those rules.",
+        "prompt": "Which word or phrase means “a later visit to check progress or discuss what happens next”?",
         "options": [
-          "make a decision",
-          "consequence",
-          "feedback",
-          "constructive criticism"
+          "symptom",
+          "persistent",
+          "follow-up appointment"
         ],
         "answers": [
-          "consequence"
+          "follow-up appointment"
         ],
-        "explanation": "consequence: a result or effect of an action. Losing your job can be a serious consequence of violating safety rules.",
-        "source": "vocab-mar-24-26"
+        "explanation": "follow-up appointment: a later visit to check progress or discuss what happens next. When is my follow-up appointment?",
+        "source": "vocab-apr-7-9"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Fill in the blank: \"Two shifts ___ moved without notice.\" (was or were?)",
-        "answers": [
-          "were"
-        ],
-        "explanation": "'Two shifts' is plural, so the passive form is 'were moved.'",
-        "source": "passive-voice-what-was-done/pvwwd-qfb1",
+        "prompt": "Which sentence has an error?",
         "options": [
-          "were",
-          "was",
-          "be"
-        ]
+          "You must not drive after this medicine.",
+          "You should rest for two days.",
+          "You should to call your supervisor."
+        ],
+        "answers": [
+          "You should to call your supervisor."
+        ],
+        "explanation": "'Should' is followed by the base verb without 'to': should call, not should to call.",
+        "source": "should-shouldnt-health-advice/mq-error-detection"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Which sentence has an error?",
+        "prompt": "The doctor says: \"You had better not go back to work until Thursday.\" Why does he use 'had better'?",
         "options": [
-          "My check was short last Friday.",
-          "A uniform is included.",
-          "Three shifts was moved."
+          "He's being polite and it's just a suggestion.",
+          "He's giving a strong warning. If she goes back, something bad will happen.",
+          "He's talking about what she did in the past."
         ],
         "answers": [
-          "Three shifts was moved."
+          "He's giving a strong warning. If she goes back, something bad will happen."
         ],
-        "explanation": "'Three shifts' is plural, so the correct form is 'were moved,' not 'was moved.'",
-        "source": "passive-voice-what-was-done/pvwwd-q5"
+        "explanation": "Had better signals a warning. There is a bad consequence if she ignores the advice.",
+        "source": "should-shouldnt-health-advice/mq-had-better-warning"
       }
     ]
   },
-  "verb-quiz-24": {
+  "verb-quiz-25": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 28,
-    "title": "Week 28 Quiz",
+    "weekNumber": 29,
+    "title": "Week 29 Quiz",
     "focusVerbs": [
       "feel",
       "sleep",
@@ -4937,9 +5137,9 @@
         "explanation": "If you feel dizzy, you should sit down. (feel)",
         "source": "weekly-quiz-applications",
         "options": [
-          "feel",
           "feels",
-          "felt"
+          "felt",
+          "feel"
         ]
       },
       {
@@ -4952,79 +5152,79 @@
         "explanation": "You should sleep more when you are tired. (sleep)",
         "source": "weekly-quiz-applications",
         "options": [
-          "sleeps",
           "slept",
-          "sleep"
+          "sleep",
+          "sleeps"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "I called the clinic to ask where I could _____. I was feeling unwell and wanted a healthcare professional to see me.",
+        "prompt": "Which word or phrase means “to get better after an illness, injury, or difficult experience”?",
         "options": [
-          "seek care",
-          "symptom",
-          "persistent",
-          "diagnosis"
+          "ease up",
+          "cut back on",
+          "recover from"
         ],
         "answers": [
-          "seek care"
+          "recover from"
         ],
-        "explanation": "seek care: to try to get help from a healthcare professional. I called the clinic to ask where I could seek care.",
-        "source": "vocab-apr-7-9"
+        "explanation": "recover from: to get better after an illness, injury, or difficult experience. It took me several weeks to recover from the surgery.",
+        "source": "vocab-apr-14-16"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “a later visit to check progress or discuss what happens next”?",
+        "prompt": "The pain began to _____ yesterday. It hurt less than it had the day before.",
         "options": [
-          "symptom",
-          "persistent",
-          "follow-up appointment"
+          "build up",
+          "ease up",
+          "recover from",
+          "cut back on"
         ],
         "answers": [
-          "follow-up appointment"
+          "ease up"
         ],
-        "explanation": "follow-up appointment: a later visit to check progress or discuss what happens next. When is my follow-up appointment?",
-        "source": "vocab-apr-7-9"
+        "explanation": "ease up: to become less strong or severe. The pain began to ease up yesterday.",
+        "source": "vocab-apr-14-16"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Which sentence has an error?",
+        "prompt": "Marisol was working on the warehouse floor. At noon, she stopped ___ her pill. (She paused her work to take the pill.)",
         "options": [
-          "You must not drive after this medicine.",
-          "You should rest for two days.",
-          "You should to call your supervisor."
+          "to take",
+          "taking",
+          "took"
         ],
         "answers": [
-          "You should to call your supervisor."
+          "to take"
         ],
-        "explanation": "'Should' is followed by the base verb without 'to': should call, not should to call.",
-        "source": "should-shouldnt-health-advice/mq-error-detection"
+        "explanation": "'Stop to take' means pause your current activity in order to do something else. Two different actions.",
+        "source": "stop-taking-or-stop-to-take/sti-q2"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "The doctor says: \"You had better not go back to work until Thursday.\" Why does he use 'had better'?",
-        "options": [
-          "He's being polite and it's just a suggestion.",
-          "He's giving a strong warning. If she goes back, something bad will happen.",
-          "He's talking about what she did in the past."
-        ],
+        "prompt": "Fill in the blank: \"Jennifer asks: 'Did you take your pill this morning?' Marisol says: 'Yes, I remember ___ it at 7 AM.'\" (She is recalling a past memory.)",
         "answers": [
-          "He's giving a strong warning. If she goes back, something bad will happen."
+          "taking"
         ],
-        "explanation": "Had better signals a warning. There is a bad consequence if she ignores the advice.",
-        "source": "should-shouldnt-health-advice/mq-had-better-warning"
+        "explanation": "'Remember taking' = recalling a past event. Something that already happened.",
+        "source": "stop-taking-or-stop-to-take/sti-fb1",
+        "options": [
+          "taking",
+          "to take",
+          "take"
+        ]
       }
     ]
   },
-  "verb-quiz-25": {
+  "verb-quiz-26": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 29,
-    "title": "Week 29 Quiz",
+    "weekNumber": 30,
+    "title": "Week 30 Quiz",
     "focusVerbs": [
       "fall",
       "hurt",
@@ -5186,9 +5386,9 @@
         "explanation": "I stopped walking because I fell yesterday. (fall)",
         "source": "weekly-quiz-applications",
         "options": [
-          "fall",
           "falls",
-          "fell"
+          "fell",
+          "fall"
         ]
       },
       {
@@ -5201,79 +5401,85 @@
         "explanation": "My knee hurts when I bend it. (hurt)",
         "source": "weekly-quiz-applications",
         "options": [
-          "to hurt",
           "hurts",
-          "hurting"
+          "hurting",
+          "to hurt"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to get better after an illness, injury, or difficult experience”?",
+        "prompt": "It took me several weeks to _____ the surgery. At first I needed help at home, but later I could do my usual activities again.",
         "options": [
-          "ease up",
-          "cut back on",
-          "recover from"
+          "recover from",
+          "persistent",
+          "follow-up appointment",
+          "cut back on"
         ],
         "answers": [
           "recover from"
         ],
         "explanation": "recover from: to get better after an illness, injury, or difficult experience. It took me several weeks to recover from the surgery.",
-        "source": "vocab-apr-14-16"
+        "source": "vocab-apr-w30-review"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "The pain began to _____ yesterday. It hurt less than it had the day before.",
+        "prompt": "Which word or phrase means “to reduce how much you use, do, or consume”?",
         "options": [
-          "build up",
-          "ease up",
-          "recover from",
-          "cut back on"
+          "cut back on",
+          "persistent",
+          "follow-up appointment"
         ],
         "answers": [
-          "ease up"
+          "cut back on"
         ],
-        "explanation": "ease up: to become less strong or severe. The pain began to ease up yesterday.",
-        "source": "vocab-apr-14-16"
+        "explanation": "cut back on: to reduce how much you use, do, or consume. I am trying to cut back on soda.",
+        "source": "vocab-apr-w30-review"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Marisol was working on the warehouse floor. At noon, she stopped ___ her pill. (She paused her work to take the pill.)",
+        "prompt": "Report this yesterday: The doctor said, “I am busy.” Complete: The doctor said that she ___ busy. Use past-tense backshift.",
         "options": [
-          "to take",
-          "taking",
-          "took"
+          "was",
+          "am",
+          "were"
         ],
         "answers": [
-          "to take"
+          "was"
         ],
-        "explanation": "'Stop to take' means pause your current activity in order to do something else. Two different actions.",
-        "source": "stop-taking-or-stop-to-take/sti-q2"
+        "explanation": "With past-tense backshift, am becomes was.",
+        "source": "doctor-said-reported-speech/doctor-said-q7"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Fill in the blank: \"Jennifer asks: 'Did you take your pill this morning?' Marisol says: 'Yes, I remember ___ it at 7 AM.'\" (She is recalling a past memory.)",
-        "answers": [
-          "taking"
+        "prompt": "Marco reports what the pharmacist said about Amina's inhaler. Put the words in order.",
+        "words": [
+          "The",
+          "pharmacist",
+          "told",
+          "me",
+          "to",
+          "keep",
+          "the",
+          "inhaler",
+          "inside"
         ],
-        "explanation": "'Remember taking' = recalling a past event. Something that already happened.",
-        "source": "stop-taking-or-stop-to-take/sti-fb1",
-        "options": [
-          "taking",
-          "to take",
-          "take"
-        ]
+        "answers": [
+          "The pharmacist told me to keep the inhaler inside"
+        ],
+        "explanation": "Commands in reported speech use told + person + to + base verb.",
+        "source": "doctor-said-reported-speech/doctor-said-ws1"
       }
     ]
   },
-  "verb-quiz-26": {
+  "verb-quiz-27": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 30,
-    "title": "Week 30 Quiz",
+    "weekNumber": 31,
+    "title": "Week 31 Quiz",
     "focusVerbs": [
       "sit",
       "stand"
@@ -5386,9 +5592,9 @@
         "explanation": "The nurse said she sat beside me during the test. (sit: simple past)",
         "source": "weekly-quiz-applications",
         "options": [
-          "sit",
           "sits",
-          "sat"
+          "sat",
+          "sit"
         ]
       },
       {
@@ -5401,85 +5607,79 @@
         "explanation": "The doctor said I should stand up slowly. (stand)",
         "source": "weekly-quiz-applications",
         "options": [
-          "stood",
           "stand",
-          "stands"
+          "stands",
+          "stood"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "It took me several weeks to _____ the surgery. At first I needed help at home, but later I could do my usual activities again.",
+        "prompt": "Which word or phrase means “a healthcare professional who prepares medicines and explains their use”?",
         "options": [
-          "recover from",
-          "persistent",
-          "follow-up appointment",
-          "cut back on"
+          "pharmacist",
+          "refill",
+          "over-the-counter"
         ],
         "answers": [
-          "recover from"
+          "pharmacist"
         ],
-        "explanation": "recover from: to get better after an illness, injury, or difficult experience. It took me several weeks to recover from the surgery.",
-        "source": "vocab-apr-w30-review"
+        "explanation": "pharmacist: a healthcare professional who prepares medicines and explains their use. The pharmacist answered my questions about the label.",
+        "source": "vocab-apr-28-30"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to reduce how much you use, do, or consume”?",
+        "prompt": "Could there be an _____ between these medicines? I want to know whether taking one could change how the other works.",
         "options": [
-          "cut back on",
-          "persistent",
-          "follow-up appointment"
+          "refill",
+          "over-the-counter",
+          "dosage",
+          "interaction"
         ],
         "answers": [
-          "cut back on"
+          "interaction"
         ],
-        "explanation": "cut back on: to reduce how much you use, do, or consume. I am trying to cut back on soda.",
-        "source": "vocab-apr-w30-review"
+        "explanation": "interaction: a change in a medicine's effect when it is taken with another substance. Could there be an interaction between these medicines?",
+        "source": "vocab-apr-28-30"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Report this yesterday: The doctor said, “I am busy.” Complete: The doctor said that she ___ busy. Use past-tense backshift.",
+        "prompt": "Yemi did not rest her knee when it started to hurt, and it got worse. Which sentence matches her situation?",
         "options": [
-          "were",
-          "was",
-          "am"
+          "If I rest my knee, it won't get worse.",
+          "If I had rested my knee, it wouldn't have gotten worse.",
+          "If I rested my knee, it wouldn't get worse."
         ],
         "answers": [
-          "was"
+          "If I had rested my knee, it wouldn't have gotten worse."
         ],
-        "explanation": "With past-tense backshift, am becomes was.",
-        "source": "doctor-said-reported-speech/doctor-said-q7"
+        "explanation": "Third conditional uses if + had + V3 for a past action that did not happen.",
+        "source": "third-conditional-what-would-have-happened/tc-q1"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Marco reports what the pharmacist said about Amina's inhaler. Put the words in order.",
-        "words": [
-          "The",
-          "pharmacist",
-          "told",
-          "me",
-          "to",
-          "keep",
-          "the",
-          "inhaler",
-          "inside"
+        "prompt": "Which sentence is a correct third conditional?",
+        "options": [
+          "If Yemi rested more, she will have healed faster.",
+          "If Yemi had rested more, she would have healed faster.",
+          "If Yemi has rested more, she would heal faster."
         ],
         "answers": [
-          "The pharmacist told me to keep the inhaler inside"
+          "If Yemi had rested more, she would have healed faster."
         ],
-        "explanation": "Commands in reported speech use told + person + to + base verb.",
-        "source": "doctor-said-reported-speech/doctor-said-ws1"
+        "explanation": "Third conditional: if + had + V3, would have + V3.",
+        "source": "third-conditional-what-would-have-happened/tc-q2"
       }
     ]
   },
-  "verb-quiz-27": {
+  "verb-quiz-28": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 31,
-    "title": "Week 31 Quiz",
+    "weekNumber": 32,
+    "title": "Week 32 Quiz",
     "focusVerbs": [
       "forget",
       "read",
@@ -5641,9 +5841,9 @@
         "explanation": "If I had not forgotten my medicine, I would have felt better. (forget)",
         "source": "weekly-quiz-applications",
         "options": [
-          "forgotten",
           "forget",
-          "forgets"
+          "forgets",
+          "forgotten"
         ]
       },
       {
@@ -5656,79 +5856,79 @@
         "explanation": "If she had read the label, she would have noticed the warning. (read)",
         "source": "weekly-quiz-applications",
         "options": [
-          "reads",
           "reading",
-          "read"
+          "read",
+          "reads"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “a healthcare professional who prepares medicines and explains their use”?",
+        "prompt": "I wrote down each _____ before my appointment. My list included a sore throat and a headache.",
         "options": [
-          "pharmacist",
-          "refill",
-          "over-the-counter"
+          "symptom",
+          "treatment plan",
+          "prescribe",
+          "dose"
         ],
         "answers": [
-          "pharmacist"
+          "symptom"
         ],
-        "explanation": "pharmacist: a healthcare professional who prepares medicines and explains their use. The pharmacist answered my questions about the label.",
-        "source": "vocab-apr-28-30"
+        "explanation": "symptom: a change in how someone feels or functions that may indicate a health problem. I wrote down each symptom before my appointment.",
+        "source": "vocab-may-5-7"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Could there be an _____ between these medicines? I want to know whether taking one could change how the other works.",
+        "prompt": "Which word or phrase means “the agreed steps for managing a health condition”?",
         "options": [
-          "refill",
-          "over-the-counter",
-          "dosage",
-          "interaction"
+          "prescribe",
+          "treatment plan",
+          "symptom"
         ],
         "answers": [
-          "interaction"
+          "treatment plan"
         ],
-        "explanation": "interaction: a change in a medicine's effect when it is taken with another substance. Could there be an interaction between these medicines?",
-        "source": "vocab-apr-28-30"
+        "explanation": "treatment plan: the agreed steps for managing a health condition. At my next visit, I will ask about my treatment plan.",
+        "source": "vocab-may-5-7"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Yemi did not rest her knee when it started to hurt, and it got worse. Which sentence matches her situation?",
-        "options": [
-          "If I rest my knee, it won't get worse.",
-          "If I had rested my knee, it wouldn't have gotten worse.",
-          "If I rested my knee, it wouldn't get worse."
-        ],
+        "prompt": "By the end of May, Beatriz ___ (complete) her walking plan. Use the future perfect.",
         "answers": [
-          "If I had rested my knee, it wouldn't have gotten worse."
+          "will have completed"
         ],
-        "explanation": "Third conditional uses if + had + V3 for a past action that did not happen.",
-        "source": "third-conditional-what-would-have-happened/tc-q1"
+        "explanation": "will have completed. Look at the completed result by a future deadline.",
+        "source": "future-perfect-goals/future-perfect-goals-q3",
+        "options": [
+          "has completed",
+          "will have completed",
+          "will has completed"
+        ]
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Which sentence is a correct third conditional?",
-        "options": [
-          "If Yemi rested more, she will have healed faster.",
-          "If Yemi had rested more, she would have healed faster.",
-          "If Yemi has rested more, she would heal faster."
-        ],
+        "prompt": "By Thursday, I ___ (do) my English homework. Use the future perfect.",
         "answers": [
-          "If Yemi had rested more, she would have healed faster."
+          "will have done"
         ],
-        "explanation": "Third conditional: if + had + V3, would have + V3.",
-        "source": "third-conditional-what-would-have-happened/tc-q2"
+        "explanation": "will have done. Look at the completed result by a future deadline.",
+        "source": "future-perfect-goals/future-perfect-goals-q4",
+        "options": [
+          "will have done",
+          "have did",
+          "has done"
+        ]
       }
     ]
   },
-  "verb-quiz-28": {
+  "verb-quiz-29": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 32,
-    "title": "Week 32 Quiz",
+    "weekNumber": 33,
+    "title": "Week 33 Quiz",
     "focusVerbs": [
       "run",
       "ride",
@@ -5890,9 +6090,9 @@
         "explanation": "I used to run every morning. (run)",
         "source": "weekly-quiz-applications",
         "options": [
-          "runs",
           "ran",
-          "run"
+          "run",
+          "runs"
         ]
       },
       {
@@ -5905,79 +6105,82 @@
         "explanation": "Now she rides her bike to work. (ride)",
         "source": "weekly-quiz-applications",
         "options": [
-          "rode",
           "rides",
-          "ride"
+          "ride",
+          "rode"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "I wrote down each _____ before my appointment. My list included a sore throat and a headache.",
+        "prompt": "Which word or phrase means “to relax after work, stress, or activity”?",
         "options": [
-          "symptom",
-          "treatment plan",
-          "prescribe",
-          "dose"
+          "self-care",
+          "unwind",
+          "wellness"
         ],
         "answers": [
-          "symptom"
+          "unwind"
         ],
-        "explanation": "symptom: a change in how someone feels or functions that may indicate a health problem. I wrote down each symptom before my appointment.",
-        "source": "vocab-may-5-7"
+        "explanation": "unwind: to relax after work, stress, or activity. I listen to music to unwind after work.",
+        "source": "vocab-may-12-14"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “the agreed steps for managing a health condition”?",
+        "prompt": "Deep breathing is one of my _____ for stress. Writing in my journal also helps me handle difficult days.",
         "options": [
-          "prescribe",
-          "treatment plan",
-          "symptom"
+          "wellness",
+          "self-care",
+          "unwind",
+          "coping skills"
         ],
         "answers": [
-          "treatment plan"
+          "coping skills"
         ],
-        "explanation": "treatment plan: the agreed steps for managing a health condition. At my next visit, I will ask about my treatment plan.",
-        "source": "vocab-may-5-7"
+        "explanation": "coping skills: ways to handle stress or problems. Deep breathing is one of my coping skills for stress.",
+        "source": "vocab-may-12-14"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "By the end of May, Beatriz ___ (complete) her walking plan. Use the future perfect.",
-        "answers": [
-          "will have completed"
+        "prompt": "Mark describes Fabienne's routine. Put the words in order.",
+        "words": [
+          "She",
+          "is",
+          "used",
+          "to",
+          "working",
+          "nights"
         ],
-        "explanation": "will have completed. Look at the completed result by a future deadline.",
-        "source": "future-perfect-goals/future-perfect-goals-q3",
-        "options": [
-          "has completed",
-          "will have completed",
-          "will has completed"
-        ]
+        "answers": [
+          "She is used to working nights"
+        ],
+        "explanation": "Be used to + gerund (working) means it feels familiar or normal now.",
+        "source": "be-used-to-get-used-to/but-ws1"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "By Thursday, I ___ (do) my English homework. Use the future perfect.",
-        "answers": [
-          "will have done"
-        ],
-        "explanation": "will have done. Look at the completed result by a future deadline.",
-        "source": "future-perfect-goals/future-perfect-goals-q4",
+        "prompt": "Fabienne eats dinner at 1 AM after her shift every night. Which sentence is correct?",
         "options": [
-          "will have done",
-          "have did",
-          "has done"
-        ]
+          "I'm used to eat dinner very late.",
+          "I'm used to eating dinner very late.",
+          "I used to eating dinner very late."
+        ],
+        "answers": [
+          "I'm used to eating dinner very late."
+        ],
+        "explanation": "Be used to needs a gerund: eating, not eat.",
+        "source": "be-used-to-get-used-to/but-q2"
       }
     ]
   },
-  "verb-quiz-29": {
+  "verb-quiz-30": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 33,
-    "title": "Week 33 Quiz",
+    "weekNumber": 34,
+    "title": "Week 34 Quiz",
     "focusVerbs": [
       "drive",
       "wake",
@@ -6139,9 +6342,9 @@
         "explanation": "I am used to driving in city traffic. (drive)",
         "source": "weekly-quiz-applications",
         "options": [
-          "drives",
           "driving",
-          "drive"
+          "drive",
+          "drives"
         ]
       },
       {
@@ -6154,82 +6357,80 @@
         "explanation": "She is getting used to waking up early. (wake)",
         "source": "weekly-quiz-applications",
         "options": [
-          "waking",
           "wake",
-          "wakes"
+          "wakes",
+          "waking"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to relax after work, stress, or activity”?",
+        "prompt": "The nurse asked whether I had been drinking enough _____. She asked how much water, tea, and broth I had each day.",
         "options": [
-          "self-care",
-          "unwind",
-          "wellness"
+          "home remedy",
+          "relieve",
+          "fluids",
+          "processed"
         ],
         "answers": [
-          "unwind"
+          "fluids"
         ],
-        "explanation": "unwind: to relax after work, stress, or activity. I listen to music to unwind after work.",
-        "source": "vocab-may-12-14"
+        "explanation": "fluids: liquids, including drinks such as water, tea, or broth. The nurse asked whether I had been drinking enough fluids.",
+        "source": "vocab-may-19-21"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Deep breathing is one of my _____ for stress. Writing in my journal also helps me handle difficult days.",
+        "prompt": "Which word or phrase means “to gradually stop having an effect”?",
         "options": [
-          "wellness",
-          "self-care",
-          "unwind",
-          "coping skills"
+          "processed",
+          "home remedy",
+          "wear off"
         ],
         "answers": [
-          "coping skills"
+          "wear off"
         ],
-        "explanation": "coping skills: ways to handle stress or problems. Deep breathing is one of my coping skills for stress.",
-        "source": "vocab-may-12-14"
+        "explanation": "wear off: to gradually stop having an effect. I asked the pharmacist when the effect might wear off.",
+        "source": "vocab-may-19-21"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Mark describes Fabienne's routine. Put the words in order.",
-        "words": [
-          "She",
-          "is",
-          "used",
-          "to",
-          "working",
-          "nights"
+        "prompt": "Yemi says: 'If I earned more, I would move to a bigger apartment.' What do we know about Yemi?",
+        "options": [
+          "She earns enough and is moving soon.",
+          "She moved to a bigger apartment last year.",
+          "She does not earn enough now. The move is imaginary.",
+          "She will earn more next month for sure."
         ],
         "answers": [
-          "She is used to working nights"
+          "She does not earn enough now. The move is imaginary."
         ],
-        "explanation": "Be used to + gerund (working) means it feels familiar or normal now.",
-        "source": "be-used-to-get-used-to/but-ws1"
+        "explanation": "Second conditional describes an imaginary situation now. The past-looking verb (earned) does not mean real past.",
+        "source": "all-four-conditionals-quick-tour/afc-q5"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Fabienne eats dinner at 1 AM after her shift every night. Which sentence is correct?",
-        "options": [
-          "I'm used to eat dinner very late.",
-          "I'm used to eating dinner very late.",
-          "I used to eating dinner very late."
-        ],
+        "prompt": "Brian posts a rule in the break room. It is always true. Complete it: \"If the warehouse door stays open, the loading dock ___ (get) cold.\"",
         "answers": [
-          "I'm used to eating dinner very late."
+          "gets"
         ],
-        "explanation": "Be used to needs a gerund: eating, not eat.",
-        "source": "be-used-to-get-used-to/but-q2"
+        "explanation": "Zero conditional: if + present simple, present simple. Used for facts and rules.",
+        "source": "all-four-conditionals-quick-tour/afc-fb1",
+        "options": [
+          "getting",
+          "gets",
+          "get"
+        ]
       }
     ]
   },
-  "verb-quiz-30": {
+  "verb-quiz-31": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 34,
-    "title": "Week 34 Quiz",
+    "weekNumber": 35,
+    "title": "Week 35 Quiz",
     "focusVerbs": [
       "lose",
       "cut",
@@ -6391,9 +6592,9 @@
         "explanation": "If I had lost my keys yesterday, I would have called you. (lose: use the past perfect)",
         "source": "weekly-quiz-applications",
         "options": [
-          "had lost",
           "lose",
-          "loses"
+          "loses",
+          "had lost"
         ]
       },
       {
@@ -6406,80 +6607,79 @@
         "explanation": "If I cut my finger, I will clean it. (cut)",
         "source": "weekly-quiz-applications",
         "options": [
-          "cuts",
           "cutting",
-          "cut"
+          "cut",
+          "cuts"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "The nurse asked whether I had been drinking enough _____. She asked how much water, tea, and broth I had each day.",
+        "prompt": "Which word or phrase means “to improve or move closer to a goal”?",
         "options": [
-          "home remedy",
-          "relieve",
-          "fluids",
-          "processed"
+          "overcome a challenge",
+          "milestone",
+          "make progress"
         ],
         "answers": [
-          "fluids"
+          "make progress"
         ],
-        "explanation": "fluids: liquids, including drinks such as water, tea, or broth. The nurse asked whether I had been drinking enough fluids.",
-        "source": "vocab-may-19-21"
+        "explanation": "make progress: to improve or move closer to a goal. I make progress when I practice regularly.",
+        "source": "vocab-may-26-28"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to gradually stop having an effect”?",
+        "prompt": "Support from classmates can help you _____. They helped me practice until I could give my first presentation.",
         "options": [
-          "processed",
-          "home remedy",
-          "wear off"
+          "make progress",
+          "milestone",
+          "accomplish",
+          "overcome a challenge"
         ],
         "answers": [
-          "wear off"
+          "overcome a challenge"
         ],
-        "explanation": "wear off: to gradually stop having an effect. I asked the pharmacist when the effect might wear off.",
-        "source": "vocab-may-19-21"
+        "explanation": "overcome a challenge: to successfully deal with something difficult. Support from classmates can help you overcome a challenge.",
+        "source": "vocab-may-26-28"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Yemi says: 'If I earned more, I would move to a bigger apartment.' What do we know about Yemi?",
-        "options": [
-          "She earns enough and is moving soon.",
-          "She moved to a bigger apartment last year.",
-          "She does not earn enough now. The move is imaginary.",
-          "She will earn more next month for sure."
-        ],
+        "prompt": "By next month, I ___ (learn) English for a year. Use the future perfect continuous.",
         "answers": [
-          "She does not earn enough now. The move is imaginary."
+          "will have been learning"
         ],
-        "explanation": "Second conditional describes an imaginary situation now. The past-looking verb (earned) does not mean real past.",
-        "source": "all-four-conditionals-quick-tour/afc-q5"
+        "explanation": "will have been learning. Count duration up to the stated time.",
+        "source": "future-perfect-continuous-progress/future-perfect-continuous-progress-q4",
+        "options": [
+          "have been learning",
+          "will have been learning",
+          "will have learning"
+        ]
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "Brian posts a rule in the break room. It is always true. Complete it: \"If the warehouse door stays open, the loading dock ___ (get) cold.\"",
+        "prompt": "By next month, we ___ (study) together for a year. Use the future perfect continuous.",
         "answers": [
-          "gets"
+          "will have been studying"
         ],
-        "explanation": "Zero conditional: if + present simple, present simple. Used for facts and rules.",
-        "source": "all-four-conditionals-quick-tour/afc-fb1",
+        "explanation": "Keep the helper words together: will have been studying.",
+        "source": "future-perfect-continuous-progress/future-perfect-continuous-progress-q5",
         "options": [
-          "getting",
-          "gets",
-          "get"
+          "will have been studying",
+          "will have studying",
+          "has been studying"
         ]
       }
     ]
   },
-  "verb-quiz-31": {
+  "verb-quiz-32": {
     "type": "weekly-quiz",
     "version": 1,
-    "weekNumber": 35,
-    "title": "Week 35 Quiz",
+    "weekNumber": 36,
+    "title": "Week 36 Bonus Quiz 1",
     "focusVerbs": [
       "begin",
       "quit",
@@ -6641,9 +6841,9 @@
         "explanation": "We plan to begin our new routine tomorrow. (begin)",
         "source": "weekly-quiz-applications",
         "options": [
-          "begins",
           "began",
-          "begin"
+          "begin",
+          "begins"
         ]
       },
       {
@@ -6656,79 +6856,85 @@
         "explanation": "He is thinking about quitting smoking. (quit)",
         "source": "weekly-quiz-applications",
         "options": [
-          "quits",
           "quitting",
-          "quit"
+          "quit",
+          "quits"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “to improve or move closer to a goal”?",
+        "prompt": "This job offers many opportunities for personal _____. I can learn new skills and become more confident in my work.",
         "options": [
-          "overcome a challenge",
-          "milestone",
-          "make progress"
+          "confident",
+          "commitment",
+          "growth",
+          "set a goal"
         ],
         "answers": [
-          "make progress"
+          "growth"
         ],
-        "explanation": "make progress: to improve or move closer to a goal. I make progress when I practice regularly.",
-        "source": "vocab-may-26-28"
+        "explanation": "growth: getting better over time. This job offers many opportunities for personal growth.",
+        "source": "vocab-jun-2-4"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Support from classmates can help you _____. They helped me practice until I could give my first presentation.",
+        "prompt": "Which word or phrase means “feeling sure of yourself”?",
         "options": [
-          "make progress",
-          "milestone",
-          "accomplish",
-          "overcome a challenge"
+          "confident",
+          "set a goal",
+          "achievement"
         ],
         "answers": [
-          "overcome a challenge"
+          "confident"
         ],
-        "explanation": "overcome a challenge: to successfully deal with something difficult. Support from classmates can help you overcome a challenge.",
-        "source": "vocab-may-26-28"
+        "explanation": "confident: feeling sure of yourself. She feels confident that she will pass the exam.",
+        "source": "vocab-jun-2-4"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "By next month, I ___ (learn) English for a year. Use the future perfect continuous.",
-        "answers": [
-          "will have been learning"
+        "prompt": "Rosa already filled out the Level 4 form. Put the words in order.",
+        "words": [
+          "She",
+          "is",
+          "going",
+          "to",
+          "take",
+          "evening",
+          "classes",
+          "in",
+          "September"
         ],
-        "explanation": "will have been learning. Count duration up to the stated time.",
-        "source": "future-perfect-continuous-progress/future-perfect-continuous-progress-q4",
-        "options": [
-          "have been learning",
-          "will have been learning",
-          "will have learning"
-        ]
+        "answers": [
+          "She is going to take evening classes in September"
+        ],
+        "explanation": "Going to is for a plan that is already decided. Rosa filled out the form, so the plan is made.",
+        "source": "all-the-tenses-year-in-review/atyr-ws1"
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "By next month, we ___ (study) together for a year. Use the future perfect continuous.",
+        "prompt": "I ___ (work) for two hours when my break started. Use the past perfect continuous.",
         "answers": [
-          "will have been studying"
+          "had been working"
         ],
-        "explanation": "Keep the helper words together: will have been studying.",
-        "source": "future-perfect-continuous-progress/future-perfect-continuous-progress-q5",
+        "explanation": "The complete verb phrase is had been working.",
+        "source": "all-the-tenses-year-in-review/year-review-past-duration",
         "options": [
-          "will have been studying",
-          "will have studying",
-          "has been studying"
+          "has been working",
+          "have been working",
+          "had been working"
         ]
       }
     ]
   },
-  "verb-quiz-32": {
+  "verb-quiz-33": {
     "type": "weekly-quiz",
     "version": 1,
     "weekNumber": 36,
-    "title": "Week 36 Bonus Quiz 1",
+    "title": "Week 36 Bonus Quiz 2",
     "focusVerbs": [
       "steal",
       "freeze"
@@ -6841,9 +7047,9 @@
         "explanation": "Someone stole my bike last year. (steal)",
         "source": "weekly-quiz-applications",
         "options": [
-          "steal",
           "steals",
-          "stole"
+          "stole",
+          "steal"
         ]
       },
       {
@@ -6856,85 +7062,79 @@
         "explanation": "The water has frozen overnight. (freeze)",
         "source": "weekly-quiz-applications",
         "options": [
-          "freezes",
           "frozen",
-          "freeze"
+          "freeze",
+          "freezes"
         ]
       },
       {
         "id": "vocab-0",
         "section": "vocabulary",
-        "prompt": "This job offers many opportunities for personal _____. I can learn new skills and become more confident in my work.",
+        "prompt": "Which word or phrase means “a promise to keep doing something”?",
         "options": [
-          "confident",
           "commitment",
-          "growth",
-          "set a goal"
+          "set a goal",
+          "achievement"
         ],
         "answers": [
-          "growth"
+          "commitment"
         ],
-        "explanation": "growth: getting better over time. This job offers many opportunities for personal growth.",
+        "explanation": "commitment: a promise to keep doing something. Learning English takes real commitment and practice.",
         "source": "vocab-jun-2-4"
       },
       {
         "id": "vocab-1",
         "section": "vocabulary",
-        "prompt": "Which word or phrase means “feeling sure of yourself”?",
+        "prompt": "I _____ all the help my teacher gave me this year. I thanked her for staying after class to answer my questions.",
         "options": [
-          "confident",
+          "growth",
+          "appreciate",
           "set a goal",
           "achievement"
         ],
         "answers": [
-          "confident"
+          "appreciate"
         ],
-        "explanation": "confident: feeling sure of yourself. She feels confident that she will pass the exam.",
+        "explanation": "appreciate: to be thankful for something. I appreciate all the help my teacher gave me this year.",
         "source": "vocab-jun-2-4"
       },
       {
         "id": "grammar-0",
         "section": "grammar",
-        "prompt": "Rosa already filled out the Level 4 form. Put the words in order.",
-        "words": [
-          "She",
-          "is",
-          "going",
-          "to",
-          "take",
-          "evening",
-          "classes",
-          "in",
-          "September"
-        ],
+        "prompt": "By Friday, I ___ (finish) my plan. Use the future perfect.",
         "answers": [
-          "She is going to take evening classes in September"
+          "will have finished"
         ],
-        "explanation": "Going to is for a plan that is already decided. Rosa filled out the form, so the plan is made.",
-        "source": "all-the-tenses-year-in-review/atyr-ws1"
+        "explanation": "The complete verb phrase is will have finished.",
+        "source": "all-the-tenses-year-in-review/year-review-future-result",
+        "options": [
+          "will have finished",
+          "will has finished",
+          "has finished"
+        ]
       },
       {
         "id": "grammar-1",
         "section": "grammar",
-        "prompt": "I ___ (work) for two hours when my break started. Use the past perfect continuous.",
+        "prompt": "By June, I ___ (study) here for about nine months. Use the future perfect continuous.",
         "answers": [
-          "had been working"
+          "will have been studying"
         ],
-        "explanation": "The complete verb phrase is had been working.",
-        "source": "all-the-tenses-year-in-review/year-review-past-duration",
+        "explanation": "The complete verb phrase is will have been studying.",
+        "source": "all-the-tenses-year-in-review/year-review-future-duration",
         "options": [
-          "had been working",
-          "has been working",
-          "have been working"
+          "will have studying",
+          "have been studying",
+          "will have been studying"
         ]
       }
     ]
   },
-  "verb-quiz-33": {
+  "verb-quiz-34": {
     "type": "weekly-quiz",
     "version": 1,
     "weekNumber": 36,
-    "title": "Week 36 Bonus Quiz 2",
+    "title": "Week 36 Bonus Quiz 3",
     "focusVerbs": [
       "catch",
       "fight"
@@ -7047,9 +7247,9 @@
         "explanation": "She has caught the early bus all week. (catch)",
         "source": "weekly-quiz-applications",
         "options": [
-          "catches",
           "caught",
-          "catch"
+          "catch",
+          "catches"
         ]
       },
       {
@@ -7062,209 +7262,9 @@
         "explanation": "They fought for better working conditions last year. (fight)",
         "source": "weekly-quiz-applications",
         "options": [
-          "fought",
           "fight",
-          "fights"
-        ]
-      },
-      {
-        "id": "vocab-0",
-        "section": "vocabulary",
-        "prompt": "Which word or phrase means “a promise to keep doing something”?",
-        "options": [
-          "commitment",
-          "set a goal",
-          "achievement"
-        ],
-        "answers": [
-          "commitment"
-        ],
-        "explanation": "commitment: a promise to keep doing something. Learning English takes real commitment and practice.",
-        "source": "vocab-jun-2-4"
-      },
-      {
-        "id": "vocab-1",
-        "section": "vocabulary",
-        "prompt": "I _____ all the help my teacher gave me this year. I thanked her for staying after class to answer my questions.",
-        "options": [
-          "growth",
-          "appreciate",
-          "set a goal",
-          "achievement"
-        ],
-        "answers": [
-          "appreciate"
-        ],
-        "explanation": "appreciate: to be thankful for something. I appreciate all the help my teacher gave me this year.",
-        "source": "vocab-jun-2-4"
-      },
-      {
-        "id": "grammar-0",
-        "section": "grammar",
-        "prompt": "By Friday, I ___ (finish) my plan. Use the future perfect.",
-        "answers": [
-          "will have finished"
-        ],
-        "explanation": "The complete verb phrase is will have finished.",
-        "source": "all-the-tenses-year-in-review/year-review-future-result",
-        "options": [
-          "will have finished",
-          "will has finished",
-          "has finished"
-        ]
-      },
-      {
-        "id": "grammar-1",
-        "section": "grammar",
-        "prompt": "By June, I ___ (study) here for about nine months. Use the future perfect continuous.",
-        "answers": [
-          "will have been studying"
-        ],
-        "explanation": "The complete verb phrase is will have been studying.",
-        "source": "all-the-tenses-year-in-review/year-review-future-duration",
-        "options": [
-          "will have studying",
-          "have been studying",
-          "will have been studying"
-        ]
-      }
-    ]
-  },
-  "verb-quiz-34": {
-    "type": "weekly-quiz",
-    "version": 1,
-    "weekNumber": 36,
-    "title": "Week 36 Bonus Quiz 3",
-    "focusVerbs": [
-      "hit",
-      "lend"
-    ],
-    "estimatedMinutes": "5–10",
-    "questions": [
-      {
-        "id": "form-0-v1_3rd",
-        "section": "forms",
-        "verb": "hit",
-        "form": "v1_3rd",
-        "prompt": "hit → V1-s (he/she/it)",
-        "answers": [
-          "hits"
-        ],
-        "explanation": "V1-s (he/she/it) of hit: hits.",
-        "source": "verb-conjugations"
-      },
-      {
-        "id": "form-0-v1_ing",
-        "section": "forms",
-        "verb": "hit",
-        "form": "v1_ing",
-        "prompt": "hit → V-ing",
-        "answers": [
-          "hitting"
-        ],
-        "explanation": "V-ing of hit: hitting.",
-        "source": "verb-conjugations"
-      },
-      {
-        "id": "form-0-v2",
-        "section": "forms",
-        "verb": "hit",
-        "form": "v2",
-        "prompt": "hit → V2 (past)",
-        "answers": [
-          "hit"
-        ],
-        "explanation": "V2 (past) of hit: hit.",
-        "source": "verb-conjugations"
-      },
-      {
-        "id": "form-0-v3",
-        "section": "forms",
-        "verb": "hit",
-        "form": "v3",
-        "prompt": "hit → V3 (past participle)",
-        "answers": [
-          "hit"
-        ],
-        "explanation": "V3 (past participle) of hit: hit.",
-        "source": "verb-conjugations"
-      },
-      {
-        "id": "form-1-v1_3rd",
-        "section": "forms",
-        "verb": "lend",
-        "form": "v1_3rd",
-        "prompt": "lend → V1-s (he/she/it)",
-        "answers": [
-          "lends"
-        ],
-        "explanation": "V1-s (he/she/it) of lend: lends.",
-        "source": "verb-conjugations"
-      },
-      {
-        "id": "form-1-v1_ing",
-        "section": "forms",
-        "verb": "lend",
-        "form": "v1_ing",
-        "prompt": "lend → V-ing",
-        "answers": [
-          "lending"
-        ],
-        "explanation": "V-ing of lend: lending.",
-        "source": "verb-conjugations"
-      },
-      {
-        "id": "form-1-v2",
-        "section": "forms",
-        "verb": "lend",
-        "form": "v2",
-        "prompt": "lend → V2 (past)",
-        "answers": [
-          "lent"
-        ],
-        "explanation": "V2 (past) of lend: lent.",
-        "source": "verb-conjugations"
-      },
-      {
-        "id": "form-1-v3",
-        "section": "forms",
-        "verb": "lend",
-        "form": "v3",
-        "prompt": "lend → V3 (past participle)",
-        "answers": [
-          "lent"
-        ],
-        "explanation": "V3 (past participle) of lend: lent.",
-        "source": "verb-conjugations"
-      },
-      {
-        "id": "apply-0",
-        "section": "apply",
-        "prompt": "The ball ___ the window yesterday. (hit)",
-        "answers": [
-          "hit"
-        ],
-        "explanation": "The ball hit the window yesterday. (hit)",
-        "source": "weekly-quiz-applications",
-        "options": [
-          "hit",
-          "hits",
-          "hitting"
-        ]
-      },
-      {
-        "id": "apply-1",
-        "section": "apply",
-        "prompt": "Could you ___ me a pen? (lend)",
-        "answers": [
-          "lend"
-        ],
-        "explanation": "Could you lend me a pen? (lend)",
-        "source": "weekly-quiz-applications",
-        "options": [
-          "lends",
-          "lent",
-          "lend"
+          "fights",
+          "fought"
         ]
       },
       {

@@ -11,6 +11,7 @@ export const WEEKLY_VERB_APPLICATIONS: [string, string, string, string][] = [
   ['The smaller package ___ less than the large one. (cost)', 'costs', 'She has just ___ $50 on groceries. (spend)', 'spent'],
   ['Yesterday, I ___ a new phone. (buy)', 'bought', 'This shop ___ used furniture. (sell)', 'sells'],
   ['We have ___ at that restaurant since 2020. (eat)', 'eaten', 'I have ___ three cups of coffee since breakfast. (drink)', 'drunk'],
+  ['If we ___ carefully, we will find a solution. (think)', 'think', 'If she ___ the answer, she will tell us. (know)', 'knows'],
   ['Did you ___ the apartment yesterday? (see)', 'see', 'Where did you ___ the rental listing? (find)', 'find'],
   ['We have to ___ an apartment this week. (choose)', 'choose', 'The landlord doesn’t ___ tenants smoke inside. (let)', 'let'],
   ['I need to report that the window ___ yesterday. (break)', 'broke', 'Could you ___ the door open, please? (hold)', 'hold'],
@@ -33,5 +34,4 @@ export const WEEKLY_VERB_APPLICATIONS: [string, string, string, string][] = [
   ['We plan to ___ our new routine tomorrow. (begin)', 'begin', 'He is thinking about ___ smoking. (quit)', 'quitting'],
   ['Someone ___ my bike last year. (steal)', 'stole', 'The water has ___ overnight. (freeze)', 'frozen'],
   ['She has ___ the early bus all week. (catch)', 'caught', 'They ___ for better working conditions last year. (fight)', 'fought'],
-  ['The ball ___ the window yesterday. (hit)', 'hit', 'Could you ___ me a pen? (lend)', 'lend'],
 ];
