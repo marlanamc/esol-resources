@@ -116,25 +116,6 @@ for (const plan of GUIDED_VERB_QUIZ_PLAN) {
   // No topic in the name: from week 8 a quiz tests the week before, so the
   // week's topic would name the wrong grammar.
   const title = weekQuizTitle(week.number, bonusNumber(plan.quizNumber, week.number));
-  if (n === 8) {
-    // Fall Review + Class Party: an easy, low-stakes recap across the whole
-    // fall semester instead of new grammar/verb-form questions — this quiz
-    // lands on a party day, not a test day.
-    quizzes[plan.activityId] = {
-      type: 'weekly-quiz', version: 1, weekNumber: week.number, title,
-      focusVerbs: plan.verbs, estimatedMinutes: '5–10',
-      questions: [
-        ...buildVerbFormsTable(plan.verbs),
-        ...weeklyVocabData['dec-fall-review'].words.slice(0, 5).map((word: {term:string;def:string;ex:string}, i:number) => {
-          const words = weeklyVocabData['dec-fall-review'].words as {term:string}[];
-          const options = [word.term, words[(i+1)%6].term, words[(i+2)%6].term];
-          const rotate = i % options.length;
-          return { id: `recap-${i}`, section: 'vocabulary' as const, prompt: `Which word or phrase means “${word.def}”?`, options: [...options.slice(rotate), ...options.slice(0,rotate)], answers: [word.term], explanation: word.ex, source: 'vocab-dec-fall-review' };
-        }),
-      ],
-    };
-    continue;
-  }
   const questions: WeeklyQuizQuestion[] = buildVerbFormsTable(plan.verbs);
   const [p1, a1, p2, a2] = WEEKLY_VERB_APPLICATIONS[n - 1];
   [ [p1, a1], [p2, a2] ].forEach(([prompt, answer], i) => questions.push({ id: `apply-${i}`, section: 'apply', prompt, answers: [answer], explanation: prompt.replace('___', answer), source: 'weekly-quiz-applications' }));

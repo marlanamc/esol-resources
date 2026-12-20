@@ -1310,7 +1310,7 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
       {
         "id": "week-15b",
         "number": 15,
-        "title": "Fall Review + Class Party",
+        "title": "Fall Review",
         "goal": "I can use familiar fall grammar in a short personal story.",
         "items": [
           {
@@ -1377,27 +1377,10 @@ export const COURSE_MAP_UNITS: CourseUnitDef[] = [
             "title": "Fall Review: Six Useful Words and Phrases: Fill in the Blank"
           },
           {
-            "id": "verb-quiz-8",
-            "activityId": "verb-quiz-8",
-            "slot": "required",
-            "order": 7,
-            "wrappedGame": false,
-            "activityType": "quiz",
-            "title": "Week 15 Quiz"
-          },
-          {
-            "id": "class-party-december",
-            "slot": "extra",
-            "order": 8,
-            "wrappedGame": false,
-            "activityType": "speaking",
-            "title": "Class Party"
-          },
-          {
             "id": "all-verb-tenses-overview-review",
             "href": "/grammar-reader/all-verb-tenses-overview",
             "slot": "extra",
-            "order": 9,
+            "order": 7,
             "wrappedGame": false,
             "activityType": "guide",
             "title": "All Verb Tenses Overview",
