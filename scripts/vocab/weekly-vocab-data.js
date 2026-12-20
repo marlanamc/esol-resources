@@ -4878,6 +4878,9 @@ const weeklyVocabData = {
       "pos": "verb phrase",
       "def": "to buy a large amount of something at one time",
       "ex": "Is it cheaper to buy in bulk?",
+      "quizDistractors": [
+        "run out of"
+      ],
       "fillBlank": {
         "text": "Is it cheaper to _____? We could get one large bag instead of ten small packages.",
         "options": [
