@@ -29,6 +29,8 @@ export function resolveFinalProgressState(params: {
         statusValue = aggregatedProgress >= 100 ? "completed" : "in_progress";
     }
 
+    // Pronunciation labs never reach "completed"; the course map counts a lab as
+    // done from its `pronunciation-set:*` category instead (isMapActivityCompleted).
     if (isPronunciationPracticeActivity) {
         progressValue = 0;
         statusValue = "in_progress";
