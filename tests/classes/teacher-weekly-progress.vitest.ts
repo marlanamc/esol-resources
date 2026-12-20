@@ -135,4 +135,28 @@ describe("teacher weekly roster progress", () => {
             await getStudentCourseMapStatus({ id: "student" }, { now: sunday }),
         ).toBeNull();
     });
+
+    it("lists each week up to the current one with what is left, for the teacher week grid", async () => {
+        mocks.progress.mockResolvedValue({
+            a: { status: "completed", categoryData: null },
+            b: { status: "completed", categoryData: null },
+        });
+        const status = await getStudentCourseMapStatus(
+            { id: "student", role: "student" },
+            { now: monday },
+        );
+        expect(status?.weeks).toEqual([
+            { number: 1, title: "First week", done: 2, total: 2, left: [] },
+            { number: 2, title: "Second week", done: 0, total: 1, left: ["c"] },
+        ]);
+    });
+
+    it("leaves weeks after the current one out of the grid", async () => {
+        const status = await getStudentCourseMapStatus(
+            { id: "student", role: "student" },
+            { now: sunday },
+        );
+        expect(status?.weeks.map((w) => w.number)).toEqual([1]);
+        expect(status?.weeks[0].left).toEqual(["b"]);
+    });
 });

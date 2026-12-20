@@ -239,6 +239,44 @@ export interface StudentCourseMapStatus {
     overall: { done: number; total: number; percent: number };
     /** Count of visible weeks fully finished — persists once earned, regardless of which week is current. */
     completedWeeksCount: number;
+    /** Every visible week up to the current one, oldest first, for the teacher's week grid. */
+    weeks: StudentCourseMapWeek[];
+}
+
+export interface StudentCourseMapWeek {
+    number: number;
+    title: string;
+    done: number;
+    total: number;
+    /** Titles of the required items not done yet, in map order. */
+    left: string[];
+}
+
+/** Required-item progress for each visible week up to `throughWeek`, the same test the map uses. */
+export function summarizeCourseMapWeeks(
+    units: CourseMapUnit[],
+    guidedProgress: CourseMapProgressState,
+    throughWeek: number
+): StudentCourseMapWeek[] {
+    return units
+        .flatMap((unit) => unit.levels)
+        .filter((level) => level.levelNumber <= throughWeek)
+        .sort((a, b) => a.levelNumber - b.levelNumber)
+        .map((level) => {
+            const actionable = level.requiredActivities.filter(
+                (activity) => activity.status !== "planned" && isMapActivityActionable(activity)
+            );
+            const left = actionable
+                .filter((activity) => !isMapActivityCompleted(activity, guidedProgress))
+                .map((activity) => activity.title);
+            return {
+                number: level.levelNumber,
+                title: level.levelTitle,
+                done: actionable.length - left.length,
+                total: actionable.length,
+                left,
+            };
+        });
 }
 
 /**
@@ -272,6 +310,7 @@ export async function getStudentCourseMapStatus(
         weekComplete,
         overall: { done, total, percent },
         completedWeeksCount: countCompletedWeeks(snapshot.units, snapshot.guidedProgress),
+        weeks: summarizeCourseMapWeeks(snapshot.units, snapshot.guidedProgress, snapshot.weekNumber),
     };
 }
 

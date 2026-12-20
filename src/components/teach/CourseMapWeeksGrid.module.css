@@ -1,0 +1,150 @@
+.panel {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.header {
+    display: grid;
+    gap: 4px;
+}
+
+.legendDone {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    vertical-align: -4px;
+    background: var(--success-color);
+    color: var(--surface-elevated);
+}
+
+.scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+}
+
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+}
+
+.nameHead,
+.name {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 140px;
+    max-width: 180px;
+    padding: 6px 12px;
+    text-align: left;
+    background: var(--surface-elevated);
+    border-right: 1px solid var(--border-subtle);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nameHead {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-color-muted);
+}
+
+.name {
+    font-weight: 600;
+}
+
+.weekHead {
+    padding: 6px 4px;
+    text-align: center;
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    cursor: help;
+}
+
+.weekLabel {
+    display: block;
+    font-weight: 700;
+}
+
+.weekCount {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-color-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.cell {
+    padding: 3px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+tr:last-child > .cell,
+tr:last-child > .name {
+    border-bottom: none;
+}
+
+.box {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+    color: var(--text-color-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.box[data-state="done"] {
+    background: var(--success-color);
+    border-color: var(--success-color);
+    color: var(--surface-elevated);
+}
+
+.box[data-state="partial"] {
+    background: color-mix(in srgb, var(--success-color) 16%, transparent);
+    border-color: color-mix(in srgb, var(--success-color) 45%, transparent);
+    color: var(--text-color);
+}
+
+.box[aria-pressed="true"] {
+    outline: 3px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.box:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.empty {
+    color: var(--text-color-muted);
+}
+
+.detail {
+    display: grid;
+    gap: 4px;
+    min-height: 3rem;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+}
+
+.leftList {
+    margin: 4px 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: 0.875rem;
+}

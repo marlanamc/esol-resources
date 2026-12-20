@@ -11,6 +11,7 @@ import { ActivityLink } from "@/components/navigation/ActivityLink";
 import { FeatureToggleButton, AssignmentRequirementToggle } from "@/components/dashboard";
 import { ClassAnnouncementEditor } from "@/components/dashboard/ClassAnnouncementEditor";
 import { ClassRoster } from "@/components/teach/ClassRoster";
+import { CourseMapWeeksGrid } from "@/components/teach/CourseMapWeeksGrid";
 import { RosterStudentActions } from "@/components/teach/RosterStudentActions";
 import {
     Users, Pencil, ChevronRight, BookOpen, Plus,
@@ -146,6 +147,12 @@ export default async function TeachClassDetailPage({ params }: Props) {
                         ...student,
                         lastActivityDate: student.lastActivityDate?.toISOString() ?? null,
                         courseMap: courseMapStatusByStudentId.get(student.id) ?? null,
+                    }))} />
+
+                    <CourseMapWeeksGrid students={activeEnrollments.map(({ student }) => ({
+                        id: student.id,
+                        name: student.name || student.username,
+                        weeks: courseMapStatusByStudentId.get(student.id)?.weeks ?? [],
                     }))} />
 
                     {/* Past students — removed or graduated, restorable */}
