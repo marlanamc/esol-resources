@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { CourseMapUnit } from "@/lib/course-map";
 import {
     enrichCourseMapUnitsWithGrammarIdMap,
+    getCourseMapProgressActivityIds,
     buildCourseMapProgressState,
     getMapActivityProgressId,
     isMapActivityActionable,
@@ -229,7 +230,7 @@ it("counts a pronunciation lab done once a round is finished, though the server 
 it("every required pronunciation item on the map is a kind the map can mark done", () => {
     // Pronunciation labs never reach status "completed" (resolveFinalProgressState).
     // The map can only see a finished round from the Word Lab, Sound Path, or the
-    // sentence-listening / Which Word labs (pron-*), which save `pronunciation-set:*`.
+    // pron-* labs (minimal-pairs rounds, or `pronunciation-set:*` for sentence-listening / Which Word).
     // An -ed game or minimal-pairs game as a required item would make its week
     // impossible to finish, so it belongs in extra practice instead.
     const stuck = COURSE_MAP_UNITS.flatMap((unit) => unit.weeks.flatMap((week) =>
@@ -239,4 +240,23 @@ it("every required pronunciation item on the map is a kind the map can mark done
             .map((item) => `Week ${week.number}: ${item.title} (${item.activityId ?? item.href})`)
     ));
     expect(stuck).toEqual([]);
+});
+
+it("counts a Minimal Pair Lab done from one finished round, on the map copy or its library twin", () => {
+    const lab = { id: "b-v-minimal-pair", title: "B vs V Minimal Pair Lab", activityType: "pronunciation" as const, status: "available" as const, activityId: "pron-b-v-listening-map" };
+    // Real shape: rounds finished on the library copy before the map copy existed.
+    const libraryRound = { "pron-b-v-listening": { status: "in_progress", categoryData: { "b-v": { completed: false, accuracy: 90, attempts: 13 } } } };
+    expect(isMapActivityCompleted(lab, libraryRound)).toBe(true);
+    const mapRound = { "pron-b-v-listening-map": { status: "in_progress", categoryData: { "b-v": { completed: false, attempts: 1 } } } };
+    expect(isMapActivityCompleted(lab, mapRound)).toBe(true);
+    // A round of a different pair, or an opened-but-unfinished lab, is not this lab.
+    expect(isMapActivityCompleted(lab, { "pron-b-v-listening": { status: "in_progress", categoryData: { "r-l": { attempts: 3 } } } })).toBe(false);
+    expect(isMapActivityCompleted(lab, { "pron-b-v-listening-map": { status: "in_progress", categoryData: {} } })).toBe(false);
+});
+
+it("loads the library twin's progress for Course Map lab copies", () => {
+    const units = [{ ...mockUnits[0], levels: [{ ...mockUnits[0].levels[0], requiredActivities: [
+        { id: "lab", title: "Lab", activityType: "pronunciation" as const, status: "available" as const, activityId: "pron-b-v-listening-map" },
+    ] }] }];
+    expect(getCourseMapProgressActivityIds(units)).toEqual(expect.arrayContaining(["pron-b-v-listening-map", "pron-b-v-listening"]));
 });

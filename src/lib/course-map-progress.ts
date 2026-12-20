@@ -153,6 +153,8 @@ export function isMapActivityCompleted(
     const progressId = getMapActivityProgressId(activity);
     if (!progressId) return false;
 
+    if (hasFinishedMinimalPairRound(progressId, progress)) return true;
+
     const entry = resolveProgressEntry(progress, progressId);
     if (!entry) return false;
 
@@ -183,6 +185,37 @@ export function isMapActivityCompleted(
     if (hasFinishedPronunciationRound(entry.categoryData)) return true;
 
     return entry.status === "completed";
+}
+
+/** Minimal Pair Labs: `pron-<contrast>-listening` (library) and its `-map` copy. */
+const MINIMAL_PAIR_LAB_ID = /^pron-(.+)-listening(?:-map)?$/;
+
+/** The library twin of a Course Map lab copy; they share content, so a round on either counts. */
+function minimalPairLabTwinIds(progressId: string): string[] {
+    const contrast = progressId.match(MINIMAL_PAIR_LAB_ID)?.[1];
+    return contrast ? [`pron-${contrast}-listening`, `pron-${contrast}-listening-map`] : [];
+}
+
+/**
+ * The minimal-pairs game saves a finished round as `<contrast>: { attempts }`,
+ * with `completed` only after every contrast in the game is done, and the
+ * server holds the lab at "in_progress" anyway. One finished round of the
+ * lab's own contrast, on the map copy or the library copy, makes it done.
+ * (The map copies only arrived Dec 6 2026, so earlier rounds sit on the
+ * library rows.)
+ */
+function hasFinishedMinimalPairRound(
+    progressId: string,
+    progress: CourseMapProgressState | Record<string, string | null>
+): boolean {
+    const contrast = progressId.match(MINIMAL_PAIR_LAB_ID)?.[1];
+    if (!contrast) return false;
+    return minimalPairLabTwinIds(progressId).some((id) => {
+        const round = resolveProgressEntry(progress, id)?.categoryData?.[contrast] as
+            | { completed?: unknown; attempts?: unknown }
+            | undefined;
+        return round?.completed === true || (typeof round?.attempts === "number" && round.attempts > 0);
+    });
 }
 
 /** categoryData key prefix the pronunciation labs save a finished round under. */
@@ -321,6 +354,7 @@ export function getCourseMapProgressActivityIds(units: CourseMapUnit[]): string[
                 ])
                 .map(getMapActivityProgressId)
                 .filter((id): id is string => Boolean(id))
+                .flatMap((id) => [id, ...minimalPairLabTwinIds(id)])
         )
     );
 }
