@@ -3,8 +3,13 @@ import { getScheduledAnnouncement, SCHEDULED_ANNOUNCEMENTS } from "@/lib/schedul
 import { renderAnnouncementMarkdown } from "@/utils/announcementMarkdown";
 
 describe("scheduled homepage announcements", () => {
-  it("has one announcement per Thanksgiving packet day, each with its own id", () => {
-    const days = ["2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"];
+  it("has one announcement per packet day, each with its own id", () => {
+    const thanksgiving = ["2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30"];
+    const winterBreak = [
+      "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29",
+      "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04",
+    ];
+    const days = [...thanksgiving, ...winterBreak];
     expect(Object.keys(SCHEDULED_ANNOUNCEMENTS)).toEqual(days);
     const ids = Object.values(SCHEDULED_ANNOUNCEMENTS).map((a) => a.id);
     expect(new Set(ids).size).toBe(days.length);
@@ -29,8 +34,12 @@ describe("scheduled homepage announcements", () => {
 });
 
 describe("Google Classroom link for students who missed class", () => {
-  it("is a footnote on every day, not part of the main message", () => {
-    for (const { message, footnote } of Object.values(SCHEDULED_ANNOUNCEMENTS)) {
+  const thanksgivingDays = Object.entries(SCHEDULED_ANNOUNCEMENTS)
+    .filter(([day]) => day <= "2026-11-30")
+    .map(([, announcement]) => announcement);
+
+  it("is a footnote on every Thanksgiving day, not part of the main message", () => {
+    for (const { message, footnote } of thanksgivingDays) {
       expect(message).not.toContain("classroom.google.com");
       const html = renderAnnouncementMarkdown(footnote ?? "");
       expect(html).toContain("Missed class on Tuesday?");
@@ -38,5 +47,34 @@ describe("Google Classroom link for students who missed class", () => {
         '<a href="https://classroom.google.com/c/ODc4MTA5Mzc4NTU5/m/ODkyODk3NzcyNTQ3/details" target="_blank"'
       );
     }
+  });
+});
+
+describe("winter break packet announcements", () => {
+  it("starts Wed Dec 23 at midnight Eastern and ends after Mon Jan 4", () => {
+    expect(getScheduledAnnouncement(new Date("2026-12-23T04:59:00Z"))).toBeNull();
+    expect(getScheduledAnnouncement(new Date("2026-12-23T05:00:00Z"))?.id).toBe("scheduled:winter-break-day-1");
+    expect(getScheduledAnnouncement(new Date("2027-01-01T15:00:00Z"))?.id).toBe("scheduled:winter-break-day-10");
+    expect(getScheduledAnnouncement(new Date("2027-01-05T15:00:00Z"))).toBeNull();
+  });
+
+  it("links the Winter Break Packet on Google Classroom on every day, as a footnote", () => {
+    const winterBreakDays = Object.entries(SCHEDULED_ANNOUNCEMENTS)
+      .filter(([day]) => day >= "2026-12-23")
+      .map(([, announcement]) => announcement);
+    expect(winterBreakDays).toHaveLength(13);
+    for (const { message, footnote } of winterBreakDays) {
+      expect(message).not.toContain("classroom.google.com");
+      const html = renderAnnouncementMarkdown(footnote ?? "");
+      expect(html).toContain("Missed our last class?");
+      expect(html).toContain(
+        '<a href="https://classroom.google.com/c/ODc4MTA5Mzc4NTU5/m/ODg0MDIyOTcwNDU3/details" target="_blank"'
+      );
+    }
+  });
+
+  it("reminds students to bring the packet the day before class", () => {
+    const html = renderAnnouncementMarkdown(SCHEDULED_ANNOUNCEMENTS["2027-01-04"].message);
+    expect(html).toContain("<strong>Class is tomorrow. Bring your packet and get a goody bag!</strong>");
   });
 });
