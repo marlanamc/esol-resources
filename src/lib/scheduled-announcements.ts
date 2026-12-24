@@ -16,7 +16,12 @@ const WINTER_BREAK_PACKET_URL =
   "https://classroom.google.com/c/ODc4MTA5Mzc4NTU5/m/ODg0MDIyOTcwNDU3/details";
 const WINTER_BREAK_FOOTNOTE = `Missed our last class? [Get the Winter Break Packet on Google Classroom](${WINTER_BREAK_PACKET_URL})`;
 const CATCH_UP_DAY =
-  "⭐ **Winter break, catch-up day:** Missed a day? Finish it today. All done? Write the bonus postcard to Georgia.";
+  "**Catch-up day:** Missed a day? Finish it today. All done? Write the bonus postcard to me in Georgia.";
+/** Marlie's sign-off, on its own line at the end of each winter break message. */
+const WINTER_BREAK_SIGN_OFF = "*See you on January 5! Marlie* 🍑";
+function withSignOff(...paragraphs: string[]): string {
+  return [...paragraphs, WINTER_BREAK_SIGN_OFF].join("\n\n");
+}
 
 export interface ScheduledAnnouncement {
   id: string;
@@ -66,79 +71,110 @@ export const SCHEDULED_ANNOUNCEMENTS: Readonly<Record<string, ScheduledAnnouncem
   },
   // FY27 Winter Break Packet (Wed Dec 23 – Fri Jan 1, catch-up Sat Jan 2 – Mon Jan 4, due Tue Jan 5).
   // Source: FY27/worksheets/group-handouts/winter-break-packet
+  // Each day opens with a greeting from Marlie, then the packet activity, then her sign-off.
   "2026-12-23": {
     id: "scheduled:winter-break-day-1",
-    message:
-      "❄️ **Winter break, Day 1:** “My Break Plans” — *will, won’t, if*. What will you do on your break? Write 5 sentences.",
+    message: withSignOff(
+      "🎉 **Happy winter break, class!** I’m so proud of you this fall. 💛",
+      "**Today (Day 1):** “My Break Plans” — *will, won’t, if*. What will you do on your break? Write 5 sentences.",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2026-12-24": {
     id: "scheduled:winter-break-day-2",
-    message:
-      "❄️ **Winter break, Day 2:** “Holidays Here and There” — *-er than, more … than*. Compare a holiday here and in your country. Write 5 sentences.",
+    message: withSignOff(
+      "🎄 **Merry Christmas Eve, class!** I hope you have a cozy night with people you love. ✨🎁",
+      "**Today (Day 2):** “Holidays Here and There” — *-er than, more … than*. Compare a holiday here and in your country. Write 5 sentences.",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2026-12-25": {
     id: "scheduled:winter-break-day-3",
-    message:
-      "🎄 **Merry Christmas!**\n\n❄️ **Winter break, Day 3:** “Mandy’s First Snow” — read the story 2 times. Then answer the questions.",
+    message: withSignOff(
+      "🎄 **Merry Christmas, class!** Is it snowing where you are? ❄️⛄",
+      "**Today (Day 3):** “Mandy’s First Snow” — read the story 2 times. Then answer the questions.",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2026-12-26": {
     id: "scheduled:winter-break-day-4",
-    message:
-      "❄️ **Winter break, Day 4:** “Number Hunt” — read the receipt. Write the numbers in words.",
+    message: withSignOff(
+      "🛍️ **Good morning, class!** The stores have big sales today. Look at your receipts! 🧾",
+      "**Today (Day 4):** “Number Hunt” — read the receipt. Write the numbers in words.",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2026-12-27": {
     id: "scheduled:winter-break-day-5",
-    message:
-      "❄️ **Winter break, Day 5:** “Fix Kevin’s Texts” — fix the 6 mistakes. Then text Kevin back.",
+    message: withSignOff(
+      "☕ **Happy Sunday, class!** Kevin needs your help today. 📲",
+      "**Today (Day 5):** “Fix Kevin’s Texts” — fix the 6 mistakes. Then text Kevin back.",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2026-12-28": {
     id: "scheduled:winter-break-day-6",
-    message:
-      "❄️ **Winter break, Day 6:** “How Long? Interview” — ask someone 3 questions in English. Write their answers with *for* or *since*.",
+    message: withSignOff(
+      "👋 **Hi, class!** Today, talk to someone in English. You can do it! 💪",
+      "**Today (Day 6):** “How Long? Interview” — ask someone 3 questions. Write their answers with *for* or *since*.",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2026-12-29": {
     id: "scheduled:winter-break-day-7",
-    message:
-      "📱 **No class today, so play in the app!**\n\n❄️ **Winter break, Day 7:** Tap ☰ ➜ **Course Map** ➜ **Week 12** ➜ **Number Tower**. Play for 10 minutes.",
+    message: withSignOff(
+      "📱 **Hi, class! It’s Tuesday, but no class today.** Let’s play in the app! 🎮",
+      "**Today (Day 7):** Tap ☰ ➜ **Course Map** ➜ **Week 12** ➜ **Number Tower**. Play for 10 minutes.",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2026-12-30": {
     id: "scheduled:winter-break-day-8",
-    message:
-      "❄️ **Winter break, Day 8:** “A Winter Food I Love” — *V1, V1-s, V2*. Who made it? Who makes it now? Write 4 sentences.",
+    message: withSignOff(
+      "🍲 **Hello, class!** Today is all about food. Yum! 😋",
+      "**Today (Day 8):** “A Winter Food I Love” — *V1, V1-s, V2*. Who made it? Who makes it now? Write 4 sentences.",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2026-12-31": {
     id: "scheduled:winter-break-day-9",
-    message:
-      "🎉 **Happy New Year’s Eve!**\n\n❄️ **Winter break, Day 9:** “New Year Around the World” — scan the QR code and watch the video 2 times. Turn on captions (CC).",
+    message: withSignOff(
+      "🎉 **Happy New Year’s Eve, class!** Have fun tonight and stay safe. 🥳",
+      "**Today (Day 9):** “New Year Around the World” — scan the QR code and watch the video 2 times. Turn on captions (CC).",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2027-01-01": {
     id: "scheduled:winter-break-day-10",
-    message:
-      "🎉 **Happy New Year!**\n\n❄️ **Winter break, Day 10 (last day!):** “Hello, 2027!” — *will + because*. Write 3 goals for 2027.",
+    message: withSignOff(
+      "🎆 **Happy New Year, class! Welcome to 2027!** 🥂✨",
+      "**Today (Day 10, last day!):** “Hello, 2027!” — *will + because*. Write 3 goals for 2027.",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2027-01-02": {
     id: "scheduled:winter-break-catch-up-1",
-    message: CATCH_UP_DAY,
+    message: withSignOff(
+      "⭐ **Hi, class! You did 10 days. Great job!** 🌟",
+      CATCH_UP_DAY,
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2027-01-03": {
     id: "scheduled:winter-break-catch-up-2",
-    message: CATCH_UP_DAY,
+    message: withSignOff(
+      "⭐ **Happy Sunday, class!** Only 2 days until we see each other. 😊",
+      CATCH_UP_DAY,
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
   "2027-01-04": {
     id: "scheduled:winter-break-catch-up-3",
-    message: `${CATCH_UP_DAY}\n\n📄 **Class is tomorrow. Bring your packet and get a goody bag!**`,
+    message: withSignOff(
+      "⭐ **Hi, class! Our break is almost over.** 🎒",
+      CATCH_UP_DAY,
+      "📄 **Class is tomorrow. Bring your packet and get a goody bag!**",
+    ),
     footnote: WINTER_BREAK_FOOTNOTE,
   },
 };
