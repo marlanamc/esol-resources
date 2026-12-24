@@ -77,4 +77,14 @@ describe("winter break packet announcements", () => {
     const html = renderAnnouncementMarkdown(SCHEDULED_ANNOUNCEMENTS["2027-01-04"].message);
     expect(html).toContain("<strong>Class is tomorrow. Bring your packet and get a goody bag!</strong>");
   });
+
+  it("greets the class and signs off from Marlie every day", () => {
+    const christmasEve = renderAnnouncementMarkdown(SCHEDULED_ANNOUNCEMENTS["2026-12-24"].message);
+    expect(christmasEve).toContain("<strong>Merry Christmas Eve, class!</strong>");
+    for (const [day, { message }] of Object.entries(SCHEDULED_ANNOUNCEMENTS)) {
+      if (day < "2026-12-23") continue;
+      expect(message).toContain("class");
+      expect(renderAnnouncementMarkdown(message)).toContain("<em>See you on January 5! Marlie</em>");
+    }
+  });
 });
