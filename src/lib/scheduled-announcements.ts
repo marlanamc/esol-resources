@@ -91,7 +91,7 @@ export const SCHEDULED_ANNOUNCEMENTS: Readonly<Record<string, ScheduledAnnouncem
   "2026-12-25": {
     id: "scheduled:winter-break-day-3",
     message: withSignOff(
-      "🎄 **Merry Christmas, class!** Is it snowing where you are? ❄️⛄",
+      "🎄 **Merry Christmas, class!** Stay warm! ☕🧣",
       "**Today (Day 3):** “Mandy’s First Snow” — read the story 2 times. Then answer the questions.",
     ),
     footnote: WINTER_BREAK_FOOTNOTE,
