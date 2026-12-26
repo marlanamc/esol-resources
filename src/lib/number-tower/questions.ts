@@ -9,6 +9,7 @@ import {
   groupWithName,
   groupWords,
   numberToWords,
+  withCommas,
   ordinalSuffix,
   ordinalWords,
   priceWords,
@@ -71,6 +72,8 @@ interface BaseQuestion {
   speak?: string;
   /** Shown after answering: "3,450,000 = three million four hundred fifty thousand". */
   explain: string;
+  /** The right answer as shown on screen, when it differs from the checked text (commas). */
+  shownAnswer?: string;
 }
 
 export interface ChoiceQuestion extends BaseQuestion {
@@ -282,16 +285,22 @@ function pluralMistake(words: string): string | null {
   return replaced === words ? null : replaced;
 }
 
-function choiceOptions(right: string, wrong: string[], rng: Rng, mono: boolean): { options: ChoiceOption[]; answer: string } {
+function choiceOptions(
+  right: string,
+  wrong: string[],
+  rng: Rng,
+  mono: boolean,
+  show: (value: string) => string = (v) => v
+): { options: ChoiceOption[]; answer: string } {
   const unique = [...new Set(wrong.filter((w) => w !== right))];
   const all = shuffle([right, ...unique.slice(0, 3)], rng);
-  return { options: all.map((label) => ({ value: label, label, mono })), answer: right };
+  return { options: all.map((value) => ({ value, label: show(value), mono })), answer: right };
 }
 
 // ---------------------------------------------------------------- number-floor questions
 
 function numberExplain(n: number): string {
-  return `${formatNumber(n)} = ${numberToWords(n)}`;
+  return `${formatNumber(n)} = ${withCommas(numberToWords(n))}`;
 }
 
 function listenNumber(floor: NumberFloor, n: number, rng: Rng, range: [number, number]): ChoiceQuestion {
@@ -324,7 +333,7 @@ function readNumber(floor: NumberFloor, n: number, rng: Rng, range: [number, num
     display: { kind: "number", n, labels: false },
     speak: right,
     explain: numberExplain(n),
-    ...choiceOptions(right, wrong, rng, false),
+    ...choiceOptions(right, wrong, rng, false, withCommas),
   };
 }
 
@@ -352,7 +361,7 @@ function tilesFor(id: string, floorId: string, answerWords: string, display: Dis
 }
 
 function tilesNumber(floor: NumberFloor, n: number, rng: Rng, range: [number, number]): TilesQuestion {
-  return tilesFor(
+  const q = tilesFor(
     `${floor.id}:tiles:${n}`,
     floor.id,
     numberToWords(n),
@@ -362,6 +371,7 @@ function tilesNumber(floor: NumberFloor, n: number, rng: Rng, range: [number, nu
     numberDistractors(n, 2, rng, range).map(numberToWords),
     rng
   );
+  return { ...q, shownAnswer: withCommas(numberToWords(n)) };
 }
 
 const NAME_OPTIONS = ["hundred", "thousand", "million", "billion", "trillion"];
@@ -398,7 +408,7 @@ function bigger(floor: NumberFloor, n: number, rng: Rng, range: [number, number]
     prompt: "Read both. Which number is bigger?",
     display: { kind: "none" },
     explain: `${formatNumber(big)} is bigger than ${formatNumber(small)}.`,
-    ...choiceOptions(numberToWords(big), [numberToWords(small)], rng, false),
+    ...choiceOptions(numberToWords(big), [numberToWords(small)], rng, false, withCommas),
   };
 }
 
@@ -413,7 +423,7 @@ function writeGroup(floor: NumberFloor, n: number, rng: Rng): WriteQuestion | nu
     .slice(0, i)
     .filter((x) => x.value > 0)
     .map(groupWithName)
-    .join(" ");
+    .join(", ");
   return {
     kind: "write",
     id: `${floor.id}:write-group:${n}:${i}`,
@@ -443,6 +453,7 @@ function writeWords(floor: NumberFloor, n: number): WriteQuestion {
     explain: numberExplain(n),
     check: "words",
     accepted: [numberToWords(n)],
+    shownAnswer: withCommas(numberToWords(n)),
     label: "In words",
     inputMode: "text",
   };
@@ -455,7 +466,7 @@ function writeDigits(floor: NumberFloor, n: number): WriteQuestion {
     type: "write-digits",
     floorId: floor.id,
     prompt: "Write this number with digits.",
-    display: { kind: "words", text: numberToWords(n) },
+    display: { kind: "words", text: withCommas(numberToWords(n)) },
     speak: numberToWords(n),
     explain: numberExplain(n),
     check: "digits",
@@ -598,7 +609,7 @@ function teenRead(floor: NumberFloor, rng: Rng): ChoiceQuestion {
     display: { kind: "number", n, labels: false },
     speak: numberToWords(n),
     explain: numberExplain(n),
-    options: shuffle([n, other], rng).map((x) => ({ value: numberToWords(x), label: numberToWords(x) })),
+    options: shuffle([n, other], rng).map((x) => ({ value: numberToWords(x), label: withCommas(numberToWords(x)) })),
     answer: numberToWords(n),
   };
 }
@@ -626,7 +637,7 @@ function priceListen(floor: NumberFloor, rng: Rng): ChoiceQuestion {
     prompt: "How much is it?",
     display: { kind: "hidden" },
     speak: priceWords(c)[0]!,
-    explain: `${formatPrice(c)} = ${priceWords(c)[0]}`,
+    explain: `${formatPrice(c)} = ${withCommas(priceWords(c)[0]!)}`,
     ...choiceOptions(formatPrice(c), wrong, rng, true),
   };
 }
@@ -648,8 +659,8 @@ function priceRead(floor: NumberFloor, rng: Rng): ChoiceQuestion {
     prompt: "How do you say this price?",
     display: { kind: "flaps", text: formatPrice(c) },
     speak: right,
-    explain: `${formatPrice(c)} = ${priceWords(c).join(" or ")}`,
-    ...choiceOptions(right, wrong, rng, false),
+    explain: `${formatPrice(c)} = ${priceWords(c).map(withCommas).join(" or ")}`,
+    ...choiceOptions(right, wrong, rng, false, withCommas),
   };
 }
 
@@ -678,9 +689,10 @@ function priceWrite(floor: NumberFloor, rng: Rng): WriteQuestion {
     prompt: "Write the price in words.",
     display: { kind: "flaps", text: formatPrice(c) },
     speak: priceWords(c)[0],
-    explain: `${formatPrice(c)} = ${priceWords(c).join(" or ")}`,
+    explain: `${formatPrice(c)} = ${priceWords(c).map(withCommas).join(" or ")}`,
     check: "words",
     accepted: priceWords(c),
+    shownAnswer: withCommas(priceWords(c)[0]!),
     label: "In words (dollars and cents)",
     inputMode: "text",
   };
@@ -694,9 +706,9 @@ function priceDigits(floor: NumberFloor, rng: Rng): WriteQuestion {
     type: "write-digits",
     floorId: floor.id,
     prompt: "Write this price with digits.",
-    display: { kind: "words", text: priceWords(c)[0]! },
+    display: { kind: "words", text: withCommas(priceWords(c)[0]!) },
     speak: priceWords(c)[0],
-    explain: `${priceWords(c)[0]} = ${formatPrice(c)}`,
+    explain: `${withCommas(priceWords(c)[0]!)} = ${formatPrice(c)}`,
     check: "digits",
     accepted: [formatPrice(c), (c / 100).toFixed(2)],
     label: "Like this: $4.99",
@@ -1103,7 +1115,8 @@ export function numberTowerAudioPath(text: string): string {
 
 /** The right answer as one string, for "Look again" on the results screen. */
 export function correctText(q: NumberQuestion): string {
-  if (q.kind === "choice") return q.answer;
+  if (q.shownAnswer) return q.shownAnswer;
+  if (q.kind === "choice") return q.options.find((o) => o.value === q.answer)?.label ?? q.answer;
   if (q.kind === "tiles") return q.answer.join(" ");
   return q.accepted[0]!;
 }

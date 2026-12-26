@@ -23,6 +23,7 @@ import {
   ordinalWords,
   priceWords,
   splitGroups,
+  withCommas,
   yearWords,
 } from "@/lib/number-tower/words";
 import { resolveActivityGameUi } from "@/lib/gamification/activity-points";
@@ -72,6 +73,45 @@ describe("number words", () => {
     expect(ordinalWords(22)).toBe("twenty-second");
     expect(ordinalWords(30)).toBe("thirtieth");
     expect([1, 2, 3, 11, 12, 13, 21, 22, 23].map(ordinalSuffix)).toEqual(["1st", "2nd", "3rd", "11th", "12th", "13th", "21st", "22nd", "23rd"]);
+  });
+});
+
+describe("commas in long number words", () => {
+  it("puts a comma after billion, million and thousand when more words follow", () => {
+    expect(withCommas(numberToWords(2_000_700_000))).toBe("two billion, seven hundred thousand");
+    expect(withCommas(numberToWords(3_450_000))).toBe("three million, four hundred fifty thousand");
+    expect(withCommas(numberToWords(1_000_005))).toBe("one million, five");
+    expect(withCommas(numberToWords(7_000_000))).toBe("seven million");
+    expect(withCommas(numberToWords(705))).toBe("seven hundred five");
+    expect(withCommas("one thousand two hundred fifty dollars")).toBe("one thousand, two hundred fifty dollars");
+    expect(withCommas("five thousand dollars and ten cents")).toBe("five thousand dollars and ten cents");
+  });
+
+  it("students can still type the words with or without commas", () => {
+    const accepted = [numberToWords(2_000_700_000)];
+    expect(checkWords("two billion seven hundred thousand", accepted).result).toBe("correct");
+    expect(checkWords("two billion, seven hundred thousand", accepted).result).toBe("correct");
+  });
+
+  it("shows commas on screen but keeps the spoken text and the checked answers the same", () => {
+    const familyComma = /(thousand|million|billion|trillion),/;
+    let shownWithComma = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const floor of NUMBER_FLOORS) {
+        for (const q of buildFloorRound(floor, { rng: seeded(seed) })) {
+          if (q.speak) expect(q.speak).not.toMatch(familyComma);
+          if (q.kind === "choice") {
+            expect(q.answer).not.toMatch(familyComma);
+            for (const o of q.options) expect(o.value).not.toMatch(familyComma);
+          }
+          if (q.kind === "tiles") for (const t of q.answer) expect(t).not.toMatch(/,/);
+          if (q.kind === "write") for (const a of q.accepted) expect(a).not.toMatch(familyComma);
+          if (familyComma.test(correctText(q))) shownWithComma++;
+          if (q.display.kind === "words" && familyComma.test(q.display.text)) shownWithComma++;
+        }
+      }
+    }
+    expect(shownWithComma).toBeGreaterThan(0);
   });
 });
 

@@ -70,6 +70,16 @@ export function numberToWords(n: number): string {
     .join(" ");
 }
 
+/**
+ * Words for the screen, with a comma after each big family name:
+ * "two billion, seven hundred thousand". Only for showing words. Keep
+ * numberToWords for speech and checking, because the audio clips and the
+ * accepted answers use the exact text without commas.
+ */
+export function withCommas(words: string): string {
+  return words.replace(/\b(thousand|million|billion|trillion) (?!(?:dollars?|cents?|and)\b)(?=[a-z])/g, "$1, ");
+}
+
 /** The words for one group with its name: "four hundred fifty thousand". */
 export function groupWithName(group: NumberGroup): string {
   return group.family === "ones" ? groupWords(group.value) : `${groupWords(group.value)} ${group.family}`;
