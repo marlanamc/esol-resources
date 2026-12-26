@@ -69,6 +69,8 @@ export interface PathConfig<W extends string> {
   finalId: string;
   /** Key under `badges` set the first time the final is passed. */
   badgeKey: string;
+  /** This game's own pass marks, where they differ from PASS_ACCURACY. */
+  passAccuracy?: Partial<Record<PathRoundMode, number>>;
 }
 
 export function emptyStep(): PathStepProgress {
@@ -137,10 +139,14 @@ export function toServerRoundMode(mode: PathRoundMode): ServerRoundMode {
   return mode === "checkpoint" ? "review" : mode;
 }
 
-/** Server-side pass check, using the server's round mode names. */
-export function isServerRoundPassed(roundMode: ServerRoundMode, accuracy: number): boolean {
+/** Server-side pass check, using the server's round mode names and the game's own pass marks, if any. */
+export function isServerRoundPassed(
+  roundMode: ServerRoundMode,
+  accuracy: number,
+  passAccuracy?: Partial<Record<PathRoundMode, number>>
+): boolean {
   const mode: PathRoundMode = roundMode === "review" ? "checkpoint" : roundMode;
-  return accuracy >= PASS_ACCURACY[mode];
+  return accuracy >= (passAccuracy?.[mode] ?? PASS_ACCURACY[mode]);
 }
 
 /** Points for one finished round: same scale as the other pattern games. */
@@ -151,6 +157,7 @@ export function calculatePathRoundPoints(roundExercisesCompleted: number, passed
 
 export function createPathEngine<W extends string>(config: PathConfig<W>) {
   const { worlds, levels, finalId, badgeKey } = config;
+  const passMark = (mode: PathRoundMode) => config.passAccuracy?.[mode] ?? PASS_ACCURACY[mode];
   const worldLevels = (world: W) => levels.filter((l) => l.world === world);
 
   /** World 1 is open. Each later world opens when the previous checkpoint is passed. */
@@ -224,7 +231,7 @@ export function createPathEngine<W extends string>(config: PathConfig<W>) {
     const total = answers.length;
     const correct = answers.filter((a) => a.correct).length;
     const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
-    const passed = total > 0 && accuracy >= PASS_ACCURACY[mode];
+    const passed = total > 0 && accuracy >= passMark(mode);
 
     const before = getStep(progress, stepId);
     const seen = answers.map((a) => a.questionId);

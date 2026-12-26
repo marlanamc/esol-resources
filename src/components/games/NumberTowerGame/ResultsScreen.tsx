@@ -21,6 +21,10 @@ interface ResultsScreenProps {
   onPrimary: () => void;
   onAgain: () => void;
   onMap: () => void;
+  /** This round was a warm-up: practice, with no pass or fail. */
+  warmUp?: boolean;
+  /** Offered after a missed floor round: practice before trying again. */
+  onWarmUp?: () => void;
 }
 
 function MissedDisplay({ q }: { q: NumberQuestion }) {
@@ -43,11 +47,25 @@ export function ResultsScreen({
   onPrimary,
   onAgain,
   onMap,
+  warmUp = false,
+  onWarmUp,
 }: ResultsScreenProps) {
   const mode: NumberTowerMode = result.mode === 'final' ? 'final' : 'round1';
   const needed = neededToPass(result.total, mode);
-  const heading = result.earnedBadge ? 'Number Master!' : result.passed ? (mode === 'final' ? 'Rooftop cleared!' : 'Floor cleared!') : 'Almost there';
-  const sub = result.passed ? '' : `You need ${needed} of ${result.total}. Try again: you will get new numbers.`;
+  const heading = warmUp
+    ? 'Warm-up done'
+    : result.earnedBadge
+      ? 'Number Master!'
+      : result.passed
+        ? mode === 'final'
+          ? 'Rooftop cleared!'
+          : 'Floor cleared!'
+        : 'Almost there';
+  const sub = warmUp
+    ? 'That was practice. Now try the floor round.'
+    : result.passed
+      ? ''
+      : `You need ${needed} of ${result.total}. Try again: you will get new numbers.`;
 
   const writingIdx = questions.map((q, i) => (isWriting(q) ? i : -1)).filter((i) => i >= 0);
   const tapIdx = questions.map((q, i) => (isWriting(q) ? -1 : i)).filter((i) => i >= 0);
@@ -84,21 +102,23 @@ export function ResultsScreen({
       </header>
 
       <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-4 px-4 pt-5 sm:px-8">
-        <div className="grid grid-cols-2 gap-3">
+        <div className={`grid gap-3 ${writingIdx.length > 0 ? 'grid-cols-2' : 'grid-cols-1'}`}>
           <div className={`${CARD} flex flex-col gap-0.5 rounded-2xl! px-4 py-3`}>
             <span className={`text-sm ${MUTED}`}>Tap questions</span>
             <span className="text-2xl font-bold">
               {count(tapIdx)} of {tapIdx.length}
             </span>
           </div>
-          <div className={`${CARD} flex flex-col gap-0.5 rounded-2xl! px-4 py-3`}>
-            <span className={`flex items-center gap-1.5 text-sm ${MUTED}`}>
-              <PenLine size={14} aria-hidden="true" /> Writing
-            </span>
-            <span className="text-2xl font-bold">
-              {count(writingIdx)} of {writingIdx.length}
-            </span>
-          </div>
+          {writingIdx.length > 0 ? (
+            <div className={`${CARD} flex flex-col gap-0.5 rounded-2xl! px-4 py-3`}>
+              <span className={`flex items-center gap-1.5 text-sm ${MUTED}`}>
+                <PenLine size={14} aria-hidden="true" /> Writing
+              </span>
+              <span className="text-2xl font-bold">
+                {count(writingIdx)} of {writingIdx.length}
+              </span>
+            </div>
+          ) : null}
         </div>
 
         {missed.length > 0 ? (
@@ -134,7 +154,12 @@ export function ResultsScreen({
           <div className="flex gap-3">
             {primaryIsClimb ? (
               <button type="button" onClick={onAgain} className={`${INK_BUTTON} h-12 flex-1 text-base`}>
-                Play again
+                {warmUp ? 'Warm up again' : 'Play again'}
+              </button>
+            ) : null}
+            {onWarmUp ? (
+              <button type="button" onClick={onWarmUp} className={`${INK_BUTTON} h-12 flex-1 text-base`}>
+                Warm up first
               </button>
             ) : null}
             <button type="button" onClick={onMap} className={`${INK_BUTTON} h-12 flex-1 text-base`}>

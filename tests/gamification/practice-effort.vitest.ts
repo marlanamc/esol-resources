@@ -86,9 +86,20 @@ describe('Number Tower rounds', () => {
   const tower = (extra: Record<string, unknown>) =>
     award('number-tower', { shouldAwardGroupRoundPoints: true, groupId: 'millions', roundExercisesCompleted: 8, ...extra });
 
-  it('passes a floor at 6 of 8 and gives effort credit below that', async () => {
+  it('passes a floor at 5 of 8 and gives effort credit below that', async () => {
     expect(await tower({ roundMode: 'round1', roundAccuracy: 75 })).toBe(5);
-    expect(await tower({ roundMode: 'round1', roundAccuracy: 63 })).toBe(3);
+    expect(await tower({ roundMode: 'round1', roundAccuracy: 63 })).toBe(5);
+    expect(await tower({ roundMode: 'round1', roundAccuracy: 50 })).toBe(3);
+  });
+
+  it('gives a warm-up effort points every time, never pass points', async () => {
+    expect(await tower({ groupId: 'warmup-millions', roundMode: 'round1', roundAccuracy: 100, roundExercisesCompleted: 4 })).toBe(3);
+    expect(await tower({ groupId: 'warmup-millions', roundMode: 'round1', roundAccuracy: 25, roundExercisesCompleted: 4 })).toBe(3);
+  });
+
+  it('passes Number Master at 9 of 12', async () => {
+    expect(await tower({ groupId: 'number-master', roundMode: 'final', roundAccuracy: 75, roundExercisesCompleted: 12 })).toBe(5);
+    expect(await tower({ groupId: 'number-master', roundMode: 'final', roundAccuracy: 67, roundExercisesCompleted: 12 })).toBe(3);
   });
 
   it('gives its own Number Master bonus, deduped forever', async () => {

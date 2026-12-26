@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { emptyProgress } from "@/lib/pattern-path/engine";
 import { MAP_GOAL_FLOOR_IDS, NUMBER_FLOORS, NUMBER_TOWER_FINAL_ID } from "@/lib/number-tower/floors";
-import { getSummary, getUpNext, isMapGoalMet, neededToPass, processRound } from "@/lib/number-tower/progress";
+import { getSummary, getUpNext, isMapGoalMet, neededToPass, processRound, warmUpStepId } from "@/lib/number-tower/progress";
+import { normalizeProgress } from "@/lib/pattern-path/engine";
 import {
   FINAL_ROUND_SIZE,
+  WARM_UP_SIZE,
   buildFinalRound,
   buildFloorRound,
+  buildWarmUpRound,
   correctText,
   isWriting,
   numberDistractors,
@@ -181,13 +184,17 @@ describe("progress: nothing is locked", () => {
     expect(getUpNext(progress)).toEqual({ kind: "floor", floorId: "zero-to-99" });
   });
 
-  it("passes at 6 of 8 (5 of 6 checks), and the map item needs millions, billions and trillions", () => {
-    expect(neededToPass(8, "round1")).toBe(6);
-    expect(neededToPass(6, "round1")).toBe(5);
-    expect(neededToPass(12, "final")).toBe(10);
-    const answers = (right: number) => Array.from({ length: 8 }, (_, i) => ({ questionId: `q${i}`, correct: i < right }));
-    expect(processRound(emptyProgress(), "millions", "round1", answers(6)).passed).toBe(true);
-    expect(processRound(emptyProgress(), "millions", "round1", answers(5)).passed).toBe(false);
+  it("passes at 5 of 8 (4 of 6 checks, 9 of 12 rooftop), and the map item needs millions, billions and trillions", () => {
+    expect(neededToPass(8, "round1")).toBe(5);
+    expect(neededToPass(6, "round1")).toBe(4);
+    expect(neededToPass(12, "final")).toBe(9);
+    const answers = (right: number, total = 8) => Array.from({ length: total }, (_, i) => ({ questionId: `q${i}`, correct: i < right }));
+    expect(processRound(emptyProgress(), "millions", "round1", answers(5)).passed).toBe(true);
+    expect(processRound(emptyProgress(), "millions", "round1", answers(4)).passed).toBe(false);
+    expect(processRound(emptyProgress(), "checks", "round1", answers(4, 6)).passed).toBe(true);
+    expect(processRound(emptyProgress(), "checks", "round1", answers(3, 6)).passed).toBe(false);
+    expect(processRound(emptyProgress(), NUMBER_TOWER_FINAL_ID, "final", answers(9, 12)).passed).toBe(true);
+    expect(processRound(emptyProgress(), NUMBER_TOWER_FINAL_ID, "final", answers(8, 12)).passed).toBe(false);
 
     let progress = emptyProgress();
     for (const id of MAP_GOAL_FLOOR_IDS) {
@@ -197,20 +204,77 @@ describe("progress: nothing is locked", () => {
     expect(isMapGoalMet(progress)).toBe(true);
   });
 
+  it("keeps every saved floor and badge from before the change", () => {
+    // Progress saved under the old 6-of-8 mark, as the server stores it.
+    const saved = JSON.stringify({
+      steps: {
+        "zero-to-99": { passed: true, mastered: false, attempts: 3, bestAccuracy: 88, recentIds: ["a"] },
+        millions: { passed: true, mastered: false, attempts: 5, bestAccuracy: 75, recentIds: [] },
+        billions: { passed: false, mastered: false, attempts: 4, bestAccuracy: 50, recentIds: [] },
+        "number-master": { passed: true, mastered: false, attempts: 1, bestAccuracy: 83, recentIds: [] },
+      },
+      badges: { numberMaster: true },
+    });
+    const before = normalizeProgress(saved);
+    expect(getSummary(before).passed).toBe(2);
+    // A missed round never takes a passed floor away.
+    const missed = processRound(before, "millions", "round1", Array.from({ length: 8 }, (_, i) => ({ questionId: `m${i}`, correct: false })));
+    expect(missed.progress.steps.millions!.passed).toBe(true);
+    expect(missed.progress.steps.millions!.attempts).toBe(6);
+    expect(missed.progress.badges.numberMaster).toBe(true);
+    expect(getSummary(missed.progress)).toEqual(getSummary(before));
+  });
+
   it("routes the activity to the Number Tower game", () => {
     expect(resolveActivityGameUi({ ui: "number-tower", content: JSON.stringify({ type: "number-tower" }) })).toBe("number-tower");
     expect(resolveActivityGameUi({ ui: null, content: JSON.stringify({ type: "number-tower" }) })).toBe("number-tower");
   });
 });
 
+describe("warm-ups", () => {
+  for (const floor of NUMBER_FLOORS) {
+    it(`${floor.id}: ${WARM_UP_SIZE} tap questions, no writing`, () => {
+      for (let seed = 1; seed <= 25; seed++) {
+        const round = buildWarmUpRound(floor, { rng: seeded(seed) });
+        expect(round).toHaveLength(WARM_UP_SIZE);
+        expect(round.some(isWriting)).toBe(false);
+        expect(new Set(round.map((q) => q.id)).size).toBe(round.length);
+      }
+    });
+  }
+
+  it("never counts as a floor, never changes the map, and never takes a passed floor away", () => {
+    const millions = NUMBER_FLOORS.find((f) => f.id === "millions")!;
+    let progress = emptyProgress();
+    for (let i = 0; i < 3; i++) {
+      progress = processRound(progress, warmUpStepId(millions.id), "round1", passAll(buildWarmUpRound(millions, { rng: seeded(i + 1) }))).progress;
+    }
+    expect(getSummary(progress)).toEqual(getSummary(emptyProgress()));
+    expect(getUpNext(progress)).toEqual({ kind: "floor", floorId: "zero-to-99" });
+    expect(isMapGoalMet(progress)).toBe(false);
+    expect(progress.steps[warmUpStepId(millions.id)]!.attempts).toBe(3);
+
+    // Warm-ups round-trip through the saved shape alongside real floors.
+    const withFloor = processRound(progress, millions.id, "round1", passAll(buildFloorRound(millions, { rng: seeded(9) }))).progress;
+    const reloaded = normalizeProgress(JSON.stringify(withFloor));
+    expect(reloaded.steps.millions!.passed).toBe(true);
+    expect(reloaded.steps[warmUpStepId(millions.id)]!.attempts).toBe(3);
+    expect(getSummary(reloaded).passed).toBe(1);
+  });
+});
+
 describe("Number Tower recorded audio", () => {
   it("every spoken line in any round has a recorded clip on the list", async () => {
-    const { allSpokenTexts, buildFloorRound, buildFinalRound } = await import("@/lib/number-tower/questions");
+    const { allSpokenTexts, buildFloorRound, buildFinalRound, buildWarmUpRound } = await import("@/lib/number-tower/questions");
     const { NUMBER_FLOORS } = await import("@/lib/number-tower/floors");
     const recorded = new Set(allSpokenTexts());
     const missing = new Set<string>();
     for (let i = 0; i < 300; i++) {
-      const rounds = [...NUMBER_FLOORS.map((floor) => buildFloorRound(floor)), buildFinalRound()];
+      const rounds = [
+        ...NUMBER_FLOORS.map((floor) => buildFloorRound(floor)),
+        ...NUMBER_FLOORS.map((floor) => buildWarmUpRound(floor)),
+        buildFinalRound(),
+      ];
       for (const q of rounds.flat()) if (q.speak && !recorded.has(q.speak)) missing.add(q.speak);
     }
     expect([...missing]).toEqual([]);

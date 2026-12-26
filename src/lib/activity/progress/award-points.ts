@@ -3,7 +3,8 @@ import { getActivityPoints, getSentenceBuilderPoints, getVocabularyTypePoints, P
 import { calculateGroupPoints as calculateGIGroupPoints } from "@/lib/verbs/gerund-infinitive-progress";
 import { calculateGroupPoints as calculateVerbGroupPoints } from "@/lib/verbs/irregular-progress";
 import { applyAwardChain } from "@/lib/gamification/award-chain";
-import { calculatePathRoundPoints, isServerRoundPassed } from "@/lib/pattern-path/engine";
+import { calculatePathRoundPoints, isServerRoundPassed, type PathRoundMode } from "@/lib/pattern-path/engine";
+import { NUMBER_TOWER_PASS_ACCURACY, isWarmUpStepId } from "@/lib/number-tower/progress";
 import { logger } from "@/lib/shared/logger";
 import { isVocabProgressType } from "@/lib/activity/progress/shared";
 
@@ -33,11 +34,27 @@ export interface AwardProgressPointsInput {
     sanitizedAccuracy?: number;
 }
 
+type PathGame = {
+    label: string;
+    bonusLabel: string;
+    bonus: number;
+    /** The game's own pass marks, where they differ from the shared ones. */
+    passAccuracy?: Partial<Record<PathRoundMode, number>>;
+    /** Practice rounds (by group id) that always earn effort points and never pass bonuses. */
+    isWarmUp?: (groupId: string) => boolean;
+};
+
 /** The path games share round rules; each has its own label and final bonus. */
-const PATH_GAMES: Record<string, { label: string; bonusLabel: string; bonus: number }> = {
+const PATH_GAMES: Record<string, PathGame> = {
     "tense-path": { label: "Tense Path", bonusLabel: "Tense Master bonus", bonus: POINTS.TENSE_PATH_FINAL_BONUS },
     "sound-path": { label: "Sound Path", bonusLabel: "Sound Master bonus", bonus: POINTS.SOUND_PATH_FINAL_BONUS },
-    "number-tower": { label: "Number Tower", bonusLabel: "Number Master bonus", bonus: POINTS.NUMBER_TOWER_FINAL_BONUS },
+    "number-tower": {
+        label: "Number Tower",
+        bonusLabel: "Number Master bonus",
+        bonus: POINTS.NUMBER_TOWER_FINAL_BONUS,
+        passAccuracy: NUMBER_TOWER_PASS_ACCURACY,
+        isWarmUp: isWarmUpStepId,
+    },
 };
 
 /**
@@ -156,10 +173,12 @@ export async function awardProgressActivityPoints(
         const pathGame = PATH_GAMES[activityGameUi];
         if (pathGame) {
             const serverMode = roundMode === "round2" || roundMode === "review" || roundMode === "final" ? roundMode : "round1";
-            const pathPassed = isServerRoundPassed(serverMode, sanitizedRoundAccuracy);
+            const isWarmUp = typeof groupId === "string" && pathGame.isWarmUp?.(groupId) === true;
+            // A warm-up is practice: effort points every time, never the pass points or the final bonus.
+            const pathPassed = !isWarmUp && isServerRoundPassed(serverMode, sanitizedRoundAccuracy, pathGame.passAccuracy);
             points = calculatePathRoundPoints(sanitizedRoundExercises, pathPassed);
             activityTypeLabel = pathGame.label;
-            if (serverMode === "final" && pathPassed && activity) {
+            if (serverMode === "final" && pathPassed && !isWarmUp && activity) {
                 await awardPathFinalBonus(input, activity.title, pathGame);
             }
         } else if (activityGameUi === "parts-of-speech") {

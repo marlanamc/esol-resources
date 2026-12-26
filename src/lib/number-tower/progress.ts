@@ -1,5 +1,4 @@
 import {
-  PASS_ACCURACY,
   createPathEngine,
   getStep,
   type PathProgress,
@@ -18,14 +17,35 @@ export const NUMBER_MASTER_BADGE = "numberMaster";
 
 export type NumberTowerUpNext = { kind: "floor"; floorId: string } | { kind: "final" } | { kind: "done" };
 
-/** Floors use the Round 1 pass mark (6 of 8); Number Master uses the final's. */
+/** Floors use the Round 1 pass mark; Number Master uses the final's. */
 export type NumberTowerMode = Extract<PathRoundMode, "round1" | "final">;
+
+/**
+ * Number Tower's own pass marks, gentler than the other path games (Dec 2026,
+ * after students found it too hard): 5 of 8 or 4 of 6 on a floor, 9 of 12 on
+ * Number Master. Passing is never undone, so lowering these keeps every
+ * student's passed floors. The server uses the same marks for points.
+ */
+export const NUMBER_TOWER_PASS_ACCURACY: Record<NumberTowerMode, number> = {
+  round1: 60,
+  final: 75,
+};
+
+/**
+ * Warm-ups: short tap-only practice before a floor's round. Each is saved under
+ * its own step id, so it never counts as a floor, never changes the summary,
+ * the map or "up next", and keeps its own recent questions.
+ */
+export const WARM_UP_PREFIX = "warmup-";
+export const warmUpStepId = (floorId: string) => `${WARM_UP_PREFIX}${floorId}`;
+export const isWarmUpStepId = (stepId: string) => stepId.startsWith(WARM_UP_PREFIX);
 
 const engine = createPathEngine<"tower">({
   worlds: [{ id: "tower" }],
   levels: NUMBER_FLOORS.map((f) => ({ id: f.id, world: "tower" as const })),
   finalId: NUMBER_TOWER_FINAL_ID,
   badgeKey: NUMBER_MASTER_BADGE,
+  passAccuracy: NUMBER_TOWER_PASS_ACCURACY,
 });
 
 export function isFloorDone(progress: PathProgress, floorId: string): boolean {
@@ -74,5 +94,5 @@ export function processRound(
 
 /** Correct answers needed to pass a round of this size. */
 export function neededToPass(total: number, mode: NumberTowerMode): number {
-  return Math.ceil((total * PASS_ACCURACY[mode]) / 100);
+  return Math.ceil((total * NUMBER_TOWER_PASS_ACCURACY[mode]) / 100);
 }

@@ -2,9 +2,9 @@
 
 import { ArrowLeft, PenLine, Volume2 } from 'lucide-react';
 import type { NumberFloor } from '@/lib/number-tower/floors';
-import { roundMix } from '@/lib/number-tower/questions';
+import { WARM_UP_SIZE, roundMix } from '@/lib/number-tower/questions';
 import { FlapText, NumberStrip } from './Flaps';
-import { CARD, CARD_LIFT, GOLD, GOLD_BUTTON, HEADER, HEADER_ICON_BUTTON, MUTED } from './theme';
+import { CARD, CARD_LIFT, GOLD, GOLD_BUTTON, HEADER, HEADER_ICON_BUTTON, INK_BUTTON, MUTED } from './theme';
 
 /** "Read **three**" → Read <b>three</b>. */
 export function RichText({ text }: { text: string }) {
@@ -38,11 +38,13 @@ export function RuleExample({ floor, compact = false }: { floor: NumberFloor; co
 interface RuleCardScreenProps {
   floor: NumberFloor;
   onStart: () => void;
+  /** Tap-only practice before the round; hidden when the floor has none. */
+  onWarmUp?: () => void;
   onBack: () => void;
   speak: (text: string) => void;
 }
 
-export function RuleCardScreen({ floor, onStart, onBack, speak }: RuleCardScreenProps) {
+export function RuleCardScreen({ floor, onStart, onWarmUp, onBack, speak }: RuleCardScreenProps) {
   const mix = roundMix(floor);
   return (
     <div className="flex min-h-full flex-col pb-10">
@@ -104,6 +106,11 @@ export function RuleCardScreen({ floor, onStart, onBack, speak }: RuleCardScreen
           <button type="button" onClick={onStart} className={`${GOLD_BUTTON} h-14 text-lg`} autoFocus>
             Start the round
           </button>
+          {onWarmUp ? (
+            <button type="button" onClick={onWarmUp} className={`${INK_BUTTON} h-12 text-base`}>
+              Warm up first: {WARM_UP_SIZE} practice questions
+            </button>
+          ) : null}
         </div>
       </div>
     </div>

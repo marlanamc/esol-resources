@@ -15,8 +15,15 @@ import {
   type PathRoundResult,
 } from '@/lib/pattern-path/engine';
 import { NUMBER_TOWER_FINAL_ID, getFloor } from '@/lib/number-tower/floors';
-import { getSummary, getUpNext, isMapGoalMet, processRound, type NumberTowerMode } from '@/lib/number-tower/progress';
-import { buildFinalRound, buildFloorRound, numberTowerAudioPath, type NumberQuestion } from '@/lib/number-tower/questions';
+import { getSummary, getUpNext, isMapGoalMet, processRound, warmUpStepId, type NumberTowerMode } from '@/lib/number-tower/progress';
+import {
+  buildFinalRound,
+  buildFloorRound,
+  buildWarmUpRound,
+  hasWarmUp,
+  numberTowerAudioPath,
+  type NumberQuestion,
+} from '@/lib/number-tower/questions';
 import { MapScreen } from './MapScreen';
 import { ResultsScreen } from './ResultsScreen';
 import { RoundScreen, type AnswerRecord } from './RoundScreen';
@@ -29,12 +36,18 @@ interface NumberTowerGameProps {
   extraPracticeActivityId?: string;
 }
 
-type Selection = { kind: 'floor'; floorId: string } | { kind: 'final' };
+/** A warm-up is tap-only practice for a floor, saved apart from the floor itself. */
+type Selection = { kind: 'floor'; floorId: string } | { kind: 'warmup'; floorId: string } | { kind: 'final' };
 type Phase = 'loading' | 'map' | 'rule' | 'round' | 'results';
 
-const stepIdFor = (sel: Selection) => (sel.kind === 'floor' ? sel.floorId : NUMBER_TOWER_FINAL_ID);
+const stepIdFor = (sel: Selection) =>
+  sel.kind === 'floor' ? sel.floorId : sel.kind === 'warmup' ? warmUpStepId(sel.floorId) : NUMBER_TOWER_FINAL_ID;
 const modeFor = (sel: Selection): NumberTowerMode => (sel.kind === 'final' ? 'final' : 'round1');
-const titleFor = (sel: Selection) => (sel.kind === 'floor' ? getFloor(sel.floorId)?.title ?? 'Number Tower' : 'Number Master');
+const titleFor = (sel: Selection) => {
+  if (sel.kind === 'final') return 'Number Master';
+  const title = getFloor(sel.floorId)?.title ?? 'Number Tower';
+  return sel.kind === 'warmup' ? `${title}: warm-up` : title;
+};
 const tagFor = (sel: Selection) => {
   if (sel.kind === 'final') return 'Rooftop';
   const floor = getFloor(sel.floorId);
@@ -132,8 +145,15 @@ export function NumberTowerGame({ activityId, extraPracticeActivityId }: NumberT
   const startRound = useCallback(
     (sel: Selection) => {
       const recentIds = getStep(progress, stepIdFor(sel)).recentIds;
-      const floor = sel.kind === 'floor' ? getFloor(sel.floorId) : undefined;
-      const qs = sel.kind === 'floor' ? (floor ? buildFloorRound(floor, { recentIds }) : []) : buildFinalRound({ recentIds });
+      const floor = sel.kind === 'final' ? undefined : getFloor(sel.floorId);
+      const qs =
+        sel.kind === 'final'
+          ? buildFinalRound({ recentIds })
+          : !floor
+            ? []
+            : sel.kind === 'warmup'
+              ? buildWarmUpRound(floor, { recentIds })
+              : buildFloorRound(floor, { recentIds });
       setSelection(sel);
       setQuestions(qs);
       setIndex(0);
@@ -215,6 +235,10 @@ export function NumberTowerGame({ activityId, extraPracticeActivityId }: NumberT
 
   const nextAction = useMemo(() => {
     if (!roundResult || !selection) return null;
+    if (selection.kind === 'warmup') {
+      const floorSel: Selection = { kind: 'floor', floorId: selection.floorId };
+      return { label: 'Start the floor round', climb: true, run: () => startRound(floorSel) };
+    }
     if (!roundResult.passed) return { label: 'Try again', climb: false, run: () => startRound(selection) };
     const next = getUpNext(roundResult.progress);
     if (next.kind === 'floor') {
@@ -226,7 +250,9 @@ export function NumberTowerGame({ activityId, extraPracticeActivityId }: NumberT
     return { label: 'Back to the tower', climb: false, run: () => setPhase('map') };
   }, [roundResult, selection, startRound, open]);
 
-  const floor = selection?.kind === 'floor' ? getFloor(selection.floorId) : undefined;
+  const floor = selection && selection.kind !== 'final' ? getFloor(selection.floorId) : undefined;
+  const warmUpFor = (floorId: string) => () => startRound({ kind: 'warmup', floorId });
+  const canWarmUp = floor ? hasWarmUp(floor) : false;
 
   return (
     <div
@@ -262,7 +288,13 @@ export function NumberTowerGame({ activityId, extraPracticeActivityId }: NumberT
       ) : null}
 
       {phase === 'rule' && floor && selection ? (
-        <RuleCardScreen floor={floor} speak={speak} onStart={() => startRound(selection)} onBack={() => setPhase('map')} />
+        <RuleCardScreen
+          floor={floor}
+          speak={speak}
+          onStart={() => startRound({ kind: 'floor', floorId: floor.id })}
+          onWarmUp={canWarmUp ? warmUpFor(floor.id) : undefined}
+          onBack={() => setPhase('map')}
+        />
       ) : null}
 
       {phase === 'round' && selection ? (
@@ -291,6 +323,8 @@ export function NumberTowerGame({ activityId, extraPracticeActivityId }: NumberT
           onPrimary={nextAction.run}
           onAgain={() => startRound(selection)}
           onMap={() => setPhase('map')}
+          warmUp={selection.kind === 'warmup'}
+          onWarmUp={selection.kind === 'floor' && !roundResult.passed && canWarmUp ? warmUpFor(selection.floorId) : undefined}
         />
       ) : null}
     </div>

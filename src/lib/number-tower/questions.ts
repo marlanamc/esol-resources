@@ -104,6 +104,7 @@ export type NumberQuestion = ChoiceQuestion | TilesQuestion | WriteQuestion;
 export const isWriting = (q: NumberQuestion): q is WriteQuestion => q.kind === "write";
 
 export const ROUND_SIZE = 8;
+export const WARM_UP_SIZE = 4;
 export const CHECK_ROUND_SIZE = 6;
 export const FINAL_ROUND_SIZE = NUMBER_FLOORS.length;
 
@@ -1018,6 +1019,33 @@ export function buildFloorRound(floor: NumberFloor, opts: RoundOptions = {}): Nu
     out.push(q);
   }
   return floor.id === "checks" ? out : orderRound(out, rng);
+}
+
+/**
+ * A warm-up: a few tap questions (no writing) from the floor's own mix, to
+ * practice before the scored round. "Write a check" is all writing, so its
+ * warm-up reads dollar amounts from the Prices floor instead.
+ */
+export function buildWarmUpRound(floor: NumberFloor, opts: RoundOptions = {}): NumberQuestion[] {
+  const rng = opts.rng ?? Math.random;
+  const avoid = new Set(opts.recentIds ?? []);
+  const source = floor.id === "checks" ? NUMBER_FLOORS.find((f) => f.id === "prices") ?? floor : floor;
+  const makers = floorMakers(source);
+  const out: NumberQuestion[] = [];
+  const inRound = new Set<string>();
+  for (let tries = 0; out.length < WARM_UP_SIZE && tries < 60 && makers.length > 0; tries++) {
+    const q = makeOne(makers[tries % makers.length]!, rng, avoid);
+    if (!q || isWriting(q) || inRound.has(q.id)) continue;
+    avoid.add(q.id);
+    inRound.add(q.id);
+    out.push(q);
+  }
+  return shuffle(out, rng);
+}
+
+/** True when a floor can offer a warm-up (it has tap questions to practice). */
+export function hasWarmUp(floor: NumberFloor): boolean {
+  return buildWarmUpRound(floor, { rng: () => 0.5 }).length > 0;
 }
 
 /** Number Master: one question from every floor, bottom to top, then Main Street. */
